@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atualizações — Salro</title>
+<meta name="description" content="Atualizações dos apps da Salro: só versões testadas e verificadas, com a descrição completa do que mudou, do que melhorou e do que foi corrigido.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Topo fixo: mesmo menu da página principal; "Atualizações" é a aba atual -->
+<header class="topo">
+  <a class="marca" href="index.html#inicio" aria-label="Salro — voltar ao início">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.9 6.2 4.8 10.1 11 11-6.2.9-10.1 4.8-11 11-.9-6.2-4.8-10.1-11-11C7.2 11.1 11.1 7.2 12 1z" fill="#CD9264"/></svg>
+    Salro
+  </a>
+  <nav class="menu" aria-label="Menu principal">
+    <a href="index.html#inicio">Início</a>
+    <a href="index.html#apps">Apps</a>
+    <a href="index.html#manual">Manual</a>
+    <a href="index.html#sobre">Sobre</a>
+    <a href="atualizacoes.html" class="atual" aria-current="page">Atualizações</a>
+    <a href="index.html#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Biblioteca de versões: só versões verificadas, changelog completo, escolha do usuário -->
+  <!-- Abertura da aba: mesma casa, mesmo isotipo oficial, título claro -->
+  <section id="inicio" class="hero hero-menor">
+    <img class="isotipo" src="isotipo-salro.webp" alt="Isotipo da Salro — árvore com faísca cobre" width="1600" height="1600">
+    <h1>Atualizações dos apps</h1>
+  </section>
+
+  <section class="secao" style="padding-top:44px">
+    <p>Aqui ficam as atualizações dos apps que foram <strong>testadas e verificadas de verdade</strong> — com a descrição completa do que mudou, do que melhorou e do que foi corrigido, em linguagem simples. A versão atual vem marcada como <strong>recomendada</strong>, mas quem manda na ferramenta é você: se preferir uma versão anterior, o caminho está aqui.</p>
+    <div class="avisos">
+      <p><strong>⚠️ Antes de voltar de versão, saiba:</strong></p>
+      <ul>
+        <li><strong>Seus dados:</strong> o formato dos dados evolui junto com o app. Voltar pra uma versão antiga pode pedir pra restaurar um backup da época daquela versão. Faça backup antes de trocar.</li>
+        <li><strong>Nuvem:</strong> as pontes de backup são mantidas compatíveis com as versões antigas — ficar numa versão anterior não faz você perder a sincronização.</li>
+      </ul>
+    </div>
+
+    <h2 id="salario" class="titulo-app" style="--acento:#CD9264"><span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span> Salro Salário</h2>
+    <h3 class="titulo-versao">Versão 6.2 <span class="selo selo-recomendada"><span class="faisca" aria-hidden="true">✦</span>recomendada</span></h3>
+    <details class="versao" open>
+      <summary><span>Descrição completa do que mudou<span class="dica">Toque pra abrir ou fechar</span></span><span class="seta" aria-hidden="true">⌄</span></summary>
+      <div class="corpo">
+      <p><strong>O que entrou de novo</strong></p>
+      <ul>
+        <li>O resumo do mês agora <strong>se atualiza sozinho</strong> a cada dia lançado — sem precisar apertar botão nenhum.</li>
+        <li><strong>Calculadora de cada mês</strong>, separada: dá pra simular sem mexer nos lançamentos de verdade.</li>
+        <li><strong>Comparação holerite × dias lançados</strong>: você vê lado a lado o que a empresa pagou e o que os seus dias somam — diferença aparece na hora.</li>
+        <li>A leitura do holerite por foto ficou <strong>editável e reabrível</strong>: conferiu errado, corrige sem fotografar de novo.</li>
+        <li><strong>Desfazer</strong> com um toque, igual ao Excel: salvou errado, volta como estava.</li>
+        <li>Botão próprio pra <strong>lançar bônus</strong>, sem misturar com o salário do mês.</li>
+        <li><strong>Copiar o dia anterior</strong> e lançar <strong>hayade</strong> (saída antecipada) como registro do dia.</li>
+        <li><strong>Exportar pra Excel</strong> (.xlsx) direto do aparelho.</li>
+      </ul>
+      <p><strong>O que foi corrigido</strong></p>
+      <ul>
+        <li>Lançar o bônus pelo caminho do holerite <strong>escondia o resumo do mês</strong> — erro que qualquer pessoa cometeria. Agora o bônus tem caminho próprio e o resumo fica.</li>
+        <li>O <strong>tipo do dia</strong> (trabalho, folga…) podia sumir em aparelho com versão antiga — corrigido e protegido.</li>
+        <li>Toda estimativa (imposto municipal, seguro social) agora vem escrita <strong>ESTIMATIVA</strong> na tela — número estimado nunca se passa por valor exato.</li>
+      </ul>
+      <p><a class="botao" href="https://regesmassao.github.io/meu-salario-japao/">Instalar / abrir esta versão</a></p>
+      </div>
+    </details>
+
+    <h2 id="recibos" class="titulo-app" style="--acento:#B45309"><span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg></span> Salro Recibos</h2>
+    <h3 class="titulo-versao">Versão 1.32 <span class="selo selo-recomendada"><span class="faisca" aria-hidden="true">✦</span>recomendada</span></h3>
+    <details class="versao" open>
+      <summary><span>Descrição completa do que mudou<span class="dica">Toque pra abrir ou fechar</span></span><span class="seta" aria-hidden="true">⌄</span></summary>
+      <div class="corpo">
+      <p><strong>O que mudou</strong></p>
+      <ul>
+        <li>Ao tocar no <strong>＋</strong>, as quatro portas aparecem de cara: <strong>🧾 Recibo · 📄 Conta · 🔁 Transferência · 🏷️ Promoção</strong>. Antes, a Transferência morava escondida dentro do caminho "sem foto" — qualquer um erraria o caminho. Agora você escolhe pelo que vai lançar, e a foto é uma opção dentro de cada porta.</li>
+        <li>Novo botão <strong>💵 Dinheiro vivo</strong> na Transferência: saque vira <strong>Yucho → Dinheiro vivo</strong> em dois toques; depósito é o caminho inverso.</li>
+      </ul>
+      <p><strong>O que foi corrigido</strong></p>
+      <ul>
+        <li>No primeiro teste, a leitura com IA leu a conta de água mas lançou só o valor da água, <strong>sem somar o esgoto</strong>. A instrução da IA foi corrigida: em conta de utilidade (água, luz, gás), o total é o <strong>合計金額</strong> impresso — a soma dos componentes, nunca um pedaço sozinho.</li>
+      </ul>
+      <p><a class="botao" href="https://regesmassao.github.io/-meus-recibos-jp/">Instalar / abrir esta versão</a></p>
+      </div>
+    </details>
+    <h3 class="titulo-versao">Versão 1.31</h3>
+    <details class="versao">
+      <summary><span>Descrição completa do que mudou<span class="dica">Toque pra abrir ou fechar</span></span><span class="seta" aria-hidden="true">⌄</span></summary>
+      <div class="corpo">
+      <p><strong>O que entrou de novo</strong></p>
+      <ul>
+        <li><strong>Leitura com IA de verdade</strong> (Gemini, do Google): os botões ✨ leem a foto e preenchem a tela de revisão — loja, data, <strong>hora impressa</strong>, total, valor entregue, troco e categoria. <strong>Nada é salvo sozinho</strong>: você confere e toca em Salvar.</li>
+        <li>Com a hora impressa, a <strong>trava de recibo duplicado</strong> ficou mais esperta: duas compras iguais no mesmo dia, em horas diferentes, não são mais tratadas como duplicado.</li>
+        <li>Se a IA não responder (sem internet, por exemplo), o app avisa em linguagem simples e lê no aparelho, como sempre — <strong>nada trava, nada se perde</strong>.</li>
+      </ul>
+      </div>
+    </details>
+    <h3 class="titulo-versao">Versão 1.30 (com o ajuste 1.30.1)</h3>
+    <details class="versao">
+      <summary><span>Descrição completa do que mudou<span class="dica">Toque pra abrir ou fechar</span></span><span class="seta" aria-hidden="true">⌄</span></summary>
+      <div class="corpo">
+      <p><strong>O que entrou de novo</strong></p>
+      <ul>
+        <li>Botão grande <strong>📸 Novo recibo</strong> no topo da tela Início: um toque e a câmera abre direto, sem passar por nenhuma tela antes.</li>
+        <li><strong>Desfazer</strong>: salvou ou excluiu errado, aparece o botão Desfazer por alguns segundos — um toque e volta como estava, inclusive no outro aparelho da família.</li>
+        <li>Suas <strong>contas como botões</strong> na Transferência (Yucho, Wise, Nomad, Nubank, Rakuten): montar a rota virou dois toques.</li>
+      </ul>
+      <p><strong>O que foi corrigido</strong></p>
+      <ul>
+        <li>O atalho do ícone do app não apareceu no iPhone (o iOS às vezes demora a reconhecer atalho novo). O ajuste <strong>1.30.1</strong> colocou o mesmo botão dentro do app, pra ninguém depender do atalho.</li>
+      </ul>
+      </div>
+    </details>
+    <h3 class="titulo-versao">Versão 1.29</h3>
+    <details class="versao">
+      <summary><span>Descrição completa do que mudou<span class="dica">Toque pra abrir ou fechar</span></span><span class="seta" aria-hidden="true">⌄</span></summary>
+      <div class="corpo">
+      <p><strong>O que entrou de novo</strong></p>
+      <ul>
+        <li>Novo tipo de lançamento: <strong>🔁 Transferência</strong> — dinheiro que foi de uma conta sua pra outra (ex.: Yucho → Wise). Como é o mesmo dinheiro mudando de lugar, ela <strong>não entra nos totais</strong> de gasto.</li>
+      </ul>
+      <p><strong>O que foi corrigido</strong></p>
+      <ul>
+        <li>O <strong>Top lugares</strong> ordenava pelo total gasto e o lugar mais caro passava na frente. Agora o ranking é por <strong>visitas</strong> — quem você mais frequenta vem primeiro.</li>
+      </ul>
+      </div>
+    </details>
+
+    <h2 id="central" class="titulo-app" style="--acento:#7C5CD6"><span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg></span> Salro Central</h2>
+    <h3 class="titulo-versao">Versão 3.1.1 <span class="selo selo-recomendada"><span class="faisca" aria-hidden="true">✦</span>recomendada</span></h3>
+    <details class="versao" open>
+      <summary><span>Descrição completa do que mudou<span class="dica">Toque pra abrir ou fechar</span></span><span class="seta" aria-hidden="true">⌄</span></summary>
+      <div class="corpo">
+      <p><strong>O que entrou de novo</strong></p>
+      <ul>
+        <li><strong>Trava de abertura</strong>: a Central pede <strong>Face ID</strong> (ou PIN, como reserva) toda vez que abre — o painel da sua vida não fica aberto pra quem pegar o celular desbloqueado.</li>
+        <li>Esqueceu o PIN? Existe caminho de <strong>recuperação desde o primeiro dia</strong> — ninguém fica trancado pra fora dos próprios dados.</li>
+      </ul>
+      <p><strong>O que foi corrigido</strong></p>
+      <ul>
+        <li>Na 3.1.0, o desbloqueio funcionava, mas a <strong>tela da trava não sumia</strong> depois de abrir. A 3.1.1 corrigiu — destravou, entrou.</li>
+      </ul>
+      <p><a class="botao" href="https://regesmassao.github.io/salro-central/">Instalar / abrir esta versão</a></p>
+      </div>
+    </details>
+
+    <h2 id="manual-app" class="titulo-app" style="--acento:#E60012"><span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.6-4.5-2-8-2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V4c-3.5 0-6 .4-8 2z"/><path d="M12 6v14"/></svg></span> Salro Manual</h2>
+    <h3 class="titulo-versao">Conteúdo versão 1.2 <span class="selo selo-recomendada"><span class="faisca" aria-hidden="true">✦</span>recomendada</span></h3>
+    <details class="versao" open>
+      <summary><span>Descrição completa do que mudou<span class="dica">Toque pra abrir ou fechar</span></span><span class="seta" aria-hidden="true">⌄</span></summary>
+      <div class="corpo">
+      <p><strong>O que entrou de novo</strong></p>
+      <ul>
+        <li>Os <strong>12 capítulos completos</strong> do Manual do Brasileiro no Japão, com progresso de leitura, checklists marcáveis e glossário pesquisável — e o capítulo 1 gratuito pra conhecer.</li>
+        <li>História nova no capítulo de moradia: <strong>"O aluguel que eu achei que estava no débito automático"</strong> — o erro real, as 6 lições, e o <strong>Erro nº 5</strong> na lista de erros do capítulo 11. Erro vivido vira capítulo, pra você não repetir.</li>
+      </ul>
+      <p><a class="botao" href="https://regesmassao.github.io/salro-manual/">Instalar / abrir esta versão</a></p>
+      </div>
+    </details>
+
+    <h2 id="vendas" class="titulo-app" style="--acento:#D6540A"><span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.2" cy="8.2" r="1.6"/></svg></span> Salro Vendas</h2>
+    <h3 class="titulo-versao">Versão 1.2 <span class="selo selo-recomendada"><span class="faisca" aria-hidden="true">✦</span>recomendada</span></h3>
+    <details class="versao" open>
+      <summary><span>Descrição completa do que mudou<span class="dica">Toque pra abrir ou fechar</span></span><span class="seta" aria-hidden="true">⌄</span></summary>
+      <div class="corpo">
+      <p><strong>O que esta versão faz</strong></p>
+      <ul>
+        <li>Registra <strong>vendas e campanhas</strong> com resumo claro do período — o placar do negócio sem planilha confusa.</li>
+        <li><strong>Backup na nuvem</strong> pelo mesmo sistema dos outros apps da família: os dados não moram só no aparelho.</li>
+        <li>Exporta pra <strong>Excel</strong>, com valores de verdade e totais conferíveis — iene e real nunca misturados na mesma coluna.</li>
+      </ul>
+      </div>
+    </details>
+
+    <h2 id="meu-ir" class="titulo-app" style="--acento:#0B7A55"><span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 16.5l2-2.5 2 1.5 2.5-3.5"/></svg></span> Meu IR</h2>
+    <h3 class="titulo-versao">Versão atual <span class="selo selo-recomendada"><span class="faisca" aria-hidden="true">✦</span>recomendada</span></h3>
+    <details class="versao" open>
+      <summary><span>Descrição completa do que mudou<span class="dica">Toque pra abrir ou fechar</span></span><span class="seta" aria-hidden="true">⌄</span></summary>
+      <div class="corpo">
+      <p><strong>O que o app faz</strong></p>
+      <ul>
+        <li>Organiza a <strong>declaração de IR dos investimentos no Brasil</strong>: posição em 31/12, preço médio, proventos e blocos prontos pra copiar e colar na declaração.</li>
+        <li>Aba <strong>Carteira</strong>: quanto tem em cada ativo e classe, com alerta quando um ativo passa de 25% da carteira.</li>
+        <li><strong>Cotações automáticas</strong> dos ativos brasileiros, pra enxergar o valor de mercado ao lado do custo.</li>
+        <li>Assistente de <strong>rebalanceamento só com aportes</strong> — sem vender nada, o próximo aporte corrige a rota.</li>
+      </ul>
+      <p><a class="botao" href="https://regesmassao.github.io/minha-declaracao-ir/">Instalar / abrir esta versão</a></p>
+      </div>
+    </details>
+
+  </section>
+
+</main>
+
+<!-- Rodapé: nome, frase de posicionamento. Nada além disso -->
+<footer class="rodape">
+  <svg class="arvore" viewBox="0 0 200 215" aria-hidden="true">
+    <g fill="none" stroke="#FBE5BF" stroke-linecap="round">
+      <path d="M100 208 C99 178 99 150 100 122 C100 100 100 76 100 54" stroke-width="7"/>
+      <path d="M100 156 C82 148 64 134 51 112" stroke-width="4.5"/>
+      <path d="M100 156 C118 148 136 134 149 112" stroke-width="4.5"/>
+      <path d="M100 128 C84 118 70 102 61 82" stroke-width="4"/>
+      <path d="M100 128 C116 118 130 102 139 82" stroke-width="4"/>
+      <path d="M100 102 C89 92 81 78 77 60" stroke-width="3.5"/>
+      <path d="M100 102 C111 92 119 78 123 60" stroke-width="3.5"/>
+    </g>
+    <g fill="#FBE5BF">
+      <circle cx="50" cy="106" r="5.5"/>
+      <circle cx="150" cy="106" r="5.5"/>
+      <circle cx="60" cy="76" r="5"/>
+      <circle cx="140" cy="76" r="5"/>
+      <circle cx="77" cy="54" r="4.5"/>
+      <circle cx="123" cy="54" r="4.5"/>
+    </g>
+    <path d="M100 6c1.6 12.4 9.6 20.4 22 22-12.4 1.6-20.4 9.6-22 22-1.6-12.4-9.6-20.4-22-22 12.4-1.6 20.4-9.6 22-22z" fill="#CD9264"/>
+  </svg>
+  <p class="nome-rodape">Salro</p>
+  <p><strong>Salro</strong> — liberdade, tempo e legado.</p>
+  <p>Ferramentas passo a passo, feitas por quem vive o caminho.</p>
+  <nav class="mapa-rodape" aria-label="Mapa do site">
+    <div>
+      <p class="mapa-titulo">A casa</p>
+      <a href="index.html#inicio">Início</a>
+      <a href="index.html#apps">Apps</a>
+      <a href="index.html#manual">Manual e produtos</a>
+      <a href="index.html#sobre">Sobre</a>
+      <a href="atualizacoes.html">Atualizações</a>
+      <a href="index.html#contato">Contato</a>
+    </div>
+    <div>
+      <p class="mapa-titulo">Os apps</p>
+      <a href="https://regesmassao.github.io/meu-salario-japao/">Salro Salário</a>
+      <a href="https://regesmassao.github.io/-meus-recibos-jp/">Salro Recibos</a>
+      <a href="https://regesmassao.github.io/salro-manual/">Salro Manual</a>
+      <a href="https://regesmassao.github.io/salro-central/">Salro Central</a>
+      <a href="https://regesmassao.github.io/minha-declaracao-ir/">Meu IR</a>
+    </div>
+    <div>
+      <p class="mapa-titulo">Acompanhe</p>
+      <a href="https://www.instagram.com/regesmassao">Instagram @regesmassao</a>
+      <a href="https://www.youtube.com/@regesivp">YouTube @regesivp</a>
+    </div>
+  </nav>
+  <p class="voltar-topo"><a href="#inicio">↑ Voltar ao topo</a></p>
+</footer>
+
+<!-- Barra fixa de ação: um único botão dominante, sempre visível no celular,
+     igual em todas as páginas da casa. -->
+<div class="barra-acao">
+  <a class="botao botao-acao" href="https://regesmassao.github.io/salro-vendas/chegada/">Mini-guia da chegada — R$ 47</a>
+</div>
+
+</body>
+</html>
