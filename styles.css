@@ -1004,3 +1004,8 @@ html[data-tema="escuro"] .menu a:active{background:#fff;color:#000}
   html[data-tema="escuro"] .menu{gap:5px}
   html[data-tema="escuro"] .menu a{padding:7px 10px;font-size:15px}
 }
+
+/* Apps pagos (2026-12-23): preço no cartão, Entrar/Comprar */
+.preco-app{font-weight:800;font-size:20px;margin:6px 0 10px}
+.preco-app span{display:block;font-weight:600;font-size:12.5px;opacity:.75}
+html[data-tema="escuro"] .preco-app{color:#FFC400}
