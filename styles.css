@@ -992,3 +992,15 @@ html[data-tema="escuro"] .faixa{
   background:#001B45;border-color:#1677FF}
 html[data-tema="escuro"] .arrastar-preenchimento{background:#FFC400}
 html[data-tema="escuro"] .toast{background:#FFC400;color:#000}
+/* Menu escuro em destaque: Guia/Apps/Manual com contorno branco */
+html[data-tema="escuro"] .menu{gap:6px}
+html[data-tema="escuro"] .menu a{
+  border:1.5px solid rgba(255,255,255,.92);border-radius:999px;
+  padding:8px 13px;font-size:17px;font-weight:750;color:#fff;
+  background:rgba(255,255,255,.04)}
+html[data-tema="escuro"] .menu a:hover{background:rgba(255,255,255,.14);color:#fff}
+html[data-tema="escuro"] .menu a:active{background:#fff;color:#000}
+@media (max-width:480px){
+  html[data-tema="escuro"] .menu{gap:5px}
+  html[data-tema="escuro"] .menu a{padding:7px 10px;font-size:15px}
+}
