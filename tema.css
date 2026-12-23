@@ -1,37 +1,54 @@
-/* Botão de tema + páginas do guia (tema claro papel / escuro preto Salro) */
-.tema-botao{
-  flex:none;min-height:44px;padding:9px 14px;border-radius:999px;cursor:pointer;
-  font:inherit;font-size:15px;font-weight:800;line-height:1;
-  background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55);
-  transition:transform 160ms ease,border-color 160ms ease,background 160ms ease;
+/* Alternador Claro/Escuro + páginas do guia
+   Claro papel / escuro vivo aprovado: topo preto e cores saturadas. */
+.tema-alternador{
+  flex:none;display:inline-flex;gap:3px;padding:3px;border-radius:999px;
+  background:#DCE9FF;border:2px solid #1677FF;
 }
-.tema-botao:active{transform:scale(.96);border-color:#E60012;outline:2px solid #E60012;outline-offset:2px}
-html[data-tema="escuro"] .tema-botao{background:#0B1220;border-color:#CD9264;color:#fff}
+.tema-opcao{
+  min-height:44px;padding:9px 15px;border:0;border-radius:999px;cursor:pointer;
+  font:inherit;font-size:15px;font-weight:800;line-height:1;
+  background:transparent;color:#124A91;
+  transition:transform 160ms ease,background 160ms ease,color 160ms ease;
+}
+.tema-opcao:active{transform:scale(.96);outline:2px solid #FF1744;outline-offset:2px}
+.tema-opcao.ativo{background:#14509B;color:#fff}
+html[data-tema="escuro"] .tema-alternador{background:#002B6B;border-color:#1677FF}
+html[data-tema="escuro"] .tema-opcao{color:#B9D7FF}
+html[data-tema="escuro"] .tema-opcao.ativo{background:#FF1744;color:#fff}
+@media (max-width:640px){
+  .topo-solido{flex-wrap:wrap}
+  .tema-alternador{order:3;margin-left:auto}
+}
 @media (max-width:480px){
   .topo-solido{gap:2px 8px;padding:12px 14px}
   .topo-solido .marca{font-size:20px}
   .topo-solido .menu a{font-size:14px;padding:8px 5px}
-  .tema-botao{padding:9px 8px;font-size:13px}
+  .tema-opcao{padding:9px 12px;font-size:14px}
 }
 
-/* Guia: cabeçalho com botão à direita */
-body.guia-pagina header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+/* Guia: cabeçalho com alternador à direita */
+body.guia-pagina header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 html[data-tema="escuro"]{color-scheme:dark}
 html[data-tema="escuro"] body.guia-pagina{background:#000;color:#fff}
-html[data-tema="escuro"] body.guia-pagina header{background:#000;border-bottom:2px solid #14509B}
+html[data-tema="escuro"] body.guia-pagina header{
+  background:#000;border-bottom:3px solid #FFC400;
+  box-shadow:inset 180px 0 0 -177px #FF1744}
 html[data-tema="escuro"] body.guia-pagina h1,
 html[data-tema="escuro"] body.guia-pagina h2{color:#fff}
-html[data-tema="escuro"] body.guia-pagina h2{border-bottom:2px solid #CD9264;padding-bottom:6px}
+html[data-tema="escuro"] body.guia-pagina h2{border-bottom:3px solid #FFC400;padding-bottom:6px}
 html[data-tema="escuro"] body.guia-pagina .lead,
 html[data-tema="escuro"] body.guia-pagina p,
-html[data-tema="escuro"] body.guia-pagina li{color:#E8EEF8}
+html[data-tema="escuro"] body.guia-pagina li{color:#E8F2FF}
 html[data-tema="escuro"] body.guia-pagina .small,
-html[data-tema="escuro"] body.guia-pagina footer{color:#AFC2DE}
-html[data-tema="escuro"] body.guia-pagina .card{background:#0B1220;border:1.5px solid #26385C;color:#fff}
+html[data-tema="escuro"] body.guia-pagina footer{color:#B9D7FF}
+html[data-tema="escuro"] body.guia-pagina .card{
+  background:#002B6B;border:2px solid #1677FF;color:#fff}
 html[data-tema="escuro"] body.guia-pagina .card b{color:#fff}
-html[data-tema="escuro"] body.guia-pagina .card span{color:#C7D3E6}
-html[data-tema="escuro"] body.guia-pagina .warn{background:#1A1408;border-left-color:#CD9264;color:#FFF3D6}
-html[data-tema="escuro"] body.guia-pagina .cta{background:#E60012;color:#fff}
-html[data-tema="escuro"] body.guia-pagina .cta2{border-color:#2F7BD1;color:#9CC4F5;background:#0B1220}
-html[data-tema="escuro"] body.guia-pagina a{color:#9CC4F5}
+html[data-tema="escuro"] body.guia-pagina .card span{color:#B9D7FF}
+html[data-tema="escuro"] body.guia-pagina .warn{
+  background:#4A2E00;border-left-color:#FFC400;color:#FFF3D6}
+html[data-tema="escuro"] body.guia-pagina .cta{background:#FF1744;color:#fff}
+html[data-tema="escuro"] body.guia-pagina .cta2{
+  border-color:#2196F3;color:#90CAF9;background:#002B6B}
+html[data-tema="escuro"] body.guia-pagina a{color:#90CAF9}
 html[data-tema="escuro"] body.guia-pagina header a{color:#fff}

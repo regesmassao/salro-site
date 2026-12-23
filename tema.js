@@ -1,6 +1,6 @@
 "use strict";
-/* Tema Salro: claro papel / escuro preto.
-   Padrão segue o iPhone (prefers-color-scheme); botão troca e lembra. */
+/* Tema Salro: claro papel / escuro vivo de topo preto.
+   Padrão segue o iPhone (prefers-color-scheme); alternador troca e lembra. */
 (function () {
   var CHAVE = "salro-tema";
   var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -17,13 +17,11 @@
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
       m.setAttribute("content", tema === "escuro" ? "#000000" : "#F4F8FE");
     });
-    var botao = document.getElementById("tema-botao");
-    if (botao) {
-      var escuro = tema === "escuro";
-      botao.textContent = escuro ? "☀ Claro" : "☾ Escuro";
-      botao.setAttribute("aria-pressed", escuro ? "true" : "false");
-      botao.setAttribute("aria-label", escuro ? "Mudar para tema claro" : "Mudar para tema escuro");
-    }
+    document.querySelectorAll(".tema-opcao").forEach(function (opcao) {
+      var ativo = opcao.dataset.temaOpcao === tema;
+      opcao.classList.toggle("ativo", ativo);
+      opcao.setAttribute("aria-pressed", ativo ? "true" : "false");
+    });
   }
   aplicar(guardado() || (mq && mq.matches ? "escuro" : "claro"));
   if (mq) {
@@ -33,25 +31,34 @@
     if (mq.addEventListener) mq.addEventListener("change", aoMudarSistema);
     else if (mq.addListener) mq.addListener(aoMudarSistema);
   }
-  function montarBotao() {
-    if (document.getElementById("tema-botao")) return;
+  function montarAlternador() {
+    if (document.getElementById("tema-alternador")) return;
     var cabecalho = document.querySelector("header");
     if (!cabecalho) return;
-    var botao = document.createElement("button");
-    botao.type = "button";
-    botao.id = "tema-botao";
-    botao.className = "tema-botao";
-    botao.addEventListener("click", function () {
-      var novo = document.documentElement.dataset.tema === "escuro" ? "claro" : "escuro";
-      try { window.localStorage.setItem(CHAVE, novo); } catch (e) {}
-      aplicar(novo);
+    var grupo = document.createElement("div");
+    grupo.id = "tema-alternador";
+    grupo.className = "tema-alternador";
+    grupo.setAttribute("role", "group");
+    grupo.setAttribute("aria-label", "Tema do site");
+    [["claro", "Claro"], ["escuro", "Escuro"]].forEach(function (item) {
+      var opcao = document.createElement("button");
+      opcao.type = "button";
+      opcao.className = "tema-opcao";
+      opcao.dataset.temaOpcao = item[0];
+      opcao.textContent = item[1];
+      opcao.setAttribute("aria-label", "Usar tema " + item[0]);
+      opcao.addEventListener("click", function () {
+        try { window.localStorage.setItem(CHAVE, item[0]); } catch (e) {}
+        aplicar(item[0]);
+      });
+      grupo.appendChild(opcao);
     });
-    cabecalho.appendChild(botao);
+    cabecalho.appendChild(grupo);
     aplicar(document.documentElement.dataset.tema || "claro");
   }
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", montarBotao);
+    document.addEventListener("DOMContentLoaded", montarAlternador);
   } else {
-    montarBotao();
+    montarAlternador();
   }
 })();

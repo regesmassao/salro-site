@@ -946,3 +946,49 @@ html[data-tema="escuro"] .botao,html[data-tema="escuro"] .linha-inicio,
 html[data-tema="escuro"] .mapa-rodape a,html[data-tema="escuro"] .voltar-topo a{color:#fff}
 html[data-tema="escuro"] input,html[data-tema="escuro"] textarea,html[data-tema="escuro"] select{
   background:#0B1220;color:#fff;border-color:#26385C}
+
+/* ===== Escuro vivo aprovado 2026-12-23: topo preto, baixo vivo =====
+   Exemplo aprovado pelo Reges: topo preto (azul fora), linha fina
+   vermelha/dourada, faísca dourada viva e cartões saturados no preto. */
+html[data-tema="escuro"] .topo,
+html[data-tema="escuro"] .topo-solido{
+  background:#000;border-bottom:3px solid #FFC400;box-shadow:inset 180px 0 0 -177px #FF1744}
+html[data-tema="escuro"] .marca svg path{fill:#FFC400}
+html[data-tema="escuro"] .menu a:hover,
+html[data-tema="escuro"] .menu a:active{background:rgba(255,196,0,.18);color:#fff}
+html[data-tema="escuro"] .olho,
+html[data-tema="escuro"] .olho-vermelho{color:#FFC400}
+html[data-tema="escuro"] .faisca{color:#FFC400}
+html[data-tema="escuro"] .hero .lead,
+html[data-tema="escuro"] .hero-proposta .lead{color:#B9D7FF}
+html[data-tema="escuro"] .botao-vermelho{
+  background:#FF1744;border-color:#FF1744;color:#fff;
+  box-shadow:0 16px 34px -14px rgba(255,23,68,.9)}
+html[data-tema="escuro"] .botao-vermelho:hover{background:#E6003A;border-color:#E6003A}
+html[data-tema="escuro"] .linha-inicio{
+  background:#002B6B;border:2px solid #1677FF;color:#fff;
+  box-shadow:0 14px 30px -20px rgba(22,119,255,.95)}
+html[data-tema="escuro"] .linha-inicio span{color:#B9D7FF}
+html[data-tema="escuro"] .linha-inicio span:last-child{color:#FF526E}
+html[data-tema="escuro"] .cartao-guia{border-width:2px;box-shadow:none}
+html[data-tema="escuro"] .cartao-guia span{color:#FFF3F5}
+html[data-tema="escuro"] .pastel-1{background:#7A0019;border-color:#FF1744}
+html[data-tema="escuro"] .pastel-1 .seta-guia{color:#FF526E}
+html[data-tema="escuro"] .pastel-2{background:#8A5A00;border-color:#FFC400}
+html[data-tema="escuro"] .pastel-2 .seta-guia{color:#FFC400}
+html[data-tema="escuro"] .pastel-3{background:#006B3F;border-color:#00E676}
+html[data-tema="escuro"] .pastel-3 .seta-guia{color:#00E676}
+html[data-tema="escuro"] .pastel-4{background:#003B8F;border-color:#2196F3}
+html[data-tema="escuro"] .pastel-4 .seta-guia{color:#64B5F6}
+html[data-tema="escuro"] .pastel-5{background:#4A148C;border-color:#B388FF}
+html[data-tema="escuro"] .pastel-5 .seta-guia{color:#CE93D8}
+html[data-tema="escuro"] .botao-principal,
+html[data-tema="escuro"] .trilho-apps .cartao-app .botao{
+  background:#0057D9;border-color:#2196F3;color:#fff}
+html[data-tema="escuro"] .compartilhar-card,
+html[data-tema="escuro"] .passo-destaque,
+html[data-tema="escuro"] .rodape,
+html[data-tema="escuro"] .faixa{
+  background:#001B45;border-color:#1677FF}
+html[data-tema="escuro"] .arrastar-preenchimento{background:#FFC400}
+html[data-tema="escuro"] .toast{background:#FFC400;color:#000}
