@@ -806,3 +806,52 @@ body { background:#F7F9FC; padding-bottom:0; }
 .compartilhar-card button { background:transparent; border:0; color:#D7E1F0; font:inherit; font-size:18px; padding:6px 0; cursor:pointer; text-align:left; }
 .compartilhar-card button:active { color:#fff; outline:2px solid #E60012; }
 .linha-inicio span:last-child { grid-column:2; grid-row:1 / span 2; align-self:center; }
+
+
+/* ===== Marinho médio nítido 2026-12-23 =====
+   Reges: azul escuro apagado, site pouco nítido.
+   Marinho médio vivo + papel claro + texto/bordas com contraste forte. */
+:root{
+  --marinho:#14509B; --marinho-2:#1B62BC; --marinho-claro:#2F7BD1;
+  --papel-claro:#F4F8FE; --creme-suave:#F4F8FE;
+  --texto:#172B47; --texto-suave:#3E5878;
+  --borda:rgba(20,80,155,.24);
+  --sombra:0 2px 5px rgba(20,80,155,.08),0 14px 34px -14px rgba(20,80,155,.28);
+  --sombra-alta:0 3px 7px rgba(20,80,155,.10),0 26px 52px -18px rgba(20,80,155,.38);
+}
+body{background:#F4F8FE;color:#172B47}
+.topo-solido{background:linear-gradient(90deg,#1B62BC,#124A91);box-shadow:0 6px 22px -12px rgba(18,74,145,.65)}
+.marca,.menu a{color:#fff}
+.menu a{font-weight:700}
+.menu a:hover,.menu a:active{background:rgba(255,255,255,.18);color:#fff}
+.hero-proposta{background:#F4F8FE}
+.hero-proposta h1,.secao h2,.linha-inicio strong,.cartao-guia strong,.trilho-apps .cartao-app h3{color:#103F7D}
+.hero-proposta .lead,.linha-inicio span,.cartao-guia span,.trilho-apps .cartao-app p,.apoio{color:#314E73}
+.olho{color:#35577F;font-weight:800}
+.hero-proposta .sem-milagre{color:#405A7D}
+.linha-inicio,.recolhido{background:#fff;border:1.5px solid #B7CCE6;box-shadow:0 8px 24px -16px rgba(20,80,155,.35)}
+.cartao-guia{border:1.5px solid rgba(20,80,155,.20);box-shadow:0 8px 24px -18px rgba(20,80,155,.38)}
+.pastel-1{background:#FFE0DC}.pastel-2{background:#FFE9B8}.pastel-3{background:#D8F0DF}.pastel-4{background:#DCE9FF}.pastel-5{background:#E9DEFF}
+.botao-janelinha{background:#fff;border:2.5px solid #D90011;color:#C40010}
+.botao-vermelho{background:#D90011;border-color:#D90011;color:#fff}
+.botao-vermelho:hover{background:#B8000E}
+.trilho-apps .cartao-app{background:#fff;border:1.5px solid #B7CCE6;box-shadow:0 10px 28px -18px rgba(20,80,155,.38)}
+.trilho-apps .cartao-app .botao{background:#14509B;border-color:#14509B;color:#fff}
+.trilho-apps .cartao-app .botao:hover{background:#0F4388;border-color:#0F4388}
+.pontinhos span{background:#9DB9D9}
+.compartilhar-card,.passo-destaque,.rodape{background:linear-gradient(160deg,#1B62BC,#124A91);color:#fff}
+.compartilhar-card button{color:#fff;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+.passo-destaque h3,.passo-destaque .preco strong,.confirmar-titulo{color:#fff}
+.passo-destaque p,.passo-destaque .preco,.beneficios-claro li{color:#F2F7FF}
+.confirmar-compra{border-top-color:rgba(255,255,255,.42)}
+.arrastar{background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.72)}
+.arrastar-botao{background:#fff;color:#124A91}
+.arrastar-texto{color:#fff}
+.confirmar-ajuda,.prova-clara{color:#EAF2FF}
+.botao-alternativa{color:#fff;border:2px solid rgba(255,255,255,.78)}
+.rodape p,.mapa-rodape a,.voltar-topo a{color:#F2F7FF}
+.mapa-rodape{border-top-color:rgba(255,255,255,.36)}
+.mapa-rodape .mapa-titulo{color:#CFE1F7}
+.janelinha-fundo{background:rgba(18,74,145,.58)}
+.janelinha-fechar{border-color:#B7CCE6;color:#124A91}
+.toast{background:#124A91;color:#fff}
