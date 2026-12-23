@@ -761,3 +761,48 @@ button.cartao-guia { font: inherit; text-align: left; cursor: pointer; width: 10
   .arrastar-preenchimento, .pontinhos span, .linha-inicio { transition: none; }
   .janelinha { animation: none; }
 }
+
+/* ===== Proposta aplicada de verdade 2026-12-23 (tela 1/2/3) =====
+   Papel claro #F7F9FC + marinho #091835, vermelho Japão só ação/detalhe.
+   Cache-bust no HTML (styles.css?v=...) pra iPhone não segurar CSS antigo. */
+body { background:#F7F9FC; padding-bottom:0; }
+.topo-solido { background:#091835; padding:14px 20px; flex-wrap:nowrap; }
+.marca { color:#fff; font-size:26px; }
+.menu a { color:#fff; font-size:17px; padding:8px 10px; }
+.secao { max-width:760px; padding:44px 22px 10px; }
+.secao h2 { font-size:36px; color:#091835; }
+.olho { color:#5B6B82; }
+.olho-vermelho { color:#E60012; letter-spacing:.14em; }
+.hero-proposta { text-align:left; max-width:760px; margin:0 auto; padding:38px 22px 30px; background:#F7F9FC; }
+.hero-proposta h1 { color:#091835; font-size:clamp(38px,10vw,54px); line-height:1.12; margin:0 0 18px; max-width:560px; }
+.hero-proposta .lead { color:#4A5468; font-size:21px; margin:0 0 28px; max-width:520px; }
+.botao-vermelho { background:#E60012; border-color:#E60012; color:#fff; width:100%; border-radius:16px; font-size:20px; font-weight:800; min-height:64px; box-shadow:0 14px 28px -14px rgba(230,0,18,.65); }
+.botao-vermelho:hover { background:#C40010; }
+.hero-proposta .linhas-inicio { margin:22px 0 0; max-width:none; }
+.linha-inicio { border-radius:18px; padding:20px 22px; background:#fff; border:1px solid #DCE5F0; }
+.linha-inicio strong { font-size:22px; color:#091835; }
+.linha-inicio span { font-size:17px; color:#5B6B82; }
+.linha-inicio span:last-child { color:#E60012; font-size:30px; }
+.hero-proposta .sem-milagre { color:#5B6B82; margin:20px 0 0; font-size:16px; }
+/* Tela 2 guia pastel */
+.grade-guia { grid-template-columns:1fr; gap:16px; }
+@media (min-width:760px){ .grade-guia{grid-template-columns:1fr 1fr;} }
+.cartao-guia { min-height:104px; border-radius:20px; padding:22px 56px 20px 24px; border:1px solid rgba(9,24,53,.08); box-shadow:none; }
+.cartao-guia strong { font-size:24px; color:#091835; margin-bottom:4px; }
+.cartao-guia span { font-size:18px; color:#4A5468; }
+.cartao-guia .seta-guia { color:#E60012; font-size:34px; right:22px; }
+.pastel-1{background:#FDECEA}.pastel-2{background:#FFF3D6}.pastel-3{background:#E4F3E8}.pastel-4{background:#E8EEFB}.pastel-5{background:#F0E9FA}
+.botao-janelinha { width:100%; border:2px solid #E60012; color:#E60012; background:#fff; border-radius:16px; font-weight:800; }
+/* Tela 3 apps deslizando */
+.trilho-apps .cartao-app { background:#F7F9FC; border:1px solid #DCE5F0; border-radius:24px; padding:26px 24px; box-shadow:none; }
+.trilho-apps .cartao-app::before { display:none; }
+.icone-circulo { width:58px; height:58px; border-radius:50%; background:var(--acento,#091835); display:flex; align-items:center; justify-content:center; margin-bottom:18px; }
+.icone-circulo svg { width:26px; height:26px; }
+.trilho-apps .cartao-app h3 { font-size:28px; color:#091835; margin:0 0 8px; }
+.trilho-apps .cartao-app p { font-size:18px; color:#4A5468; }
+.trilho-apps .cartao-app .botao { width:100%; background:#091835; border-color:#091835; color:#fff; border-radius:14px; font-weight:800; }
+.compartilhar-card { background:#091835; color:#fff; border-radius:22px; padding:24px; margin:6px 0 22px; }
+.compartilhar-card strong { display:block; font-size:24px; margin-bottom:10px; }
+.compartilhar-card button { background:transparent; border:0; color:#D7E1F0; font:inherit; font-size:18px; padding:6px 0; cursor:pointer; text-align:left; }
+.compartilhar-card button:active { color:#fff; outline:2px solid #E60012; }
+.linha-inicio span:last-child { grid-column:2; grid-row:1 / span 2; align-self:center; }
