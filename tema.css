@@ -1,0 +1,37 @@
+/* Botão de tema + páginas do guia (tema claro papel / escuro preto Salro) */
+.tema-botao{
+  flex:none;min-height:44px;padding:9px 14px;border-radius:999px;cursor:pointer;
+  font:inherit;font-size:15px;font-weight:800;line-height:1;
+  background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55);
+  transition:transform 160ms ease,border-color 160ms ease,background 160ms ease;
+}
+.tema-botao:active{transform:scale(.96);border-color:#E60012;outline:2px solid #E60012;outline-offset:2px}
+html[data-tema="escuro"] .tema-botao{background:#0B1220;border-color:#CD9264;color:#fff}
+@media (max-width:480px){
+  .topo-solido{gap:2px 8px;padding:12px 14px}
+  .topo-solido .marca{font-size:20px}
+  .topo-solido .menu a{font-size:14px;padding:8px 5px}
+  .tema-botao{padding:9px 8px;font-size:13px}
+}
+
+/* Guia: cabeçalho com botão à direita */
+body.guia-pagina header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html[data-tema="escuro"]{color-scheme:dark}
+html[data-tema="escuro"] body.guia-pagina{background:#000;color:#fff}
+html[data-tema="escuro"] body.guia-pagina header{background:#000;border-bottom:2px solid #14509B}
+html[data-tema="escuro"] body.guia-pagina h1,
+html[data-tema="escuro"] body.guia-pagina h2{color:#fff}
+html[data-tema="escuro"] body.guia-pagina h2{border-bottom:2px solid #CD9264;padding-bottom:6px}
+html[data-tema="escuro"] body.guia-pagina .lead,
+html[data-tema="escuro"] body.guia-pagina p,
+html[data-tema="escuro"] body.guia-pagina li{color:#E8EEF8}
+html[data-tema="escuro"] body.guia-pagina .small,
+html[data-tema="escuro"] body.guia-pagina footer{color:#AFC2DE}
+html[data-tema="escuro"] body.guia-pagina .card{background:#0B1220;border:1.5px solid #26385C;color:#fff}
+html[data-tema="escuro"] body.guia-pagina .card b{color:#fff}
+html[data-tema="escuro"] body.guia-pagina .card span{color:#C7D3E6}
+html[data-tema="escuro"] body.guia-pagina .warn{background:#1A1408;border-left-color:#CD9264;color:#FFF3D6}
+html[data-tema="escuro"] body.guia-pagina .cta{background:#E60012;color:#fff}
+html[data-tema="escuro"] body.guia-pagina .cta2{border-color:#2F7BD1;color:#9CC4F5;background:#0B1220}
+html[data-tema="escuro"] body.guia-pagina a{color:#9CC4F5}
+html[data-tema="escuro"] body.guia-pagina header a{color:#fff}
