@@ -3,262 +3,201 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://salro-contador.salro.workers.dev; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Salro — Ferramentas passo a passo, feitas por quem vive o caminho</title>
-<meta name="description" content="A Salro transforma experiência de verdade — morar e trabalhar fora do seu país — em apps e guias simples, que economizam o seu tempo e deixam tudo claro.">
+<meta name="description" content="Manual do Brasileiro no Japão, guia gratuito por dor real e apps Salro: passo a passo de quem mora e trabalha no Japão, sem promessa milagrosa.">
 <link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
 </head>
 <body>
-
-<!-- Topo fixo translúcido: o visitante sempre sabe onde está e como voltar -->
-<header class="topo">
+<header class="topo topo-solido">
   <a class="marca" href="#inicio" aria-label="Salro — voltar ao início">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.9 6.2 4.8 10.1 11 11-6.2.9-10.1 4.8-11 11-.9-6.2-4.8-10.1-11-11C7.2 11.1 11.1 7.2 12 1z" fill="#CD9264"/></svg>
     Salro
   </a>
   <nav class="menu" aria-label="Menu principal">
     <a href="#inicio">Início</a>
-    <a href="#apps">Apps</a>
     <a href="guia/">Guia</a>
+    <a href="#apps">Apps</a>
     <a href="#manual">Manual</a>
-    <a href="#sobre">Sobre</a>
-    <a href="atualizacoes.html">Atualizações</a>
     <a href="#contato">Contato</a>
   </nav>
 </header>
 
 <main>
-
-  <!-- 1. Início — a promessa: a marca, a árvore e, em 5 segundos, o que a Salro é e pra quem é -->
-  <section id="inicio" class="hero">
-    <!-- Isotipo oficial aprovado (2026-12-04): S-árvore de traço contínuo,
-         copa com frutos, raízes e a faísca cobre grande no topo.
-         A imagem tem fundo marinho; as bordas fundem no degradê via CSS. -->
-    <img class="isotipo" src="isotipo-salro.webp" alt="Isotipo da Salro — árvore com faísca cobre" width="1600" height="1600">
-    <p class="nome">Salro</p>
-    <h1>Ferramentas passo a passo, feitas por quem vive o caminho</h1>
-    <p class="lead">A Salro transforma experiência de verdade — morar e trabalhar fora do seu país — em apps e guias simples, que economizam o seu tempo e deixam tudo claro.</p>
+  <section id="inicio" class="hero hero-claro">
+    <img class="isotipo isotipo-pequeno" src="isotipo-salro.webp" alt="Isotipo da Salro — árvore com faísca" width="1600" height="1600">
+    <h1>Morar e trabalhar no Japão, sem errar na ordem</h1>
+    <p class="lead">Passo a passo de quem vive o caminho: documentos, chegada, trabalho, dinheiro e impostos — em português simples.</p>
+    <p><a class="botao botao-principal botao-grande" data-abrindo href="https://regesmassao.github.io/salro-manual/">Descobrir meu caminho</a></p>
+    <div class="linhas-inicio">
+      <a class="linha-inicio" data-abrindo href="https://regesmassao.github.io/salro-manual/"><strong>Etapa 1 grátis</strong><span>Documentos por geração: nisei, sansei, yonsei e Working Holiday</span><span aria-hidden="true">→</span></a>
+      <a class="linha-inicio" href="#manual"><strong>Manual completo</strong><span>12 capítulos, do embarque à vida organizada</span><span aria-hidden="true">→</span></a>
+    </div>
     <p class="sem-milagre">Sem promessa milagrosa. Só o passo a passo de quem já passou por isso.</p>
-    <p><a class="botao botao-hero" href="#apps">Conhecer os apps</a></p>
   </section>
 
-  <!-- 2. Início — a prova: é real, é usado todo dia, a jornada é documentada -->
-  <div class="faixa">
-    <section class="secao secao-estreita">
-      <p class="olho"><span class="faisca" aria-hidden="true">✦</span>A prova</p>
-      <h2>Não é teoria. É uso diário.</h2>
-      <p>Cada app da Salro nasceu de um problema real da nossa vida no Japão — salário, recibos, contas, imposto — e é usado todos os dias, por gente de verdade, antes de ser oferecido a qualquer outra pessoa.</p>
-      <p>E a jornada inteira é documentada: cada erro, cada correção e cada acerto viram registro. É assim que o próximo produto nasce melhor que o anterior.</p>
-    </section>
-  </div>
-
-  <!-- Guia gratuito: 5 dores reais, entrada pela casa antes do Manual -->
   <section id="guia" class="secao secao-guia">
     <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Guia gratuito</p>
-    <h2>Guia: por onde começar</h2>
-    <p class="apoio">Cinco guias gratuitos, um por dor real de quem está vindo morar e trabalhar no Japão. Toque no seu caso:</p>
+    <h2>Por onde começar</h2>
+    <p class="apoio">Cinco guias, um por dor real. Toque no seu caso: abre uma janelinha, você lê e fecha sem perder o lugar.</p>
     <div class="grade-guia">
-      <a class="cartao-guia" href="guia/documentos-sansei-japao/"><strong>Sansei: quais documentos juntar primeiro?</strong><span>Koseki dos avós, cadeia de certidões e o erro que faz pagar duas vezes.</span><span class="seta-guia" aria-hidden="true">→</span></a>
-      <a class="cartao-guia" href="guia/yonsei-apoiador-japao/"><strong>Yonsei: sem apoiador, não tem caminho</strong><span>O que é o supporter obrigatório e quem pode ser.</span><span class="seta-guia" aria-hidden="true">→</span></a>
-      <a class="cartao-guia" href="guia/working-holiday-japao-curriculo/"><strong>Working Holiday: o currículo que não te reprova</strong><span>Currículo e plano de 1 ano, na ordem certa.</span><span class="seta-guia" aria-hidden="true">→</span></a>
-      <a class="cartao-guia" href="guia/custo-ate-primeiro-salario-japao/"><strong>O custo até o primeiro salário (a conta real)</strong><span>Quanto levar para aguentar até o dinheiro entrar.</span><span class="seta-guia" aria-hidden="true">→</span></a>
-      <a class="cartao-guia" href="guia/juminzei-segundo-ano-japao/"><strong>Juminzei: a conta do segundo ano</strong><span>O imposto municipal que pega quem chegou de surpresa.</span><span class="seta-guia" aria-hidden="true">→</span></a>
+      <button type="button" class="cartao-guia" data-guia data-titulo="Sansei: quais documentos juntar primeiro?" data-resumo="Koseki dos avós, cadeia de certidões e a ordem que evita pagar duas vezes pelo mesmo documento." data-link="guia/documentos-sansei-japao/"><strong>Sansei: documentos</strong><span>Koseki, certidões e a ordem certa</span><span class="seta-guia" aria-hidden="true">→</span></button>
+      <button type="button" class="cartao-guia" data-guia data-titulo="Yonsei: sem apoiador, não tem caminho" data-resumo="O supporter é obrigatório nos 3 primeiros anos. Quem pode ser, o que ele assina e o que ele não é." data-link="guia/yonsei-apoiador-japao/"><strong>Yonsei: apoiador</strong><span>Quem pode ser e o que ele faz</span><span class="seta-guia" aria-hidden="true">→</span></button>
+      <button type="button" class="cartao-guia" data-guia data-titulo="Working Holiday: o currículo que não te reprova" data-resumo="Currículo, plano de 1 ano e carta de intenção na ordem que o consulado espera." data-link="guia/working-holiday-japao-curriculo/"><strong>Working Holiday</strong><span>Currículo e plano de 1 ano</span><span class="seta-guia" aria-hidden="true">→</span></button>
+      <button type="button" class="cartao-guia" data-guia data-titulo="O custo até o primeiro salário" data-resumo="A conta real dos primeiros 60 dias: quanto levar para aguentar até o dinheiro entrar." data-link="guia/custo-ate-primeiro-salario-japao/"><strong>Custo até o 1º salário</strong><span>A reserva dos primeiros 60 dias</span><span class="seta-guia" aria-hidden="true">→</span></button>
+      <button type="button" class="cartao-guia" data-guia data-titulo="Juminzei: a conta do segundo ano" data-resumo="O imposto municipal que chega no segundo ano e pega quem não provisionou de surpresa." data-link="guia/juminzei-segundo-ano-japao/"><strong>Juminzei</strong><span>A conta do segundo ano</span><span class="seta-guia" aria-hidden="true">→</span></button>
     </div>
-    <p><a class="botao botao-principal" href="guia/">Ver o Guia completo</a></p>
+    <p><a class="botao" href="guia/">Ver o Guia completo</a></p>
   </section>
 
-  <!-- 3. Apps: os 6, cada um com sua cor, um benefício, um caminho -->
   <section id="apps" class="secao">
     <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Apps</p>
     <h2>Os apps da Salro</h2>
-    <p class="apoio">Uma família só: mesma base, mesma linguagem, cada um com a sua cor — e um trabalho bem definido. Os apps estão <strong>em desenvolvimento</strong>, em uso diário e teste (versão beta) antes do lançamento oficial: aqui, nada é oferecido antes de estar pronto.</p>
-
-    <div class="grade-apps">
-      <article class="cartao-app" style="--acento:#CD9264">
-        <span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-        <h3>Salro Salário <span class="selo">versão beta</span></h3>
-        <p>Saiba exatamente quanto você ganha, hora a hora — e confira o holerite sem surpresa.</p>
-        <a class="botao" href="https://regesmassao.github.io/meu-salario-japao/">Abrir o Salário</a>
-      </article>
-
-      <article class="cartao-app" style="--acento:#B45309">
-        <span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg></span>
-        <h3>Salro Recibos <span class="selo">versão beta</span></h3>
-        <p>Fotografe o recibo e nunca mais perca uma conta: tudo registrado, fiel ao papel.</p>
-        <a class="botao" href="https://regesmassao.github.io/-meus-recibos-jp/">Abrir o Recibos</a>
-      </article>
-
+    <p class="apoio">Deslize para o lado ou toque em <strong>Abrir</strong>. Uma família só: mesma base, cada app com sua cor e um trabalho definido. Em uso diário e teste antes do lançamento oficial.</p>
+    <div class="trilho-apps" id="trilho-apps" aria-label="Apps da Salro, deslize para o lado">
       <article class="cartao-app" style="--acento:#E60012">
         <span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.6-4.5-2-8-2v14c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V4c-3.5 0-6 .4-8 2z"/><path d="M12 6v14"/></svg></span>
-        <h3>Salro Manual <span class="selo">versão beta</span></h3>
-        <p>O Manual do Brasileiro no Japão no seu bolso: o passo a passo de quem já mora aqui.</p>
-        <a class="botao" href="https://regesmassao.github.io/salro-manual/">Abrir o Manual</a>
+        <h3>Salro Manual</h3>
+        <p>Como faço sem errar: Etapa 1, diagnóstico e os 12 capítulos no bolso.</p>
+        <a class="botao" data-abrindo href="https://regesmassao.github.io/salro-manual/">Abrir</a>
       </article>
-
+      <article class="cartao-app" style="--acento:#CD9264">
+        <span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <h3>Salro Salário</h3>
+        <p>Quanto ganho, hora a hora — e o holerite conferido sem surpresa.</p>
+        <a class="botao" data-abrindo href="https://regesmassao.github.io/meu-salario-japao/">Abrir</a>
+      </article>
+      <article class="cartao-app" style="--acento:#B45309">
+        <span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg></span>
+        <h3>Salro Recibos</h3>
+        <p>Pra onde foi: fotografe o recibo e nunca mais perca uma conta.</p>
+        <a class="botao" data-abrindo href="https://regesmassao.github.io/-meus-recibos-jp/">Abrir</a>
+      </article>
       <article class="cartao-app" style="--acento:#7C5CD6">
-        <span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg></span>
-        <h3>Salro Central <span class="selo">versão beta</span></h3>
-        <p>A vida inteira num painel só: dinheiro, contas e provisões do ano, de relance.</p>
-        <a class="botao" href="https://regesmassao.github.io/salro-central/">Abrir a Central</a>
+        <span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
+        <h3>Salro Central</h3>
+        <p>A vida está progredindo? Dinheiro, contas e provisões num painel só.</p>
+        <a class="botao" data-abrindo href="https://regesmassao.github.io/salro-central/">Abrir</a>
       </article>
-
-      <article class="cartao-app" style="--acento:#D6540A">
-        <span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.2" cy="8.2" r="1.6"/></svg></span>
-        <h3>Salro Vendas <span class="selo">versão beta</span></h3>
-        <p>Suas vendas organizadas, venda a venda, sem planilha confusa.</p>
-        <a class="botao" href="atualizacoes.html#vendas">Ver as atualizações</a>
-      </article>
-
       <article class="cartao-app" style="--acento:#0B7A55">
         <span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 16.5l2-2.5 2 1.5 2.5-3.5"/></svg></span>
-        <h3>Meu IR <span class="selo">versão beta</span></h3>
-        <p>A declaração de IR dos seus investimentos no Brasil, sem medo e sem contador pra rotina.</p>
-        <a class="botao" href="https://regesmassao.github.io/minha-declaracao-ir/">Abrir o Meu IR</a>
+        <h3>Meu IR</h3>
+        <p>Quanto tenho: a declaração dos investimentos no Brasil, sem medo.</p>
+        <a class="botao" data-abrindo href="https://regesmassao.github.io/minha-declaracao-ir/">Abrir</a>
+      </article>
+      <article class="cartao-app" style="--acento:#D6540A">
+        <span class="icone-app" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.2" cy="8.2" r="1.6"/></svg></span>
+        <h3>Salro Vendas</h3>
+        <p>O negócio se paga? Vendas, custo e resultado sem planilha confusa.</p>
+        <a class="botao" href="atualizacoes.html#vendas">Ver atualizações</a>
       </article>
     </div>
-
-    <p class="completam"><strong>Apps que se completam:</strong> o <strong>Salário</strong> mostra o que entra, o <strong>Recibos</strong> mostra o que sai, e a <strong>Central</strong> junta tudo num painel só.</p>
-    <p class="apoio">Os apps são sempre para facilitar a vida. Eles não substituem as regras da vida real — o papel, o holerite e a data impressa continuam mandando. O app só deixa tudo mais fácil de enxergar.</p>
+    <div class="pontinhos" id="pontinhos-apps" aria-hidden="true"></div>
+    <p class="apoio">Os apps facilitam a vida; não substituem as regras da vida real. O papel, o holerite e a data impressa continuam mandando.</p>
   </section>
 
-  <!-- 4. Manual e produtos: a escada — é a seção que vende, sem parecer que quer vender -->
   <section id="manual" class="secao">
-    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Manual e produtos</p>
-    <h2>Comece por onde você está</h2>
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Manual completo</p>
+    <h2>Quanto vale 5 anos da sua vida?</h2>
+    <article class="passo passo-destaque manual-unico">
+      <h3>Manual do Brasileiro no Japão</h3>
+      <p>Os 12 capítulos: a jornada inteira, do embarque à vida organizada — documentos, moradia, trabalho, dinheiro, impostos, saúde e o dia a dia. Escrito por quem viveu cada capítulo.</p>
+      <p class="preco">Primeiros 100 leitores:<strong><s class="ancora">R$ 997</s> R$ 197</strong></p>
+      <ul class="beneficios beneficios-claro">
+        <li>✓ Etapa 1 grátis antes de comprar: descubra seu caminho e junte os documentos</li>
+        <li>✓ 12 capítulos em português simples, cada termo em japonês explicado</li>
+        <li>✓ Conta Salro: comprou, liberou no seu e-mail, em qualquer celular</li>
+        <li>✓ Garantia de 7 dias</li>
+      </ul>
 
-    <div class="escada">
-      <article class="passo">
-        <span class="numero" aria-hidden="true">1</span>
-        <p class="rotulo-passo">Passo 1</p>
-        <h3>Chegada ao Japão sem perrengue <span class="selo">mini-guia</span></h3>
-        <p>Os 3 primeiros capítulos do Manual, pra quem está se preparando pra vir <strong>morar e trabalhar</strong> no Japão — não é pra turista. É o mapa dos primeiros dias: o que fazer, em que ordem, sem cair nos erros que custam caro.</p>
-        <p class="preco">Investimento: <strong>R$ 47</strong></p>
-        <ul class="beneficios">
-          <li>✓ Os 3 primeiros capítulos do Manual, em português simples</li>
-          <li>✓ A ordem certa dos primeiros dias: o que fazer primeiro</li>
-          <li>✓ Os erros que custam caro — pra você não pagar por eles</li>
-        </ul>
-        <p><a class="botao botao-acao" href="https://regesmassao.github.io/salro-vendas/chegada/">Conhecer o mini-guia</a></p>
-        <p class="prova-botao">Pagamento por Pix, acesso pelo Kiwify. Escrito por quem mora e trabalha no Japão — a jornada inteira é documentada, erro por erro.</p>
-      </article>
-
-      <article class="passo passo-destaque">
-        <span class="numero" aria-hidden="true">2</span>
-        <p class="rotulo-passo">Passo 2</p>
-        <h3>Manual do Brasileiro no Japão <span class="selo">completo · em breve</span></h3>
-        <p>Os 12 capítulos: a jornada inteira, do embarque à vida organizada — moradia, trabalho, dinheiro, impostos, saúde e o dia a dia. Escrito por quem viveu cada capítulo.</p>
-        <p class="preco">Lançamento, primeiros 100 leitores:<strong><s class="ancora">R$ 997</s> R$ 197</strong></p>
-        <ul class="beneficios beneficios-claro">
-          <li>✓ Os 12 capítulos: moradia, trabalho, dinheiro, impostos e saúde</li>
-          <li>✓ Cada termo em japonês explicado em português, sem juridiquês</li>
-          <li>✓ O passo a passo completo, do embarque à vida organizada</li>
-        </ul>
-        <p class="prova-botao prova-clara">Quem começa pelo mini-guia, o próximo passo natural é este Manual completo.</p>
-        <blockquote class="gancho">Quanto vale 5 anos da sua vida?<span class="resto">Este Manual levou poucos dias pra ser escrito — e 5 anos de erros e acertos vividos primeiro.</span></blockquote>
-      </article>
-    </div>
+      <div class="confirmar-compra">
+        <p class="confirmar-titulo" id="confirmar-titulo">Arraste para confirmar</p>
+        <div class="arrastar" id="arrastar" data-destino="https://regesmassao.github.io/salro-manual/">
+          <div class="arrastar-preenchimento" id="arrastar-preenchimento"></div>
+          <button type="button" class="arrastar-botao" id="arrastar-botao" aria-describedby="confirmar-titulo confirmar-ajuda" aria-label="Arraste para a direita para confirmar e abrir o Manual">→</button>
+          <span class="arrastar-texto" id="arrastar-texto">Arraste para a direita →</span>
+        </div>
+        <p class="confirmar-ajuda" id="confirmar-ajuda">Não é um clique simples: arraste até o fim para confirmar, sem compra por engano.</p>
+        <button type="button" class="botao botao-alternativa" id="confirmar-botao">Prefere tocar? Confirmar com botão</button>
+        <p class="prova-botao prova-clara">O checkout do lançamento abre em breve. Ao confirmar, você entra agora na Etapa 1 grátis do Manual — sem pagar nada nesta etapa.</p>
+      </div>
+    </article>
   </section>
 
-  <!-- 5. Sobre: a história e Missão/Visão/Valores oficiais (texto integral aprovado) -->
   <section id="sobre" class="secao">
     <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Sobre</p>
     <h2>Quem faz a Salro</h2>
-    <p class="apoio">A Salro nasceu da jornada de um brasileiro comum que saiu do Brasil, construiu a vida no Japão ao lado da esposa e decidiu documentar tudo: o que deu certo, o que deu errado e o que ele faria de novo.</p>
-    <p class="apoio">Nada aqui é promessa de enriquecimento. É tempo economizado: cada app e cada guia existe pra que você não precise gastar os seus anos aprendendo o que já foi aprendido — e pago — por outra pessoa.</p>
-
-    <div class="mv">
-      <article class="cartao-mv">
-        <h3><span class="faisca" aria-hidden="true">✦</span>Missão</h3>
-        <p>Ajudar pessoas a ganharem tempo e clareza na vida real, transformando experiência vivida em ferramentas e guias passo a passo que facilitam o caminho de quem está na mesma jornada.</p>
-      </article>
-
-      <article class="cartao-mv">
-        <h3><span class="faisca" aria-hidden="true">✦</span>Visão</h3>
-        <p>Ser a referência de quem constrói vida fora do seu país — e a prova documentada de que uma pessoa comum, errando e corrigindo, constrói liberdade de tempo, de lugar e de dinheiro, e deixa um legado.</p>
-      </article>
-    </div>
-
-    <h3>Valores</h3>
-    <ol class="valores">
-      <li><strong>Pessoas primeiro.</strong> Dinheiro é consequência de ajudar — e é ferramenta, nunca o objetivo.</li>
-      <li><strong>Facilitar, não substituir.</strong> A vida real manda; a tecnologia ajuda.</li>
-      <li><strong>Verdade nos números.</strong> Registro fiel à fonte; estimativa sempre rotulada como estimativa.</li>
-      <li><strong>Errar, corrigir e documentar.</strong> Cada passo vira combustível do próximo produto.</li>
-      <li><strong>Pensar grande desde o começo.</strong> Pra não ter trabalho dobrado.</li>
-      <li><strong>Sem poluição.</strong> Tudo que existe tem uma função; o que é só enfeite, não entra.</li>
-    </ol>
+    <p class="apoio">Um brasileiro comum que construiu a vida no Japão ao lado da esposa e decidiu documentar tudo: o que deu certo, o que deu errado e o que faria de novo. Nada aqui é promessa de enriquecimento — é tempo economizado.</p>
+    <details class="recolhido">
+      <summary>Missão, visão e valores</summary>
+      <p><strong>Missão:</strong> ajudar pessoas a ganharem tempo e clareza na vida real, transformando experiência vivida em ferramentas e guias passo a passo.</p>
+      <p><strong>Visão:</strong> ser a referência de quem constrói vida fora do seu país — e a prova documentada de que uma pessoa comum constrói liberdade de tempo, de lugar e de dinheiro, e deixa um legado.</p>
+      <ol class="valores">
+        <li><strong>Pessoas primeiro.</strong> Dinheiro é consequência de ajudar — e é ferramenta, nunca o objetivo.</li>
+        <li><strong>Facilitar, não substituir.</strong> A vida real manda; a tecnologia ajuda.</li>
+        <li><strong>Verdade nos números.</strong> Estimativa sempre rotulada como estimativa.</li>
+        <li><strong>Errar, corrigir e documentar.</strong> Cada passo vira combustível do próximo produto.</li>
+        <li><strong>Pensar grande desde o começo.</strong> Pra não ter trabalho dobrado.</li>
+        <li><strong>Sem poluição.</strong> Tudo que existe tem função; o que é só enfeite, não entra.</li>
+      </ol>
+    </details>
   </section>
 
-  <!-- 6. Contato: um caminho só e claro -->
   <section id="contato" class="secao">
     <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Contato</p>
     <h2>Fale com a Salro</h2>
     <p class="apoio">Acompanhe a jornada e os lançamentos:</p>
     <p class="contato-links">
-      <a class="botao" href="https://www.instagram.com/regesmassao">📷 Instagram @regesmassao</a>
-      <a class="botao" href="https://www.youtube.com/@regesivp">▶️ YouTube @regesivp</a>
+      <a class="botao" data-abrindo href="https://www.instagram.com/regesmassao" rel="noopener"><svg class="icone-linha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>Instagram @regesmassao</a>
+      <a class="botao" data-abrindo href="https://www.youtube.com/@regesivp" rel="noopener"><svg class="icone-linha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor"/></svg>YouTube @regesivp</a>
+      <button type="button" class="botao" id="copiar-site">Copiar link do site</button>
     </p>
   </section>
-
 </main>
 
-<!-- Rodapé: a árvore, o nome, a frase de posicionamento. Nada além disso -->
 <footer class="rodape">
-  <svg class="arvore" viewBox="0 0 200 215" aria-hidden="true">
-    <g fill="none" stroke="#FFF8EC" stroke-linecap="round">
-      <path d="M100 208 C99 178 99 150 100 122 C100 100 100 76 100 54" stroke-width="7"/>
-      <path d="M100 156 C82 148 64 134 51 112" stroke-width="4.5"/>
-      <path d="M100 156 C118 148 136 134 149 112" stroke-width="4.5"/>
-      <path d="M100 128 C84 118 70 102 61 82" stroke-width="4"/>
-      <path d="M100 128 C116 118 130 102 139 82" stroke-width="4"/>
-      <path d="M100 102 C89 92 81 78 77 60" stroke-width="3.5"/>
-      <path d="M100 102 C111 92 119 78 123 60" stroke-width="3.5"/>
-    </g>
-    <g fill="#FFF8EC">
-      <circle cx="50" cy="106" r="5.5"/>
-      <circle cx="150" cy="106" r="5.5"/>
-      <circle cx="60" cy="76" r="5"/>
-      <circle cx="140" cy="76" r="5"/>
-      <circle cx="77" cy="54" r="4.5"/>
-      <circle cx="123" cy="54" r="4.5"/>
-    </g>
-    <path d="M100 6c1.6 12.4 9.6 20.4 22 22-12.4 1.6-20.4 9.6-22 22-1.6-12.4-9.6-20.4-22-22 12.4-1.6 20.4-9.6 22-22z" fill="#CD9264"/>
-  </svg>
   <p class="nome-rodape">Salro</p>
-  <p><strong>Salro</strong> — liberdade, tempo e legado.</p>
-  <p>Ferramentas passo a passo, feitas por quem vive o caminho.</p>
+  <p>Valorizando cada momento.</p>
   <nav class="mapa-rodape" aria-label="Mapa do site">
     <div>
       <p class="mapa-titulo">A casa</p>
       <a href="#inicio">Início</a>
-      <a href="#apps">Apps</a>
       <a href="guia/">Guia gratuito</a>
-      <a href="#manual">Manual e produtos</a>
-      <a href="#sobre">Sobre</a>
+      <a href="#apps">Apps</a>
+      <a href="#manual">Manual completo</a>
       <a href="atualizacoes.html">Atualizações</a>
-      <a href="#contato">Contato</a>
     </div>
     <div>
       <p class="mapa-titulo">Os apps</p>
+      <a href="https://regesmassao.github.io/salro-manual/">Salro Manual</a>
       <a href="https://regesmassao.github.io/meu-salario-japao/">Salro Salário</a>
       <a href="https://regesmassao.github.io/-meus-recibos-jp/">Salro Recibos</a>
-      <a href="https://regesmassao.github.io/salro-manual/">Salro Manual</a>
       <a href="https://regesmassao.github.io/salro-central/">Salro Central</a>
       <a href="https://regesmassao.github.io/minha-declaracao-ir/">Meu IR</a>
     </div>
     <div>
       <p class="mapa-titulo">Acompanhe</p>
-      <a href="https://www.instagram.com/regesmassao">Instagram @regesmassao</a>
-      <a href="https://www.youtube.com/@regesivp">YouTube @regesivp</a>
+      <a href="https://www.instagram.com/regesmassao" rel="noopener">Instagram @regesmassao</a>
+      <a href="https://www.youtube.com/@regesivp" rel="noopener">YouTube @regesivp</a>
     </div>
   </nav>
   <p class="voltar-topo"><a href="#inicio">↑ Voltar ao topo</a></p>
 </footer>
 
-<!-- Barra fixa de ação (padrão Amazon modelado pra comparação):
-     um único botão dominante, sempre visível no celular. -->
-<div class="barra-acao">
-  <a class="botao botao-acao" href="https://regesmassao.github.io/salro-vendas/chegada/">Mini-guia da chegada — R$ 47</a>
+<div class="barra-acao barra-solida">
+  <a class="botao botao-acao" href="#manual">Manual completo — R$ 197</a>
 </div>
 
+<div class="janelinha-fundo" id="janelinha-fundo" hidden>
+  <div class="janelinha" role="dialog" aria-modal="true" aria-labelledby="janelinha-titulo">
+    <button type="button" class="janelinha-fechar" id="janelinha-fechar" aria-label="Fechar">✕</button>
+    <h3 id="janelinha-titulo"></h3>
+    <p id="janelinha-resumo"></p>
+    <a class="botao botao-principal" id="janelinha-link" href="guia/">Ler o guia grátis</a>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
