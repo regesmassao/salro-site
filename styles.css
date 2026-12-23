@@ -855,3 +855,21 @@ body{background:#F4F8FE;color:#172B47}
 .janelinha-fundo{background:rgba(18,74,145,.58)}
 .janelinha-fechar{border-color:#B7CCE6;color:#124A91}
 .toast{background:#124A91;color:#fff}
+
+/* ===== Tema claro forçado 2026-12-23 =====
+   iPhone em dark mode invertia papel claro (fundo preto, pastel escuro).
+   Salro é papel claro + marinho sempre: color-scheme only light +
+   cores fixas reafirmadas mesmo em prefers-color-scheme: dark. */
+:root{color-scheme:only light}
+html{background:#F4F8FE}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:only light}
+  html,body{background:#F4F8FE;color:#172B47}
+  .hero-proposta,.hero-claro{background:#F4F8FE;color:#172B47}
+  .hero-proposta h1,.secao h2,.linha-inicio strong,.cartao-guia strong,.trilho-apps .cartao-app h3{color:#103F7D}
+  .hero-proposta .lead,.linha-inicio span,.cartao-guia span,.trilho-apps .cartao-app p,.apoio,.hero-proposta .sem-milagre{color:#314E73}
+  .linha-inicio,.recolhido,.trilho-apps .cartao-app,.janelinha{background:#fff;color:#172B47}
+  .pastel-1{background:#FFE0DC}.pastel-2{background:#FFE9B8}.pastel-3{background:#D8F0DF}.pastel-4{background:#DCE9FF}.pastel-5{background:#E9DEFF}
+  .botao-janelinha{background:#fff;color:#C40010}
+  input,textarea,select{background:#fff;color:#172B47}
+}
