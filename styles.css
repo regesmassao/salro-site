@@ -1203,3 +1203,21 @@ body.home-salro .hero-proposta .linha-inicio:hover{background:#EEF4FC;color:#000
 body.home-salro .hero-proposta .linha-inicio strong,
 body.home-salro .hero-proposta .linha-inicio span{color:#000}
 body.home-salro .hero-proposta .linha-inicio span:last-child{color:#C9A227}
+
+/* ===== Rodape claro 2026-12-24 =====
+   Pedido do Reges pela foto: mesmo padrao dos cards — onde estava
+   azul escuro, papel claro; letras pretas; dourado no detalhe;
+   isotipo assinando. Todas as paginas, nos dois temas. */
+html[data-tema] .rodape,html[data-tema] body.home-salro .rodape{
+  background:#F7F9FC;color:#000;
+  border-top:2px solid #C9A227;border-left:0;border-right:0;border-bottom:0;
+  box-shadow:0 -14px 30px -22px rgba(201,162,39,.75);
+}
+html[data-tema] .rodape p,html[data-tema] body.home-salro .rodape p,html[data-tema] .rodape .nome-rodape{color:#000}
+html[data-tema] .rodape .mapa-rodape{border-top:1px solid #C9A227}
+html[data-tema] .rodape .mapa-rodape .mapa-titulo{color:#9A7B1A}
+html[data-tema] .rodape .mapa-rodape a,html[data-tema] body.home-salro .mapa-rodape a,
+html[data-tema] .rodape .voltar-topo a,html[data-tema] body.home-salro .voltar-topo a{color:#000}
+html[data-tema] .rodape .mapa-rodape a:hover,
+html[data-tema] .rodape .voltar-topo a:hover{color:#9A7B1A}
+.rodape .isotipo-rodape{border:2px solid #C9A227}

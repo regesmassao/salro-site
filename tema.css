@@ -53,3 +53,14 @@ html[data-tema="escuro"] body.guia-pagina .cta2{
   border-color:#2196F3;color:#90CAF9;background:#002B6B}
 html[data-tema="escuro"] body.guia-pagina a{color:#90CAF9}
 html[data-tema="escuro"] body.guia-pagina header a{color:#fff}
+
+/* Rodape claro 2026-12-24: papel claro, preto, dourado, isotipo */
+body.guia-pagina footer{
+  background:#F7F9FC;color:#000;border-top:2px solid #C9A227;
+  padding:28px 20px 32px;text-align:center;font-size:15px;
+}
+body.guia-pagina footer .isotipo-rodape{
+  display:block;width:72px;height:72px;object-fit:cover;
+  margin:0 auto 12px;border-radius:18px;border:2px solid #C9A227;
+}
+html[data-tema="escuro"] body.guia-pagina footer{color:#000}
