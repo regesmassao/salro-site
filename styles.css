@@ -1154,3 +1154,36 @@ html[data-tema="claro"] body.home-salro .mapa-rodape .mapa-titulo{color:#5B7DA6}
 html[data-tema="claro"] body.home-salro .mapa-rodape a,
 html[data-tema="claro"] body.home-salro .voltar-topo a{color:#14509B}
 html[data-tema="claro"] body.home-salro .mapa-rodape a:hover{color:#0F4388}
+
+/* ===== Home vitrine Apple modelada 2026-12-24 =====
+   Foto grande, titulo, frase, Saiba mais / Comprar. Clean claro,
+   sem poluicao: cada elemento tem funcao. */
+.vitrines{padding:0}
+.vitrine{text-align:center;padding:56px 20px 0;background:#F7F9FC}
+.vitrine:nth-child(even){background:#EEF4FC}
+.vitrine h3{font-size:clamp(38px,9vw,56px);line-height:1.05;margin:0;color:#103F7D;letter-spacing:-.02em}
+.vitrine-frase{font-size:clamp(20px,5vw,27px);line-height:1.3;color:#314E73;margin:14px auto 8px;max-width:620px}
+.vitrine-preco{font-size:19px;font-weight:800;color:#172B47;margin:0}
+.vitrine-preco span{font-weight:600;color:#5B7DA6;font-size:16px}
+.vitrine-botoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 30px}
+.vitrine-botoes .botao{border-radius:999px;padding:14px 30px;font-size:18px;font-weight:750;min-height:54px}
+.botao-saiba{background:#14509B;border:2px solid #14509B;color:#fff}
+.botao-saiba:hover{background:#0F4388}
+.botao-comprar{background:transparent;border:2px solid var(--acento);color:#14509B}
+.botao-comprar:hover{background:#fff}
+.vitrine-foto{height:min(58vw,520px);max-width:980px;margin:0 auto;border-radius:28px 28px 0 0;background-size:cover;background-position:center;box-shadow:0 -12px 34px -22px rgba(20,80,155,.5)}
+.vitrine-outros{display:grid;gap:12px;max-width:640px;margin:0 auto;padding:34px 20px 8px;background:#F7F9FC}
+.vitrine-outros a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;background:#fff;border:1.5px solid #B7CCE6;border-radius:18px;padding:16px 20px;color:#172B47;text-decoration:none;text-align:left}
+.vitrine-outros strong{color:#103F7D;font-size:19px}
+.vitrine-outros span{color:#314E73}
+.vitrine-outros span:last-child{grid-row:1/span 2;color:#E60012;font-size:24px;font-weight:800}
+.vitrines .compartilhar-card{max-width:640px;margin:18px auto 0}
+html[data-tema="escuro"] .vitrine,html[data-tema="escuro"] .vitrine-outros{background:#000}
+html[data-tema="escuro"] .vitrine:nth-child(even){background:#0B1220}
+html[data-tema="escuro"] .vitrine h3{color:#fff}
+html[data-tema="escuro"] .vitrine-frase{color:#C7D3E6}
+html[data-tema="escuro"] .vitrine-preco{color:#fff}
+html[data-tema="escuro"] .botao-comprar{color:#fff}
+html[data-tema="escuro"] .vitrine-outros a{background:#0B1220;border-color:#26385C;color:#fff}
+html[data-tema="escuro"] .vitrine-outros strong{color:#fff}
+html[data-tema="escuro"] .vitrine-outros span{color:#C7D3E6}
