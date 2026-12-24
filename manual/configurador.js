@@ -129,7 +129,7 @@
   /* editar na sacola do topo reflete aqui */
   document.addEventListener("salro-sacola", function (ev) {
     var sacola = ev.detail;
-    if (!sacola || !sacola.montado) return;
+    if (!sacola) return; if (!sacola.montado) sacola = { apps: [], plataforma: null, montado: false };
     var mudou = false;
     Object.keys(NOMES).forEach(function (slug) {
       var quer = sacola.apps.indexOf(slug) !== -1;

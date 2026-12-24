@@ -179,22 +179,38 @@
     var lista = document.createElement("ul");
     lista.className = "topo-lista";
     var html = '<li><div class="topo-item"><span class="topo-ponto" style="background:#E60012"></span>' +
-      "<span><b>Manual completo</b><span>Incluído sempre</span></span>" +
-      '<span class="topo-preco">' + brl(PRECOS.manual) + "</span></div></li>";
+      "<span><b>Manual completo</b><span>Na sacola</span></span>" +
+      '<span class="topo-preco">' + brl(PRECOS.manual) + "</span>" +
+      '<button type="button" class="topo-excluir" data-excluir="manual" aria-label="Excluir Manual completo da sacola">Excluir</button></div></li>';
     APPS.forEach(function (app) {
       var dentro = s.apps.indexOf(app.slug) !== -1;
-      html += '<li><button type="button" class="topo-item" data-sacola-app="' + app.slug + '" aria-pressed="' + dentro + '">' +
+      html += '<li><div class="topo-item">' +
         '<span class="topo-ponto" style="background:' + app.cor + '"></span>' +
-        "<span><b>" + app.nome + "</b><span>" + (dentro ? "Na sacola — toque pra tirar" : "Fora — toque pra adicionar") + "</span></span>" +
-        '<span class="topo-preco">' + (dentro ? brl(PRECOS[app.slug]) : "+ " + brl(PRECOS[app.slug])) + "</span></button></li>";
+        "<span><b>" + app.nome + "</b><span>" + (dentro ? "Na sacola" : "Fora da sacola") + "</span></span>" +
+        '<span class="topo-preco">' + (dentro ? brl(PRECOS[app.slug]) : "+ " + brl(PRECOS[app.slug])) + "</span>" +
+        (dentro
+          ? '<button type="button" class="topo-excluir" data-excluir="' + app.slug + '" aria-label="Excluir ' + app.nome + ' da sacola">Excluir</button>'
+          : '<button type="button" class="topo-excluir" data-sacola-app="' + app.slug + '" aria-label="Adicionar ' + app.nome + ' na sacola">Adicionar</button>') +
+        "</div></li>";
     });
     lista.innerHTML = html;
     folha.appendChild(lista);
+    lista.querySelectorAll("[data-excluir]").forEach(function (botao) {
+      botao.addEventListener("click", function () {
+        var atual = lerSacola();
+        if (botao.dataset.excluir === "manual") {
+          atual = { apps: [], plataforma: null, montado: false };
+        } else {
+          atual.apps = atual.apps.filter(function (a) { return a !== botao.dataset.excluir; });
+        }
+        gravarSacola(atual);
+        montarSacola();
+      });
+    });
     lista.querySelectorAll("[data-sacola-app]").forEach(function (botao) {
       botao.addEventListener("click", function () {
         var atual = lerSacola();
-        var i = atual.apps.indexOf(botao.dataset.sacolaApp);
-        if (i === -1) atual.apps.push(botao.dataset.sacolaApp); else atual.apps.splice(i, 1);
+        if (atual.apps.indexOf(botao.dataset.sacolaApp) === -1) atual.apps.push(botao.dataset.sacolaApp);
         atual.apps.sort(function (a, b) {
           return APPS.map(function (x) { return x.slug; }).indexOf(a) -
                  APPS.map(function (x) { return x.slug; }).indexOf(b);
@@ -246,6 +262,16 @@
     editar.href = base + "manual/#montar-pedido";
     editar.textContent = "Editar no montar pedido";
     folha.appendChild(editar);
+
+    var limpar = document.createElement("button");
+    limpar.type = "button";
+    limpar.className = "topo-limpar";
+    limpar.textContent = "Limpar sacola (tirar tudo)";
+    limpar.addEventListener("click", function () {
+      gravarSacola({ apps: [], plataforma: null, montado: false });
+      montarSacola();
+    });
+    folha.appendChild(limpar);
   }
 
   function montar() {

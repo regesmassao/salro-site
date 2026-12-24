@@ -109,3 +109,8 @@ html[data-tema="escuro"] .topo-plataforma[aria-pressed="true"]{background:#FFC40
 }
 .topo-tema-linha{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:15px;color:#000}
 @media (prefers-reduced-motion:reduce){.topo-acao{transition:none}}
+
+.topo-excluir{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid #E60012;background:#fff;color:#E60012;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.topo-excluir:active{background:#E60012;color:#fff}
+.topo-limpar{display:block;width:100%;min-height:50px;margin-top:10px;border-radius:14px;border:2px solid #E60012;background:transparent;color:#E60012;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.topo-limpar:active{background:#E60012;color:#fff}
