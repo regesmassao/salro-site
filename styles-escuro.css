@@ -1,0 +1,156 @@
+:root{color-scheme:light dark}
+
+/* ===== Tema escuro Salro 2026-12-23 =====
+   Reges: escuro com cores próprias — fundo preto, letras brancas,
+   detalhes marinho/dourado/vermelho que lembram a Salro.
+   Claro continua papel. Botão troca e lembra; padrão segue o iPhone. */
+html[data-tema="escuro"]{
+  color-scheme:dark;
+  --marinho:#2F7BD1; --marinho-2:#14509B; --marinho-claro:#5B9BE0;
+  --papel-claro:#000; --creme-suave:#000; --papel:#0B1220;
+  --texto:#fff; --texto-suave:#C7D3E6;
+  --borda:rgba(120,160,220,.32);
+  --sombra:0 2px 5px rgba(0,0,0,.5),0 14px 34px -14px rgba(0,0,0,.8);
+  --sombra-alta:0 3px 7px rgba(0,0,0,.55),0 26px 52px -18px rgba(0,0,0,.85);
+  background:#000;
+}
+html[data-tema="escuro"] body{background:#000;color:#fff}
+html[data-tema="escuro"] ::selection{background:#CD9264;color:#000}
+html[data-tema="escuro"] .topo,
+html[data-tema="escuro"] .topo-solido{background:#000;border-bottom:2px solid #14509B;box-shadow:none}
+html[data-tema="escuro"] .marca,html[data-tema="escuro"] .menu a{color:#fff}
+html[data-tema="escuro"] .menu a:hover,html[data-tema="escuro"] .menu a:active{background:rgba(47,123,209,.28);color:#fff}
+html[data-tema="escuro"] .hero,
+html[data-tema="escuro"] .hero-proposta,
+html[data-tema="escuro"] .hero-claro{background:#000;color:#fff}
+html[data-tema="escuro"] .hero h1,html[data-tema="escuro"] .hero-proposta h1,
+html[data-tema="escuro"] .secao h2,html[data-tema="escuro"] h1,html[data-tema="escuro"] h2,html[data-tema="escuro"] h3{color:#fff}
+html[data-tema="escuro"] .hero .lead,html[data-tema="escuro"] .hero-proposta .lead,
+html[data-tema="escuro"] .apoio,html[data-tema="escuro"] .hero-proposta .sem-milagre{color:#C7D3E6}
+html[data-tema="escuro"] .olho{color:#E8C39A}
+html[data-tema="escuro"] .olho-vermelho{color:#FF4D57}
+html[data-tema="escuro"] .faisca{color:#CD9264}
+html[data-tema="escuro"] .linha-inicio,html[data-tema="escuro"] .recolhido,
+html[data-tema="escuro"] .trilho-apps .cartao-app,html[data-tema="escuro"] .cartao-app,
+html[data-tema="escuro"] .cartao-mv,html[data-tema="escuro"] .versao,html[data-tema="escuro"] .avisos,
+html[data-tema="escuro"] .passo:not(.passo-destaque),html[data-tema="escuro"] .janelinha{
+  background:#0B1220;color:#fff;border:1.5px solid #26385C;box-shadow:none}
+html[data-tema="escuro"] .linha-inicio strong,html[data-tema="escuro"] .cartao-guia strong,
+html[data-tema="escuro"] .trilho-apps .cartao-app h3,html[data-tema="escuro"] .recolhido summary,
+html[data-tema="escuro"] .versao summary,html[data-tema="escuro"] .janelinha h3{color:#fff}
+html[data-tema="escuro"] .linha-inicio span,html[data-tema="escuro"] .cartao-guia span,
+html[data-tema="escuro"] .trilho-apps .cartao-app p,html[data-tema="escuro"] .cartao-mv p,
+html[data-tema="escuro"] .passo p,html[data-tema="escuro"] .janelinha p,
+html[data-tema="escuro"] .versao summary .dica{color:#C7D3E6}
+html[data-tema="escuro"] .linha-inicio span:last-child,
+html[data-tema="escuro"] .cartao-guia .seta-guia{color:#FF4D57}
+html[data-tema="escuro"] .cartao-guia{border:1.5px solid #26385C;box-shadow:none}
+html[data-tema="escuro"] .pastel-1{background:#2A1216}
+html[data-tema="escuro"] .pastel-2{background:#2A2110}
+html[data-tema="escuro"] .pastel-3{background:#10251A}
+html[data-tema="escuro"] .pastel-4{background:#101E38}
+html[data-tema="escuro"] .pastel-5{background:#1E1633}
+html[data-tema="escuro"] .botao{background:#0B1220;color:#fff;border-color:#2F7BD1}
+html[data-tema="escuro"] .botao:hover{background:#101A2E}
+html[data-tema="escuro"] .botao-principal,
+html[data-tema="escuro"] .trilho-apps .cartao-app .botao{background:#14509B;border-color:#2F7BD1;color:#fff}
+html[data-tema="escuro"] .botao-vermelho{background:#E60012;border-color:#FF4D57;color:#fff}
+html[data-tema="escuro"] .botao-janelinha{background:#000;border-color:#FF4D57;color:#FF8089}
+html[data-tema="escuro"] .pontinhos span{background:#33465F}
+html[data-tema="escuro"] .pontinhos span.ativo{background:#FF4D57}
+html[data-tema="escuro"] .compartilhar-card,html[data-tema="escuro"] .passo-destaque,
+html[data-tema="escuro"] .rodape,html[data-tema="escuro"] .faixa{
+  background:linear-gradient(160deg,#0B2A57,#050F22);color:#fff;border:1.5px solid #1E3A66}
+html[data-tema="escuro"] .rodape{border-left:0;border-right:0;border-bottom:0}
+html[data-tema="escuro"] .passo-destaque h3,html[data-tema="escuro"] .passo-destaque .preco strong,
+html[data-tema="escuro"] .confirmar-titulo{color:#fff}
+html[data-tema="escuro"] .passo-destaque p,html[data-tema="escuro"] .passo-destaque .preco,
+html[data-tema="escuro"] .beneficios-claro li,html[data-tema="escuro"] .confirmar-ajuda,
+html[data-tema="escuro"] .prova-clara,html[data-tema="escuro"] .rodape p,
+html[data-tema="escuro"] .mapa-rodape a,html[data-tema="escuro"] .voltar-topo a{color:#E8EEF8}
+html[data-tema="escuro"] .mapa-rodape .mapa-titulo{color:#E8C39A}
+html[data-tema="escuro"] .arrastar{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.45)}
+html[data-tema="escuro"] .arrastar-preenchimento{background:#CD9264}
+html[data-tema="escuro"] .arrastar-botao{background:#fff;color:#0B2A57}
+html[data-tema="escuro"] .arrastar-texto{color:#fff}
+html[data-tema="escuro"] .botao-alternativa{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+html[data-tema="escuro"] .janelinha-fundo{background:rgba(0,0,0,.78)}
+html[data-tema="escuro"] .janelinha-fechar{background:#000;border-color:#2F7BD1;color:#fff}
+html[data-tema="escuro"] .toast{background:#CD9264;color:#000}
+html[data-tema="escuro"] .versao summary .seta{background:#000;border-color:#26385C;color:#fff}
+html[data-tema="escuro"] .selo-recomendada{background:#14509B;color:#fff;border-color:#2F7BD1}
+html[data-tema="escuro"] .valores li::before{background:#14509B;color:#fff}
+html[data-tema="escuro"] .valores li{border-color:#26385C}
+html[data-tema="escuro"] a{color:#9CC4F5}
+html[data-tema="escuro"] .marca,html[data-tema="escuro"] .menu a,
+html[data-tema="escuro"] .botao,html[data-tema="escuro"] .linha-inicio,
+html[data-tema="escuro"] .mapa-rodape a,html[data-tema="escuro"] .voltar-topo a{color:#fff}
+html[data-tema="escuro"] input,html[data-tema="escuro"] textarea,html[data-tema="escuro"] select{
+  background:#0B1220;color:#fff;border-color:#26385C}
+
+/* ===== Escuro vivo aprovado 2026-12-23: topo preto, baixo vivo =====
+   Exemplo aprovado pelo Reges: topo preto (azul fora), linha fina
+   vermelha/dourada, faísca dourada viva e cartões saturados no preto. */
+html[data-tema="escuro"] .topo,
+html[data-tema="escuro"] .topo-solido{
+  background:#000;border-bottom:3px solid #FFC400;box-shadow:inset 180px 0 0 -177px #FF1744}
+html[data-tema="escuro"] .marca svg path{fill:#FFC400}
+html[data-tema="escuro"] .menu a:hover,
+html[data-tema="escuro"] .menu a:active{background:rgba(255,196,0,.18);color:#fff}
+html[data-tema="escuro"] .olho,
+html[data-tema="escuro"] .olho-vermelho{color:#FFC400}
+html[data-tema="escuro"] .faisca{color:#FFC400}
+html[data-tema="escuro"] .hero .lead,
+html[data-tema="escuro"] .hero-proposta .lead{color:#B9D7FF}
+html[data-tema="escuro"] .botao-vermelho{
+  background:#FF1744;border-color:#FF1744;color:#fff;
+  box-shadow:0 16px 34px -14px rgba(255,23,68,.9)}
+html[data-tema="escuro"] .botao-vermelho:hover{background:#E6003A;border-color:#E6003A}
+html[data-tema="escuro"] .linha-inicio{
+  background:#002B6B;border:2px solid #1677FF;color:#fff;
+  box-shadow:0 14px 30px -20px rgba(22,119,255,.95)}
+html[data-tema="escuro"] .linha-inicio span{color:#B9D7FF}
+html[data-tema="escuro"] .linha-inicio span:last-child{color:#FF526E}
+html[data-tema="escuro"] .cartao-guia{border-width:2px;box-shadow:none}
+html[data-tema="escuro"] .cartao-guia span{color:#FFF3F5}
+html[data-tema="escuro"] .pastel-1{background:#7A0019;border-color:#FF1744}
+html[data-tema="escuro"] .pastel-1 .seta-guia{color:#FF526E}
+html[data-tema="escuro"] .pastel-2{background:#8A5A00;border-color:#FFC400}
+html[data-tema="escuro"] .pastel-2 .seta-guia{color:#FFC400}
+html[data-tema="escuro"] .pastel-3{background:#006B3F;border-color:#00E676}
+html[data-tema="escuro"] .pastel-3 .seta-guia{color:#00E676}
+html[data-tema="escuro"] .pastel-4{background:#003B8F;border-color:#2196F3}
+html[data-tema="escuro"] .pastel-4 .seta-guia{color:#64B5F6}
+html[data-tema="escuro"] .pastel-5{background:#4A148C;border-color:#B388FF}
+html[data-tema="escuro"] .pastel-5 .seta-guia{color:#CE93D8}
+html[data-tema="escuro"] .botao-principal,
+html[data-tema="escuro"] .trilho-apps .cartao-app .botao{
+  background:#0057D9;border-color:#2196F3;color:#fff}
+html[data-tema="escuro"] .compartilhar-card,
+html[data-tema="escuro"] .passo-destaque,
+html[data-tema="escuro"] .rodape,
+html[data-tema="escuro"] .faixa{
+  background:#001B45;border-color:#1677FF}
+html[data-tema="escuro"] .arrastar-preenchimento{background:#FFC400}
+html[data-tema="escuro"] .toast{background:#FFC400;color:#000}
+/* Menu escuro em destaque: Guia/Apps/Manual com contorno branco */
+html[data-tema="escuro"] .menu{gap:6px}
+html[data-tema="escuro"] .menu a{
+  border:1.5px solid rgba(255,255,255,.92);border-radius:999px;
+  padding:8px 13px;font-size:17px;font-weight:750;color:#fff;
+  background:rgba(255,255,255,.04)}
+html[data-tema="escuro"] .menu a:hover{background:rgba(255,255,255,.14);color:#fff}
+html[data-tema="escuro"] .menu a:active{background:#fff;color:#000}
+@media (max-width:480px){
+  html[data-tema="escuro"] .menu{gap:5px}
+  html[data-tema="escuro"] .menu a{padding:7px 10px;font-size:15px}
+}
+
+/* Apps pagos (2026-12-23): preço no cartão, Entrar/Comprar */
+.preco-app{font-weight:800;font-size:20px;margin:6px 0 10px}
+.preco-app span{display:block;font-weight:600;font-size:12.5px;opacity:.75}
+html[data-tema="escuro"] .preco-app{color:#FFC400}
+
+/* Escolha de plataforma do Manual — 2026-12-24 */
+.plataforma-compra{margin-top:20px}.plataforma-nome{font-weight:850;font-size:20px;margin:0 0 10px}.plataforma-compra .botao-alternativa{margin-top:12px}
+

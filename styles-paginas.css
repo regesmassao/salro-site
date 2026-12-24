@@ -1,0 +1,281 @@
+/* ===== Variante Amazon (2026-12-11): só os padrões que encaixam =====
+   Botão dominante cobre consistente; bullets; prova colada no botão;
+   preço âncora verdadeiro; rodapé-mapa; voltar ao topo; barra fixa. */
+.botao-acao {
+  background: var(--faisca);
+  border-color: var(--faisca);
+  color: var(--marinho);
+  font-size: 19px;
+  font-weight: 750;
+  box-shadow: 0 12px 26px -10px rgba(205, 146, 100, 0.65);
+}
+.botao-acao:hover { background: #d8a273; }
+.beneficios { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 10px; }
+.beneficios li { color: var(--texto); font-size: 17.5px; line-height: 1.5; }
+.beneficios-claro li { color: rgba(255, 248, 236, 0.92); }
+.prova-botao {
+  font-size: 15.5px; line-height: 1.55; color: var(--texto-suave);
+  margin: 14px 0 0; text-align: center;
+}
+.prova-clara { color: rgba(255, 248, 236, 0.78); text-align: left; }
+.ancora { font-size: 24px; font-weight: 600; opacity: 0.55; margin-right: 10px; }
+.completam {
+  background: var(--papel); border: 1px solid var(--borda);
+  border-left: 6px solid var(--faisca); border-radius: 18px;
+  padding: 18px 22px; margin: 0 0 18px; box-shadow: var(--sombra);
+}
+.mapa-rodape {
+  display: grid; grid-template-columns: 1fr; gap: 26px;
+  max-width: 760px; margin: 36px auto 8px; text-align: left;
+  border-top: 1px solid rgba(255, 248, 236, 0.18); padding-top: 30px;
+}
+@media (min-width: 640px) { .mapa-rodape { grid-template-columns: 1fr 1fr 1fr; } }
+.mapa-rodape .mapa-titulo {
+  font-size: 14px; font-weight: 800; letter-spacing: 0.14em;
+  text-transform: uppercase; color: rgba(255, 248, 236, 0.6); margin: 0 0 12px;
+}
+.mapa-rodape a {
+  display: block; color: rgba(255, 248, 236, 0.9);
+  text-decoration: none; font-size: 17px; padding: 6px 0;
+}
+.mapa-rodape a:hover { color: var(--creme); text-decoration: underline; }
+.voltar-topo { margin-top: 26px; }
+.voltar-topo a { color: var(--creme); font-weight: 700; text-decoration: none; }
+.barra-acao {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(9, 24, 53, 0.92);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border-top: 1px solid rgba(255, 248, 236, 0.16);
+}
+.barra-acao .botao { width: 100%; }
+body { padding-bottom: 92px; }
+
+/* ---------- Guia gratuito na home: papel claro + marinho ---------- */
+.secao-guia { padding-bottom: 8px; }
+.grade-guia { display: grid; gap: 14px; margin: 26px 0 22px; }
+@media (min-width: 760px) { .grade-guia { grid-template-columns: 1fr 1fr; } }
+.cartao-guia {
+  position: relative; display: block; min-height: 112px;
+  background: #ffffff; border: 1px solid #DCE5F0; border-radius: 18px;
+  padding: 20px 52px 18px 20px; color: var(--texto); text-decoration: none;
+  box-shadow: var(--sombra); transition: transform 160ms ease, border-color 160ms ease;
+}
+.cartao-guia strong { display: block; color: var(--marinho); font-size: 20px; line-height: 1.3; margin-bottom: 6px; }
+.cartao-guia span { color: var(--texto-suave); font-size: 16.5px; line-height: 1.5; }
+.cartao-guia .seta-guia {
+  position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+  color: #E60012; font-size: 26px; font-weight: 800;
+}
+.cartao-guia:hover { border-color: var(--marinho); }
+.cartao-guia:active { transform: scale(0.985); border-color: #E60012; }
+@media (prefers-reduced-motion: reduce) { .cartao-guia { transition: none; } .cartao-guia:active { transform: none; } }
+
+/* ===== Site aprimorado aprovado 2026-12-23: papel claro + marinho =====
+   Sem vidro, sem bege saturado, toque marcado vermelho em tudo tocável,
+   janelinha no guia, apps deslizando, arrastar pra confirmar a compra. */
+:root { --papel-claro: #F7F9FC; --vermelho-japao: #E60012; --dourado: #CD9264; }
+body { background: var(--papel-claro); }
+.topo-solido { background: var(--marinho); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.menu { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.menu::-webkit-scrollbar { display: none; }
+.menu a { white-space: nowrap; }
+a:active, button:active, summary:active { outline: 2px solid var(--vermelho-japao); outline-offset: 2px; }
+.botao:active, .cartao-guia:active, .linha-inicio:active { transform: scale(0.97); border-color: var(--vermelho-japao); }
+
+.hero-claro {
+  color: var(--texto);
+  background: var(--papel-claro);
+  padding: 40px 20px 48px;
+}
+.hero-claro::before { display: none; }
+.isotipo-pequeno {
+  width: 112px; border-radius: 26px;
+  -webkit-mask-image: none; mask-image: none;
+  box-shadow: var(--sombra);
+  margin-bottom: 18px;
+}
+.hero-claro h1 { color: var(--marinho); }
+.hero-claro .lead { color: var(--texto-suave); }
+.hero-claro .sem-milagre { color: var(--texto-suave); margin-top: 22px; }
+.botao-grande { font-size: 20px; padding: 16px 36px; min-height: 60px; }
+.linhas-inicio { display: grid; gap: 12px; max-width: 560px; margin: 26px auto 0; text-align: left; }
+.linha-inicio {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: center;
+  background: #fff; border: 1px solid #DCE5F0; border-radius: 18px;
+  padding: 16px 20px; color: var(--texto); text-decoration: none; box-shadow: var(--sombra);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+.linha-inicio strong { color: var(--marinho); font-size: 19px; }
+.linha-inicio span { color: var(--texto-suave); font-size: 16px; }
+.linha-inicio span:last-child { grid-row: 1 / span 2; color: var(--vermelho-japao); font-size: 24px; font-weight: 800; }
+
+button.cartao-guia { font: inherit; text-align: left; cursor: pointer; width: 100%; }
+.trilho-apps {
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 6px 2px 18px; margin: 24px -20px 0; padding-left: 20px; padding-right: 20px;
+  scrollbar-width: none;
+}
+.trilho-apps::-webkit-scrollbar { display: none; }
+.trilho-apps .cartao-app { flex: 0 0 min(300px, 82vw); scroll-snap-align: start; display: flex; flex-direction: column; }
+.trilho-apps .cartao-app p { flex: 1; }
+.pontinhos { display: flex; gap: 8px; justify-content: center; margin: 2px 0 20px; }
+.pontinhos span { width: 9px; height: 9px; border-radius: 50%; background: #C9D4E4; transition: background 160ms ease, transform 160ms ease; }
+.pontinhos span.ativo { background: var(--vermelho-japao); transform: scale(1.25); }
+
+.manual-unico { max-width: 640px; margin: 0 auto; }
+.confirmar-compra { margin-top: 26px; border-top: 1px solid rgba(255,248,236,0.22); padding-top: 22px; }
+.confirmar-titulo { font-weight: 800; font-size: 19px; color: #FFF8EC; margin: 0 0 12px; }
+.arrastar {
+  position: relative; height: 64px; border-radius: 999px; overflow: hidden;
+  background: rgba(255,248,236,0.14); border: 1.5px solid rgba(255,248,236,0.35);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.arrastar-preenchimento {
+  position: absolute; inset: 0 auto 0 0; width: 0;
+  background: var(--dourado); transition: width 80ms linear;
+}
+.arrastar-botao {
+  position: absolute; left: 4px; top: 4px; width: 56px; height: 56px;
+  border: none; border-radius: 50%; background: #FFF8EC; color: var(--marinho);
+  font-size: 26px; font-weight: 800; cursor: grab; z-index: 2;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3); touch-action: none;
+}
+.arrastar-botao:active { cursor: grabbing; outline: 3px solid var(--vermelho-japao); }
+.arrastar-texto {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding-left: 56px; color: #FFF8EC; font-weight: 700; font-size: 17px; pointer-events: none;
+}
+.confirmar-ajuda { color: rgba(255,248,236,0.82); font-size: 16px; margin: 12px 0 16px; }
+.botao-alternativa { width: 100%; background: transparent; color: #FFF8EC; border-color: rgba(255,248,236,0.55); }
+.botao-alternativa:active { border-color: var(--vermelho-japao); }
+
+.recolhido { background: #fff; border: 1px solid #DCE5F0; border-radius: 18px; padding: 6px 22px; box-shadow: var(--sombra); margin-top: 20px; }
+.recolhido summary { cursor: pointer; font-weight: 750; color: var(--marinho); font-size: 19px; padding: 16px 0; }
+.icone-linha { width: 22px; height: 22px; flex: none; }
+.barra-solida { background: var(--marinho); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+.janelinha-fundo {
+  position: fixed; inset: 0; z-index: 60; background: rgba(9,24,53,0.55);
+  display: flex; align-items: flex-end; justify-content: center; padding: 16px;
+}
+.janelinha-fundo[hidden] { display: none; }
+.janelinha {
+  position: relative; background: #fff; color: var(--texto);
+  border-radius: 24px; padding: 28px 24px 24px; max-width: 520px; width: 100%;
+  box-shadow: var(--sombra-alta); animation: surgir 240ms ease;
+}
+.janelinha h3 { margin: 0 40px 10px 0; }
+.janelinha p { color: var(--texto-suave); }
+.janelinha .botao { width: 100%; margin-top: 8px; }
+.janelinha-fechar {
+  position: absolute; right: 14px; top: 14px; width: 44px; height: 44px;
+  border: 1px solid #DCE5F0; border-radius: 50%; background: var(--papel-claro);
+  color: var(--marinho); font-size: 18px; font-weight: 800; cursor: pointer;
+}
+.toast {
+  position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%); z-index: 70;
+  background: var(--marinho); color: #FFF8EC; font-weight: 750; font-size: 17px;
+  padding: 13px 26px; border-radius: 999px; box-shadow: var(--sombra-alta);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrastar-preenchimento, .pontinhos span, .linha-inicio { transition: none; }
+  .janelinha { animation: none; }
+}
+
+/* ===== Proposta aplicada de verdade 2026-12-23 (tela 1/2/3) =====
+   Papel claro #F7F9FC + marinho #091835, vermelho Japão só ação/detalhe.
+   Cache-bust no HTML (styles.css?v=...) pra iPhone não segurar CSS antigo. */
+body { background:#F7F9FC; padding-bottom:0; }
+.topo-solido { background:#091835; padding:14px 20px; flex-wrap:nowrap; }
+.marca { color:#fff; font-size:26px; }
+.menu a { color:#fff; font-size:17px; padding:8px 10px; }
+.secao { max-width:760px; padding:44px 22px 10px; }
+.secao h2 { font-size:36px; color:#091835; }
+.olho { color:#5B6B82; }
+.olho-vermelho { color:#E60012; letter-spacing:.14em; }
+.hero-proposta { text-align:left; max-width:760px; margin:0 auto; padding:38px 22px 30px; background:#F7F9FC; }
+.hero-proposta h1 { color:#091835; font-size:clamp(38px,10vw,54px); line-height:1.12; margin:0 0 18px; max-width:560px; }
+.hero-proposta .lead { color:#4A5468; font-size:21px; margin:0 0 28px; max-width:520px; }
+.botao-vermelho { background:#E60012; border-color:#E60012; color:#fff; width:100%; border-radius:16px; font-size:20px; font-weight:800; min-height:64px; box-shadow:0 14px 28px -14px rgba(230,0,18,.65); }
+.botao-vermelho:hover { background:#C40010; }
+.hero-proposta .linhas-inicio { margin:22px 0 0; max-width:none; }
+.linha-inicio { border-radius:18px; padding:20px 22px; background:#fff; border:1px solid #DCE5F0; }
+.linha-inicio strong { font-size:22px; color:#091835; }
+.linha-inicio span { font-size:17px; color:#5B6B82; }
+.linha-inicio span:last-child { color:#E60012; font-size:30px; }
+.hero-proposta .sem-milagre { color:#5B6B82; margin:20px 0 0; font-size:16px; }
+/* Tela 2 guia pastel */
+.grade-guia { grid-template-columns:1fr; gap:16px; }
+@media (min-width:760px){ .grade-guia{grid-template-columns:1fr 1fr;} }
+.cartao-guia { min-height:104px; border-radius:20px; padding:22px 56px 20px 24px; border:1px solid rgba(9,24,53,.08); box-shadow:none; }
+.cartao-guia strong { font-size:24px; color:#091835; margin-bottom:4px; }
+.cartao-guia span { font-size:18px; color:#4A5468; }
+.cartao-guia .seta-guia { color:#E60012; font-size:34px; right:22px; }
+.pastel-1{background:#FDECEA}.pastel-2{background:#FFF3D6}.pastel-3{background:#E4F3E8}.pastel-4{background:#E8EEFB}.pastel-5{background:#F0E9FA}
+.botao-janelinha { width:100%; border:2px solid #E60012; color:#E60012; background:#fff; border-radius:16px; font-weight:800; }
+/* Tela 3 apps deslizando */
+.trilho-apps .cartao-app { background:#F7F9FC; border:1px solid #DCE5F0; border-radius:24px; padding:26px 24px; box-shadow:none; }
+.trilho-apps .cartao-app::before { display:none; }
+.icone-circulo { width:58px; height:58px; border-radius:50%; background:var(--acento,#091835); display:flex; align-items:center; justify-content:center; margin-bottom:18px; }
+.icone-circulo svg { width:26px; height:26px; }
+.trilho-apps .cartao-app h3 { font-size:28px; color:#091835; margin:0 0 8px; }
+.trilho-apps .cartao-app p { font-size:18px; color:#4A5468; }
+.trilho-apps .cartao-app .botao { width:100%; background:#091835; border-color:#091835; color:#fff; border-radius:14px; font-weight:800; }
+.compartilhar-card { background:#091835; color:#fff; border-radius:22px; padding:24px; margin:6px 0 22px; }
+.compartilhar-card strong { display:block; font-size:24px; margin-bottom:10px; }
+.compartilhar-card button { background:transparent; border:0; color:#D7E1F0; font:inherit; font-size:18px; padding:6px 0; cursor:pointer; text-align:left; }
+.compartilhar-card button:active { color:#fff; outline:2px solid #E60012; }
+.linha-inicio span:last-child { grid-column:2; grid-row:1 / span 2; align-self:center; }
+
+
+/* ===== Marinho médio nítido 2026-12-23 =====
+   Reges: azul escuro apagado, site pouco nítido.
+   Marinho médio vivo + papel claro + texto/bordas com contraste forte. */
+:root{
+  --marinho:#14509B; --marinho-2:#1B62BC; --marinho-claro:#2F7BD1;
+  --papel-claro:#F4F8FE; --creme-suave:#F4F8FE;
+  --texto:#172B47; --texto-suave:#3E5878;
+  --borda:rgba(20,80,155,.24);
+  --sombra:0 2px 5px rgba(20,80,155,.08),0 14px 34px -14px rgba(20,80,155,.28);
+  --sombra-alta:0 3px 7px rgba(20,80,155,.10),0 26px 52px -18px rgba(20,80,155,.38);
+}
+body{background:#F4F8FE;color:#172B47}
+.topo-solido{background:linear-gradient(90deg,#1B62BC,#124A91);box-shadow:0 6px 22px -12px rgba(18,74,145,.65)}
+.marca,.menu a{color:#fff}
+.menu a{font-weight:700}
+.menu a:hover,.menu a:active{background:rgba(255,255,255,.18);color:#fff}
+.hero-proposta{background:#F4F8FE}
+.hero-proposta h1,.secao h2,.linha-inicio strong,.cartao-guia strong,.trilho-apps .cartao-app h3{color:#103F7D}
+.hero-proposta .lead,.linha-inicio span,.cartao-guia span,.trilho-apps .cartao-app p,.apoio{color:#314E73}
+.olho{color:#35577F;font-weight:800}
+.hero-proposta .sem-milagre{color:#405A7D}
+.linha-inicio,.recolhido{background:#fff;border:1.5px solid #B7CCE6;box-shadow:0 8px 24px -16px rgba(20,80,155,.35)}
+.cartao-guia{border:1.5px solid rgba(20,80,155,.20);box-shadow:0 8px 24px -18px rgba(20,80,155,.38)}
+.pastel-1{background:#FFE0DC}.pastel-2{background:#FFE9B8}.pastel-3{background:#D8F0DF}.pastel-4{background:#DCE9FF}.pastel-5{background:#E9DEFF}
+.botao-janelinha{background:#fff;border:2.5px solid #D90011;color:#C40010}
+.botao-vermelho{background:#D90011;border-color:#D90011;color:#fff}
+.botao-vermelho:hover{background:#B8000E}
+.trilho-apps .cartao-app{background:#fff;border:1.5px solid #B7CCE6;box-shadow:0 10px 28px -18px rgba(20,80,155,.38)}
+.trilho-apps .cartao-app .botao{background:#14509B;border-color:#14509B;color:#fff}
+.trilho-apps .cartao-app .botao:hover{background:#0F4388;border-color:#0F4388}
+.pontinhos span{background:#9DB9D9}
+.compartilhar-card,.passo-destaque,.rodape{background:linear-gradient(160deg,#1B62BC,#124A91);color:#fff}
+.compartilhar-card button{color:#fff;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+.passo-destaque h3,.passo-destaque .preco strong,.confirmar-titulo{color:#fff}
+.passo-destaque p,.passo-destaque .preco,.beneficios-claro li{color:#F2F7FF}
+.confirmar-compra{border-top-color:rgba(255,255,255,.42)}
+.arrastar{background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.72)}
+.arrastar-botao{background:#fff;color:#124A91}
+.arrastar-texto{color:#fff}
+.confirmar-ajuda,.prova-clara{color:#EAF2FF}
+.botao-alternativa{color:#fff;border:2px solid rgba(255,255,255,.78)}
+.rodape p,.mapa-rodape a,.voltar-topo a{color:#F2F7FF}
+.mapa-rodape{border-top-color:rgba(255,255,255,.36)}
+.mapa-rodape .mapa-titulo{color:#CFE1F7}
+.janelinha-fundo{background:rgba(18,74,145,.58)}
+.janelinha-fechar{border-color:#B7CCE6;color:#124A91}
+.toast{background:#124A91;color:#fff}
+
+/* Tema claro/escuro: ver bloco Tema escuro Salro no fim + tema.js */
