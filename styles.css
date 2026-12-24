@@ -1012,3 +1012,34 @@ html[data-tema="escuro"] .preco-app{color:#FFC400}
 
 /* Escolha de plataforma do Manual — 2026-12-24 */
 .plataforma-compra{margin-top:20px}.plataforma-nome{font-weight:850;font-size:20px;margin:0 0 10px}.plataforma-compra .botao-alternativa{margin-top:12px}
+
+/* ===== Funis por produto 2026-12-24 =====
+   Home simples; produto abre funil proprio: dor, conteudo, acesso
+   antiburro, objecoes, garantia, preco com conta, arrastar plataforma. */
+.funil-hero .icone-circulo{margin:4px 0 16px}
+.funil-preco-topo{font-size:20px;margin:0 0 8px}
+.funil-preco-topo strong{font-size:34px;font-weight:850;letter-spacing:-.02em}
+.funil-preco-topo span{display:block;font-size:16px;opacity:.8}
+.funil-selos{font-weight:700;margin:0 0 22px}
+.funil-dores{list-style:none;padding:0;margin:22px 0;display:grid;gap:12px}
+.funil-dores li{background:#fff;border:1.5px solid #B7CCE6;border-left:6px solid #E60012;border-radius:16px;padding:16px 20px;font-size:18px}
+.funil-conteudo li{background:#fff;border:1.5px solid #B7CCE6;border-radius:16px;padding:16px 20px}
+.funil-passos{list-style:none;padding:0;margin:22px 0;display:grid;gap:12px}
+.funil-passos li{background:#fff;border:1.5px solid #B7CCE6;border-radius:16px;padding:18px 20px;font-size:19px}
+.objecao{background:#fff;border:1.5px solid #B7CCE6;border-radius:16px;padding:4px 20px;margin:0 0 12px}
+.objecao summary{cursor:pointer;font-weight:750;font-size:19px;padding:16px 0}
+.objecao p{padding:0 0 18px;margin:0}
+.funil-garantia{background:#E4F3E8;border:2px solid #0B7A55;border-radius:18px;padding:22px 24px;font-size:19px}
+.funil-garantia p{margin:0}
+.funil-conta{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid #B7CCE6;border-radius:16px;overflow:hidden;margin:22px 0}
+.funil-conta td{padding:15px 20px;font-size:18px;border-bottom:1px solid #DCE5F0}
+.funil-conta tr:last-child td{border-bottom:0}
+.funil-conta td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.funil-voltar{margin-top:26px;text-align:center}
+.funil-voltar a{font-weight:750}
+html[data-tema="escuro"] .funil-dores li,html[data-tema="escuro"] .funil-conteudo li,
+html[data-tema="escuro"] .funil-passos li,html[data-tema="escuro"] .objecao,
+html[data-tema="escuro"] .funil-conta{background:#0B1220;border-color:#26385C;color:#fff}
+html[data-tema="escuro"] .funil-conta td{border-color:#26385C}
+html[data-tema="escuro"] .funil-garantia{background:#10251A;border-color:#00E676;color:#fff}
+html[data-tema="escuro"] .funil-preco-topo strong{color:#FFC400}
