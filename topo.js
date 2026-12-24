@@ -16,8 +16,8 @@
   }
   var PRECOS = { manual: 19700, salario: 4960, recibos: 5970, "meu-ir": 7480, central: 6740, vendas: 9740 };
   /* combo = entra no pagamento do Manual (oferta exata nas plataformas).
-     extra = Central/Vendas: ainda sem checkout proprio; entram na sacola
-     e fecham em compra separada confirmada, sem link inventado. */
+     extra = Central/Vendas: checkout proprio em cada plataforma; pagam
+     em pagamento separado, no valor exato mostrado na sacola. */
   var APPS = [
     { slug: "salario", nome: "Salário", cor: "#CD9264" },
     { slug: "recibos", nome: "Recibos", cor: "#B45309" },
@@ -26,6 +26,10 @@
     { slug: "vendas", nome: "Vendas", cor: "#D6540A", extra: true }
   ];
   function ehExtra(slug) { return slug === "central" || slug === "vendas"; }
+  var CHECKOUTS_EXTRA = {
+    central: { Hotmart: "https://pay.hotmart.com/F109166880X", Kiwify: "https://pay.kiwify.com.br/OeItMpO" },
+    vendas: { Hotmart: "https://pay.hotmart.com/K109166936I", Kiwify: "https://pay.kiwify.com.br/67XF7m2" }
+  };
   function ordenarApps(apps) {
     var ordem = APPS.map(function (x) { return x.slug; });
     return apps.slice().sort(function (a, b) { return ordem.indexOf(a) - ordem.indexOf(b); });
@@ -194,7 +198,7 @@
   function montarSacola() {
     var s = lerSacola();
     cabecalhoFolha("Sua sacola", s.montado
-      ? "Confira item por item. O total nunca mente: o que paga agora e o que fecha separado vêm separados."
+      ? "Confira item por item. O total nunca mente: cada pagamento vem separado, no valor exato."
       : "Nada na sacola ainda. Monte o pedido do Manual ou conheça a Central e o Vendas.");
     if (!s.montado) {
       var montar = document.createElement("a");
@@ -223,7 +227,7 @@
       if (!app.extra && !s.manual) return; /* combo so existe com o Manual */
       var dentro = s.apps.indexOf(app.slug) !== -1;
       var nota = app.extra
-        ? (dentro ? "Na sacola · compra separada confirmada" : "Fora da sacola · compra separada")
+        ? (dentro ? "Na sacola · pagamento separado" : "Fora da sacola · pagamento separado")
         : (dentro ? "Na sacola · paga agora no combo" : "Fora da sacola");
       html += '<li><div class="topo-item">' +
         '<span class="topo-ponto" style="background:' + app.cor + '"></span>' +
@@ -273,19 +277,17 @@
     }
     if (extra > 0) {
       if (s.manual) linhaTotal("Pagar agora (combo do Manual)", pagavel, false);
-      linhaTotal(nomesExtra.join(" + ") + " (compra separada confirmada)", extra, false);
+      linhaTotal(nomesExtra.join(" + ") + " (pagamento separado)", extra, false);
       linhaTotal("Total da sacola", pagavel + extra, true);
       var aviso = document.createElement("p");
       aviso.className = "topo-aviso";
-      aviso.textContent = s.manual
-        ? "Sem letra miúda: o botão Pagar abaixo cobra só o combo do Manual (" + brl(pagavel) + "), na oferta exata. " + nomesExtra.join(" e ") + " ainda não têm pagamento próprio na Hotmart/Kiwify: fecham em compra separada confirmada, pelo preço mostrado aqui, sem remarcar nada. Nunca pague um total diferente do combinado."
-        : "Sem letra miúda: " + nomesExtra.join(" e ") + " ainda não têm pagamento próprio na Hotmart/Kiwify. Ficam guardados na sua sacola e o fechamento é confirmado em compra separada, pelo preço mostrado aqui, sem remarcar nada. Nada é cobrado agora.";
+      aviso.textContent = "Sem letra miúda: " + nomesExtra.join(" e ") + " têm pagamento próprio na Hotmart e na Kiwify, separado do combo do Manual. Escolha a plataforma abaixo e pague cada item pelo botão dele, no valor exato mostrado aqui, sem remarcar nada. Nunca pague um total diferente do combinado.";
       folha.appendChild(aviso);
     } else {
       linhaTotal("Total", pagavel, true);
     }
 
-    if (s.manual) {
+    if (s.manual || extra > 0) {
       var plataformas = document.createElement("div");
       plataformas.className = "topo-plataformas";
       plataformas.setAttribute("role", "group");
@@ -306,23 +308,35 @@
       });
       folha.appendChild(plataformas);
 
-      var pagar = document.createElement("a");
-      pagar.className = "topo-pagar";
-      if (s.plataforma) {
-        pagar.href = COMBOS[appsCombo(s).join("+")][s.plataforma];
-        pagar.textContent = "Pagar " + brl(pagavel) + " na " + s.plataforma + " →" +
-          (extra > 0 ? " (só o combo do Manual)" : "");
-      } else {
+      if (!s.plataforma) {
+        var pagar = document.createElement("a");
+        pagar.className = "topo-pagar";
         pagar.href = "#";
         pagar.setAttribute("aria-disabled", "true");
         pagar.textContent = "Escolha Hotmart ou Kiwify acima";
+        folha.appendChild(pagar);
+      } else {
+        if (s.manual) {
+          var pagarCombo = document.createElement("a");
+          pagarCombo.className = "topo-pagar";
+          pagarCombo.href = COMBOS[appsCombo(s).join("+")][s.plataforma];
+          pagarCombo.textContent = "Pagar combo do Manual " + brl(pagavel) + " na " + s.plataforma + " →";
+          folha.appendChild(pagarCombo);
+        }
+        appsExtra(s).forEach(function (slug) {
+          var nome = APPS.filter(function (a) { return a.slug === slug; })[0].nome;
+          var pagarExtra = document.createElement("a");
+          pagarExtra.className = "topo-pagar";
+          pagarExtra.href = CHECKOUTS_EXTRA[slug][s.plataforma];
+          pagarExtra.textContent = "Pagar " + nome + " " + brl(PRECOS[slug]) + " na " + s.plataforma + " →";
+          folha.appendChild(pagarExtra);
+        });
       }
-      folha.appendChild(pagar);
 
       var editar = document.createElement("a");
       editar.className = "topo-editar";
       editar.href = base + "manual/#montar-pedido";
-      editar.textContent = "Editar no montar pedido";
+      editar.textContent = s.manual ? "Editar no montar pedido" : "Quer também o Manual? Montar pedido";
       folha.appendChild(editar);
     } else {
       var montar2 = document.createElement("a");
