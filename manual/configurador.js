@@ -39,6 +39,7 @@
   function plataforma() {
     return raiz.querySelector('input[name="plataforma"]:checked');
   }
+  var aplicandoSacola = false;
   function render() {
     var total = PRECOS.manual;
     var marcados = [];
@@ -61,6 +62,16 @@
         (total ? Math.round(valor / total * 100) : 0) + "%";
     });
     var plat = plataforma();
+    /* sacola do topo acompanha o combo montado */
+    try {
+      if (aplicandoSacola) throw 0;
+      var sacola = { apps: slugs.slice(), plataforma: plat ? plat.value : null, montado: true };
+      var antes = window.localStorage.getItem("salro-sacola");
+      if (antes !== JSON.stringify(sacola)) {
+        window.localStorage.setItem("salro-sacola", JSON.stringify(sacola));
+        document.dispatchEvent(new CustomEvent("salro-sacola", { detail: sacola }));
+      }
+    } catch (e) {}
     var arrastar = raiz.querySelector(".arrastar");
     var texto = raiz.querySelector(".arrastar-texto");
     var botao = raiz.querySelector(".arrastar-botao");
@@ -114,6 +125,27 @@
       var marcado = passo.querySelector('input[type="radio"]:checked');
       if (marcado) marcado.focus({ preventScroll: true });
     });
+  });
+  /* editar na sacola do topo reflete aqui */
+  document.addEventListener("salro-sacola", function (ev) {
+    var sacola = ev.detail;
+    if (!sacola || !sacola.montado) return;
+    var mudou = false;
+    Object.keys(NOMES).forEach(function (slug) {
+      var quer = sacola.apps.indexOf(slug) !== -1;
+      if (quer !== escolhido(slug)) {
+        var radio = raiz.querySelector('input[name="app-' + slug + '"][value="' + (quer ? "sim" : "nao") + '"]');
+        if (radio) { radio.checked = true; mudou = true; }
+      }
+    });
+    if (sacola.plataforma) {
+      var plat = plataforma();
+      if (!plat || plat.value !== sacola.plataforma) {
+        var rp = raiz.querySelector('input[name="plataforma"][value="' + sacola.plataforma + '"]');
+        if (rp) { rp.checked = true; mudou = true; }
+      }
+    }
+    if (mudou) { aplicandoSacola = true; render(); aplicandoSacola = false; }
   });
   render();
 })();
