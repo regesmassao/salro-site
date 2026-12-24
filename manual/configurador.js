@@ -1,33 +1,14 @@
 "use strict";
 /* Configurador do Manual: escolhas -> total vivo -> resumo -> plataforma.
-   Cada combinacao tem oferta combo propria nas duas plataformas
-   (criadas 2026-12-24): o checkout ja abre com o total exato do
-   pedido montado, sem remarcar app nenhum (antiburro). */
+   Precos e ofertas combo vem da fonte unica ofertas.js: o checkout ja
+   abre com o total exato do pedido montado, sem remarcar app nenhum. */
 (function () {
   var raiz = document.getElementById("montar-pedido");
   if (!raiz) return;
-  var PRECOS = { manual: 19700, salario: 4960, recibos: 5970, "meu-ir": 7480 };
+  var PRECOS = window.SALRO_OFERTAS.precosCentavos;
   var NOMES = { salario: "Salário", recibos: "Recibos", "meu-ir": "Meu IR" };
-  /* chave: apps escolhidos em ordem fixa, separados por "+".
-     "" = so Manual (oferta Primeiros 100). */
-  var COMBOS = {
-    "": { Hotmart: "https://pay.hotmart.com/P103409725N?off=t1tdytqn",
-          Kiwify: "https://pay.kiwify.com.br/HOqFURD" },
-    "salario": { Hotmart: "https://pay.hotmart.com/C103622375R?off=r54ezn1z",
-          Kiwify: "https://pay.kiwify.com.br/gbROkNK" },
-    "recibos": { Hotmart: "https://pay.hotmart.com/C103622375R?off=36i6likm",
-          Kiwify: "https://pay.kiwify.com.br/A9kI0wV" },
-    "meu-ir": { Hotmart: "https://pay.hotmart.com/C103622375R?off=kf1vk2d9",
-          Kiwify: "https://pay.kiwify.com.br/Jn3aNfx" },
-    "salario+recibos": { Hotmart: "https://pay.hotmart.com/C103622375R?off=qyfllmmq",
-          Kiwify: "https://pay.kiwify.com.br/4WnJOHx" },
-    "salario+meu-ir": { Hotmart: "https://pay.hotmart.com/C103622375R?off=e6v89km8",
-          Kiwify: "https://pay.kiwify.com.br/wC6QK9m" },
-    "recibos+meu-ir": { Hotmart: "https://pay.hotmart.com/C103622375R?off=4hbms92e",
-          Kiwify: "https://pay.kiwify.com.br/YxYc3Nq" },
-    "salario+recibos+meu-ir": { Hotmart: "https://pay.hotmart.com/C103622375R?off=b2j8hfrk",
-          Kiwify: "https://pay.kiwify.com.br/RX4C5rQ" }
-  };
+  /* chave: apps escolhidos em ordem fixa, separados por "+"; "" = so Manual */
+  var COMBOS = window.SALRO_OFERTAS.combos;
   function brl(centavos) {
     return "R$ " + (centavos / 100).toFixed(2).replace(".", ",")
       .replace(/\B(?=(\d{3})+(?!\d))/g, ".");

@@ -14,7 +14,9 @@
     if (partes.length && /\.html?$/.test(partes[partes.length - 1])) partes.pop();
     base = partes.length ? "../".repeat(partes.length) : "./";
   }
-  var PRECOS = { manual: 19700, salario: 4960, recibos: 5970, "meu-ir": 7480, central: 6740, vendas: 9740 };
+  /* precos e checkouts: fonte unica em ofertas.js */
+  var OFERTAS = window.SALRO_OFERTAS;
+  var PRECOS = OFERTAS.precosCentavos;
   /* combo = entra no pagamento do Manual (oferta exata nas plataformas).
      extra = Central/Vendas: checkout proprio em cada plataforma; pagam
      em pagamento separado, no valor exato mostrado na sacola. */
@@ -26,32 +28,21 @@
     { slug: "vendas", nome: "Vendas", cor: "#D6540A", extra: true }
   ];
   function ehExtra(slug) { return slug === "central" || slug === "vendas"; }
-  var CHECKOUTS_EXTRA = {
-    central: { Hotmart: "https://pay.hotmart.com/F109166880X", Kiwify: "https://pay.kiwify.com.br/OeItMpO" },
-    vendas: { Hotmart: "https://pay.hotmart.com/K109166936I", Kiwify: "https://pay.kiwify.com.br/67XF7m2" }
-  };
+  var CHECKOUTS_EXTRA = OFERTAS.extras;
   function ordenarApps(apps) {
     var ordem = APPS.map(function (x) { return x.slug; });
     return apps.slice().sort(function (a, b) { return ordem.indexOf(a) - ordem.indexOf(b); });
   }
-  var COMBOS = {
-    "": { Hotmart: "https://pay.hotmart.com/P103409725N?off=t1tdytqn", Kiwify: "https://pay.kiwify.com.br/HOqFURD" },
-    "salario": { Hotmart: "https://pay.hotmart.com/C103622375R?off=r54ezn1z", Kiwify: "https://pay.kiwify.com.br/gbROkNK" },
-    "recibos": { Hotmart: "https://pay.hotmart.com/C103622375R?off=36i6likm", Kiwify: "https://pay.kiwify.com.br/A9kI0wV" },
-    "meu-ir": { Hotmart: "https://pay.hotmart.com/C103622375R?off=kf1vk2d9", Kiwify: "https://pay.kiwify.com.br/Jn3aNfx" },
-    "salario+recibos": { Hotmart: "https://pay.hotmart.com/C103622375R?off=qyfllmmq", Kiwify: "https://pay.kiwify.com.br/4WnJOHx" },
-    "salario+meu-ir": { Hotmart: "https://pay.hotmart.com/C103622375R?off=e6v89km8", Kiwify: "https://pay.kiwify.com.br/wC6QK9m" },
-    "recibos+meu-ir": { Hotmart: "https://pay.hotmart.com/C103622375R?off=4hbms92e", Kiwify: "https://pay.kiwify.com.br/YxYc3Nq" },
-    "salario+recibos+meu-ir": { Hotmart: "https://pay.hotmart.com/C103622375R?off=b2j8hfrk", Kiwify: "https://pay.kiwify.com.br/RX4C5rQ" }
-  };
+  var COMBOS = OFERTAS.combos;
+  function precoIndice(slug) { return brl(PRECOS[slug]).replace(",00", ""); }
   var INDICE = [
-    { titulo: "Manual completo", detalhe: "12 capítulos · R$ 197 primeiros 100", url: "manual/", preco: "R$ 197", cor: "#E60012", busca: "manual japao documentos capitulos comprar" , menu: true },
+    { titulo: "Manual completo", detalhe: "12 capítulos · " + precoIndice("manual") + " primeiros 100", url: "manual/", preco: precoIndice("manual"), cor: "#E60012", busca: "manual japao documentos capitulos comprar" , menu: true },
     { titulo: "Etapa 1 gratuita", detalhe: "Documentos por geração, sem pagar", url: "https://regesmassao.github.io/salro-manual/", preco: "Grátis", cor: "#E60012", busca: "etapa 1 gratis documentos nisei sansei yonsei working holiday diagnostico caminho" , menu: true },
-    { titulo: "Salário", detalhe: "Quanto ganho, fiel ao holerite", url: "salario/", preco: "R$ 49,60", cor: "#CD9264", busca: "salario holerite ganho horas ponto" , menu: true },
-    { titulo: "Recibos", detalhe: "Pra onde foi o dinheiro", url: "recibos/", preco: "R$ 59,70", cor: "#B45309", busca: "recibos gastos compras mercado despesas" , menu: true },
-    { titulo: "Meu IR", detalhe: "Quanto tenho investido", url: "meu-ir/", preco: "R$ 74,80", cor: "#0B7A55", busca: "ir imposto renda investimentos declaracao", menu: true },
-    { titulo: "Central", detalhe: "A vida está progredindo, em um painel só", url: "central/", preco: "R$ 67,40", cor: "#7C5CD6", busca: "central painel vida progresso remessa consolidado", menu: true },
-    { titulo: "Vendas", detalhe: "O negócio se paga? Gasto, CPA e equilíbrio", url: "vendas/", preco: "R$ 97,40", cor: "#D6540A", busca: "vendas negocio anuncio campanha cpa lucro equilibrio", menu: true },
+    { titulo: "Salário", detalhe: "Quanto ganho, fiel ao holerite", url: "salario/", preco: precoIndice("salario"), cor: "#CD9264", busca: "salario holerite ganho horas ponto" , menu: true },
+    { titulo: "Recibos", detalhe: "Pra onde foi o dinheiro", url: "recibos/", preco: precoIndice("recibos"), cor: "#B45309", busca: "recibos gastos compras mercado despesas" , menu: true },
+    { titulo: "Meu IR", detalhe: "Quanto tenho investido", url: "meu-ir/", preco: precoIndice("meu-ir"), cor: "#0B7A55", busca: "ir imposto renda investimentos declaracao", menu: true },
+    { titulo: "Central", detalhe: "A vida está progredindo, em um painel só", url: "central/", preco: precoIndice("central"), cor: "#7C5CD6", busca: "central painel vida progresso remessa consolidado", menu: true },
+    { titulo: "Vendas", detalhe: "O negócio se paga? Gasto, CPA e equilíbrio", url: "vendas/", preco: precoIndice("vendas"), cor: "#D6540A", busca: "vendas negocio anuncio campanha cpa lucro equilibrio", menu: true },
     { titulo: "Dúvidas frequentes (FAQ)", detalhe: "Pix, senha, garantia, celular, combo", url: "faq/", preco: "", cor: "#C9A227", busca: "faq duvidas perguntas pix senha garantia acesso celular combo preco", menu: true },
     { titulo: "Guia gratuito", detalhe: "Por onde começar, por dor real", url: "guia/", preco: "Grátis", cor: "#14509B", busca: "guia comecar dor" , menu: true },
     { titulo: "Sansei: documentos", detalhe: "Koseki e certidões na ordem certa", url: "guia/documentos-sansei-japao/", preco: "Grátis", cor: "#14509B", busca: "sansei documentos koseki certidoes neto" },

@@ -10,8 +10,8 @@
 <title>Manual completo — Salro</title>
 <meta name="description" content="Cinco anos de vida dentro de um único manual: do embarque aos primeiros 5 anos no Japão, na ordem certa de fazer cada coisa, em português simples.">
 <link rel="stylesheet" href="../styles.css?v=20261224-central-vendas">
-<script src="../site.js?v=20261224-configurador" defer></script><script src="configurador.js?v=20261224-central-vendas" defer></script>
-<link rel="stylesheet" href="../tema.css?v=20261224-rodape-claro"><script src="../tema.js?v=20261224-configurador"></script><link rel="stylesheet" href="../topo.css?v=20261224-central-vendas"><script src="../topo.js?v=20261224-checkout-central-vendas" defer></script></head>
+<script src="../ofertas.js?v=20261224-ofertas-unica" defer></script><script src="../site.js?v=20261224-configurador" defer></script><script src="configurador.js?v=20261224-ofertas-unica" defer></script>
+<link rel="stylesheet" href="../tema.css?v=20261224-rodape-claro"><script src="../tema.js?v=20261224-configurador"></script><link rel="stylesheet" href="../topo.css?v=20261224-central-vendas"><script src="../topo.js?v=20261224-ofertas-unica" defer></script></head>
 <body>
 <header class="topo topo-solido">
   <a class="marca" href="../" aria-label="Salro — voltar ao início">
@@ -241,12 +241,12 @@
           <p class="config-desc">Mesmo pedido e mesmo preço nas duas. Escolha a que você preferir: Pix e cartão no Brasil, garantia de 7 dias.</p>
           <div class="config-opcoes">
             <label class="config-opcao">
-              <input type="radio" name="plataforma" value="Hotmart" data-destino="https://pay.hotmart.com/P103409725N?off=t1tdytqn">
+              <input type="radio" name="plataforma" value="Hotmart">
               <span class="config-opcao-texto"><strong>Hotmart</strong><span>Pagar pela Hotmart</span></span>
               <span class="config-opcao-preco" data-total-vivo>R$ 197,00</span>
             </label>
             <label class="config-opcao">
-              <input type="radio" name="plataforma" value="Kiwify" data-destino="https://pay.kiwify.com.br/HOqFURD">
+              <input type="radio" name="plataforma" value="Kiwify">
               <span class="config-opcao-texto"><strong>Kiwify</strong><span>Pagar pela Kiwify</span></span>
               <span class="config-opcao-preco" data-total-vivo>R$ 197,00</span>
             </label>
@@ -263,6 +263,7 @@
           </div>
           <button type="button" class="botao botao-alternativa confirmar-botao" disabled>Prefere tocar? Escolha a plataforma acima</button>
         </div>
+        <!-- fallback sem JavaScript: links repetidos de ofertas.js combos[""], sincronia conferida no teste domtest/test-salro-site-ofertas.cjs -->
         <noscript>
           <p class="config-instrucao">Sem JavaScript, pague direto: <a href="https://pay.hotmart.com/P103409725N?off=t1tdytqn">Hotmart</a> ou <a href="https://pay.kiwify.com.br/HOqFURD">Kiwify</a>. Esse link é só o Manual (R$ 197,00): confira o total antes de pagar. Com JavaScript ligado, os apps escolhidos aqui já vão prontos no combo.</p>
         </noscript>
