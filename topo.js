@@ -14,12 +14,22 @@
     if (partes.length && /\.html?$/.test(partes[partes.length - 1])) partes.pop();
     base = partes.length ? "../".repeat(partes.length) : "./";
   }
-  var PRECOS = { manual: 19700, salario: 4960, recibos: 5970, "meu-ir": 7480 };
+  var PRECOS = { manual: 19700, salario: 4960, recibos: 5970, "meu-ir": 7480, central: 6740, vendas: 9740 };
+  /* combo = entra no pagamento do Manual (oferta exata nas plataformas).
+     extra = Central/Vendas: ainda sem checkout proprio; entram na sacola
+     e fecham em compra separada confirmada, sem link inventado. */
   var APPS = [
     { slug: "salario", nome: "Salário", cor: "#CD9264" },
     { slug: "recibos", nome: "Recibos", cor: "#B45309" },
-    { slug: "meu-ir", nome: "Meu IR", cor: "#0B7A55" }
+    { slug: "meu-ir", nome: "Meu IR", cor: "#0B7A55" },
+    { slug: "central", nome: "Central", cor: "#7C5CD6", extra: true },
+    { slug: "vendas", nome: "Vendas", cor: "#D6540A", extra: true }
   ];
+  function ehExtra(slug) { return slug === "central" || slug === "vendas"; }
+  function ordenarApps(apps) {
+    var ordem = APPS.map(function (x) { return x.slug; });
+    return apps.slice().sort(function (a, b) { return ordem.indexOf(a) - ordem.indexOf(b); });
+  }
   var COMBOS = {
     "": { Hotmart: "https://pay.hotmart.com/P103409725N?off=t1tdytqn", Kiwify: "https://pay.kiwify.com.br/HOqFURD" },
     "salario": { Hotmart: "https://pay.hotmart.com/C103622375R?off=r54ezn1z", Kiwify: "https://pay.kiwify.com.br/gbROkNK" },
@@ -31,18 +41,21 @@
     "salario+recibos+meu-ir": { Hotmart: "https://pay.hotmart.com/C103622375R?off=b2j8hfrk", Kiwify: "https://pay.kiwify.com.br/RX4C5rQ" }
   };
   var INDICE = [
-    { titulo: "Manual completo", detalhe: "12 capítulos · R$ 197 primeiros 100", url: "manual/", preco: "R$ 197", cor: "#E60012", busca: "manual japao documentos capitulos comprar" },
-    { titulo: "Etapa 1 gratuita", detalhe: "Documentos por geração, sem pagar", url: "https://regesmassao.github.io/salro-manual/", preco: "Grátis", cor: "#E60012", busca: "etapa 1 gratis documentos nisei sansei yonsei working holiday diagnostico caminho" },
-    { titulo: "Salário", detalhe: "Quanto ganho, fiel ao holerite", url: "salario/", preco: "R$ 49,60", cor: "#CD9264", busca: "salario holerite ganho horas ponto" },
-    { titulo: "Recibos", detalhe: "Pra onde foi o dinheiro", url: "recibos/", preco: "R$ 59,70", cor: "#B45309", busca: "recibos gastos compras mercado despesas" },
-    { titulo: "Meu IR", detalhe: "Quanto tenho investido", url: "meu-ir/", preco: "R$ 74,80", cor: "#0B7A55", busca: "ir imposto renda investimentos declaracao" },
-    { titulo: "Guia gratuito", detalhe: "Por onde começar, por dor real", url: "guia/", preco: "Grátis", cor: "#14509B", busca: "guia comecar dor" },
+    { titulo: "Manual completo", detalhe: "12 capítulos · R$ 197 primeiros 100", url: "manual/", preco: "R$ 197", cor: "#E60012", busca: "manual japao documentos capitulos comprar" , menu: true },
+    { titulo: "Etapa 1 gratuita", detalhe: "Documentos por geração, sem pagar", url: "https://regesmassao.github.io/salro-manual/", preco: "Grátis", cor: "#E60012", busca: "etapa 1 gratis documentos nisei sansei yonsei working holiday diagnostico caminho" , menu: true },
+    { titulo: "Salário", detalhe: "Quanto ganho, fiel ao holerite", url: "salario/", preco: "R$ 49,60", cor: "#CD9264", busca: "salario holerite ganho horas ponto" , menu: true },
+    { titulo: "Recibos", detalhe: "Pra onde foi o dinheiro", url: "recibos/", preco: "R$ 59,70", cor: "#B45309", busca: "recibos gastos compras mercado despesas" , menu: true },
+    { titulo: "Meu IR", detalhe: "Quanto tenho investido", url: "meu-ir/", preco: "R$ 74,80", cor: "#0B7A55", busca: "ir imposto renda investimentos declaracao", menu: true },
+    { titulo: "Central", detalhe: "A vida está progredindo, em um painel só", url: "central/", preco: "R$ 67,40", cor: "#7C5CD6", busca: "central painel vida progresso remessa consolidado", menu: true },
+    { titulo: "Vendas", detalhe: "O negócio se paga? Gasto, CPA e equilíbrio", url: "vendas/", preco: "R$ 97,40", cor: "#D6540A", busca: "vendas negocio anuncio campanha cpa lucro equilibrio", menu: true },
+    { titulo: "Dúvidas frequentes (FAQ)", detalhe: "Pix, senha, garantia, celular, combo", url: "faq/", preco: "", cor: "#C9A227", busca: "faq duvidas perguntas pix senha garantia acesso celular combo preco", menu: true },
+    { titulo: "Guia gratuito", detalhe: "Por onde começar, por dor real", url: "guia/", preco: "Grátis", cor: "#14509B", busca: "guia comecar dor" , menu: true },
     { titulo: "Sansei: documentos", detalhe: "Koseki e certidões na ordem certa", url: "guia/documentos-sansei-japao/", preco: "Grátis", cor: "#14509B", busca: "sansei documentos koseki certidoes neto" },
     { titulo: "Yonsei: apoiador", detalhe: "O supporter obrigatório", url: "guia/yonsei-apoiador-japao/", preco: "Grátis", cor: "#14509B", busca: "yonsei apoiador supporter bisneto" },
     { titulo: "Working Holiday: currículo", detalhe: "Currículo e plano de 1 ano", url: "guia/working-holiday-japao-curriculo/", preco: "Grátis", cor: "#14509B", busca: "working holiday curriculo plano ferias trabalho" },
     { titulo: "Custo até o 1º salário", detalhe: "Quanto levar pra aguentar", url: "guia/custo-ate-primeiro-salario-japao/", preco: "Grátis", cor: "#14509B", busca: "custo primeiro salario reserva dinheiro levar" },
     { titulo: "Juminzei no 2º ano", detalhe: "O imposto que pega de surpresa", url: "guia/juminzei-segundo-ano-japao/", preco: "Grátis", cor: "#14509B", busca: "juminzei imposto municipal segundo ano" },
-    { titulo: "Atualizações", detalhe: "O que mudou nos apps e no Manual", url: "atualizacoes.html", preco: "", cor: "#14509B", busca: "atualizacoes versoes novidades" }
+    { titulo: "Atualizações", detalhe: "O que mudou nos apps e no Manual", url: "atualizacoes.html", preco: "", cor: "#14509B", busca: "atualizacoes versoes novidades" , menu: true }
   ];
   function brl(c) {
     return "R$ " + (c / 100).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -54,21 +67,36 @@
     try {
       var v = JSON.parse(window.localStorage.getItem("salro-sacola") || "null");
       if (v && Array.isArray(v.apps)) {
-        return { apps: v.apps.filter(function (a) { return PRECOS[a]; }),
+        var apps = ordenarApps(v.apps.filter(function (a) { return PRECOS[a]; }));
+        /* sacola antiga nao tinha campo manual: montado = Manual dentro */
+        var manual = (v.manual === undefined) ? !!v.montado : !!v.manual;
+        return { apps: apps,
                  plataforma: (v.plataforma === "Hotmart" || v.plataforma === "Kiwify") ? v.plataforma : null,
-                 montado: !!v.montado };
+                 manual: manual,
+                 montado: manual || apps.length > 0 };
       }
     } catch (e) {}
-    return { apps: [], plataforma: null, montado: false };
+    return { apps: [], plataforma: null, manual: false, montado: false };
   }
   function gravarSacola(s) {
+    s.apps = ordenarApps(s.apps || []);
+    s.manual = !!s.manual;
+    s.montado = s.manual || s.apps.length > 0;
     try { window.localStorage.setItem("salro-sacola", JSON.stringify(s)); } catch (e) {}
     document.dispatchEvent(new CustomEvent("salro-sacola", { detail: s }));
     atualizarSelo();
   }
-  function totalSacola(s) {
-    return PRECOS.manual + s.apps.reduce(function (t, a) { return t + PRECOS[a]; }, 0);
+  function appsCombo(s) { return s.apps.filter(function (a) { return !ehExtra(a); }); }
+  function appsExtra(s) { return s.apps.filter(ehExtra); }
+  /* pagavel agora = combo do Manual, na oferta exata da plataforma */
+  function pagavelAgora(s) {
+    if (!s.manual) return 0;
+    return PRECOS.manual + appsCombo(s).reduce(function (t, a) { return t + PRECOS[a]; }, 0);
   }
+  function totalExtra(s) {
+    return appsExtra(s).reduce(function (t, a) { return t + PRECOS[a]; }, 0);
+  }
+  function totalSacola(s) { return pagavelAgora(s) + totalExtra(s); }
 
   var ICONES = {
     busca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>',
@@ -83,7 +111,7 @@
     var selo = document.getElementById("topo-selo-sacola");
     if (!selo) return;
     var s = lerSacola();
-    var n = s.montado ? 1 + s.apps.length : 0;
+    var n = (s.manual ? 1 : 0) + s.apps.length;
     selo.textContent = n;
     selo.hidden = n === 0;
   }
@@ -130,7 +158,7 @@
     var campo = document.createElement("input");
     campo.className = "topo-busca-campo";
     campo.type = "search";
-    campo.placeholder = "Ex.: documentos, salário, juminzei…";
+    campo.placeholder = "Ex.: documentos, central, vendas, pix…";
     campo.setAttribute("aria-label", "Buscar produto ou guia");
     var lista = document.createElement("ul");
     lista.className = "topo-lista";
@@ -149,10 +177,10 @@
     render();
   }
   function montarMenu() {
-    cabecalhoFolha("Produtos Salro", "Toque pra conhecer. Comprar monta o pedido no Manual.");
+    cabecalhoFolha("Produtos Salro", "Toque pra conhecer. Comprar monta o pedido sem remarcar nada.");
     var lista = document.createElement("ul");
     lista.className = "topo-lista";
-    lista.innerHTML = INDICE.slice(0, 6).map(itemHTML).join("") + itemHTML(INDICE[11]);
+    lista.innerHTML = INDICE.filter(function (i) { return i.menu; }).map(itemHTML).join("");
     folha.appendChild(lista);
     var alternador = document.getElementById("tema-alternador");
     if (alternador) {
@@ -166,27 +194,40 @@
   function montarSacola() {
     var s = lerSacola();
     cabecalhoFolha("Sua sacola", s.montado
-      ? "Seu combo do jeito que você montou. Confira e pague."
-      : "Nada montado ainda. Comece pelo Manual e adicione os apps que quiser.");
+      ? "Confira item por item. O total nunca mente: o que paga agora e o que fecha separado vêm separados."
+      : "Nada na sacola ainda. Monte o pedido do Manual ou conheça a Central e o Vendas.");
     if (!s.montado) {
       var montar = document.createElement("a");
       montar.className = "topo-pagar";
       montar.href = base + "manual/#montar-pedido";
       montar.textContent = "Montar meu pedido →";
       folha.appendChild(montar);
+      var conhecer = document.createElement("ul");
+      conhecer.className = "topo-lista";
+      conhecer.innerHTML = INDICE.filter(function (i) {
+        return i.url === "central/" || i.url === "vendas/";
+      }).map(itemHTML).join("");
+      folha.appendChild(conhecer);
       return;
     }
     var lista = document.createElement("ul");
     lista.className = "topo-lista";
-    var html = '<li><div class="topo-item"><span class="topo-ponto" style="background:#E60012"></span>' +
-      "<span><b>Manual completo</b><span>Na sacola</span></span>" +
-      '<span class="topo-preco">' + brl(PRECOS.manual) + "</span>" +
-      '<button type="button" class="topo-excluir" data-excluir="manual" aria-label="Excluir Manual completo da sacola">Excluir</button></div></li>';
+    var html = "";
+    if (s.manual) {
+      html += '<li><div class="topo-item"><span class="topo-ponto" style="background:#E60012"></span>' +
+        "<span><b>Manual completo</b><span>Na sacola · paga agora no combo</span></span>" +
+        '<span class="topo-preco">' + brl(PRECOS.manual) + "</span>" +
+        '<button type="button" class="topo-excluir" data-excluir="manual" aria-label="Excluir Manual completo da sacola">Excluir</button></div></li>';
+    }
     APPS.forEach(function (app) {
+      if (!app.extra && !s.manual) return; /* combo so existe com o Manual */
       var dentro = s.apps.indexOf(app.slug) !== -1;
+      var nota = app.extra
+        ? (dentro ? "Na sacola · compra separada confirmada" : "Fora da sacola · compra separada")
+        : (dentro ? "Na sacola · paga agora no combo" : "Fora da sacola");
       html += '<li><div class="topo-item">' +
         '<span class="topo-ponto" style="background:' + app.cor + '"></span>' +
-        "<span><b>" + app.nome + "</b><span>" + (dentro ? "Na sacola" : "Fora da sacola") + "</span></span>" +
+        "<span><b>" + app.nome + "</b><span>" + nota + "</span></span>" +
         '<span class="topo-preco">' + (dentro ? brl(PRECOS[app.slug]) : "+ " + brl(PRECOS[app.slug])) + "</span>" +
         (dentro
           ? '<button type="button" class="topo-excluir" data-excluir="' + app.slug + '" aria-label="Excluir ' + app.nome + ' da sacola">Excluir</button>'
@@ -199,7 +240,10 @@
       botao.addEventListener("click", function () {
         var atual = lerSacola();
         if (botao.dataset.excluir === "manual") {
-          atual = { apps: [], plataforma: null, montado: false };
+          /* sem Manual, os apps do combo saem junto; Central/Vendas ficam */
+          atual.manual = false;
+          atual.plataforma = null;
+          atual.apps = appsExtra(atual);
         } else {
           atual.apps = atual.apps.filter(function (a) { return a !== botao.dataset.excluir; });
         }
@@ -211,67 +255,105 @@
       botao.addEventListener("click", function () {
         var atual = lerSacola();
         if (atual.apps.indexOf(botao.dataset.sacolaApp) === -1) atual.apps.push(botao.dataset.sacolaApp);
-        atual.apps.sort(function (a, b) {
-          return APPS.map(function (x) { return x.slug; }).indexOf(a) -
-                 APPS.map(function (x) { return x.slug; }).indexOf(b);
-        });
         gravarSacola(atual);
         montarSacola();
       });
     });
-    var total = totalSacola(s);
-    var linhaTotal = document.createElement("div");
-    linhaTotal.className = "topo-total";
-    linhaTotal.innerHTML = "<span>Total</span><b>" + brl(total) + "</b>";
-    folha.appendChild(linhaTotal);
 
-    var plataformas = document.createElement("div");
-    plataformas.className = "topo-plataformas";
-    plataformas.setAttribute("role", "group");
-    plataformas.setAttribute("aria-label", "Escolha onde pagar");
-    ["Hotmart", "Kiwify"].forEach(function (nome) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "topo-plataforma";
-      b.textContent = "Pagar na " + nome;
-      b.setAttribute("aria-pressed", s.plataforma === nome ? "true" : "false");
-      b.addEventListener("click", function () {
-        var atual = lerSacola();
-        atual.plataforma = nome;
-        gravarSacola(atual);
-        montarSacola();
-      });
-      plataformas.appendChild(b);
+    var pagavel = pagavelAgora(s);
+    var extra = totalExtra(s);
+    var nomesExtra = appsExtra(s).map(function (slug) {
+      return APPS.filter(function (a) { return a.slug === slug; })[0].nome;
     });
-    folha.appendChild(plataformas);
-
-    var pagar = document.createElement("a");
-    pagar.className = "topo-pagar";
-    if (s.plataforma) {
-      pagar.href = COMBOS[s.apps.join("+")][s.plataforma];
-      pagar.textContent = "Pagar " + brl(total) + " na " + s.plataforma + " →";
-    } else {
-      pagar.href = "#";
-      pagar.setAttribute("aria-disabled", "true");
-      pagar.textContent = "Escolha Hotmart ou Kiwify acima";
+    function linhaTotal(rotulo, valor, forte) {
+      var linha = document.createElement("div");
+      linha.className = "topo-total" + (forte ? "" : " topo-subtotal");
+      linha.innerHTML = "<span>" + rotulo + "</span><b>" + brl(valor) + "</b>";
+      folha.appendChild(linha);
     }
-    folha.appendChild(pagar);
+    if (extra > 0) {
+      if (s.manual) linhaTotal("Pagar agora (combo do Manual)", pagavel, false);
+      linhaTotal(nomesExtra.join(" + ") + " (compra separada confirmada)", extra, false);
+      linhaTotal("Total da sacola", pagavel + extra, true);
+      var aviso = document.createElement("p");
+      aviso.className = "topo-aviso";
+      aviso.textContent = s.manual
+        ? "Sem letra miúda: o botão Pagar abaixo cobra só o combo do Manual (" + brl(pagavel) + "), na oferta exata. " + nomesExtra.join(" e ") + " ainda não têm pagamento próprio na Hotmart/Kiwify: fecham em compra separada confirmada, pelo preço mostrado aqui, sem remarcar nada. Nunca pague um total diferente do combinado."
+        : "Sem letra miúda: " + nomesExtra.join(" e ") + " ainda não têm pagamento próprio na Hotmart/Kiwify. Ficam guardados na sua sacola e o fechamento é confirmado em compra separada, pelo preço mostrado aqui, sem remarcar nada. Nada é cobrado agora.";
+      folha.appendChild(aviso);
+    } else {
+      linhaTotal("Total", pagavel, true);
+    }
 
-    var editar = document.createElement("a");
-    editar.className = "topo-editar";
-    editar.href = base + "manual/#montar-pedido";
-    editar.textContent = "Editar no montar pedido";
-    folha.appendChild(editar);
+    if (s.manual) {
+      var plataformas = document.createElement("div");
+      plataformas.className = "topo-plataformas";
+      plataformas.setAttribute("role", "group");
+      plataformas.setAttribute("aria-label", "Escolha onde pagar");
+      ["Hotmart", "Kiwify"].forEach(function (nome) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "topo-plataforma";
+        b.textContent = "Pagar na " + nome;
+        b.setAttribute("aria-pressed", s.plataforma === nome ? "true" : "false");
+        b.addEventListener("click", function () {
+          var atual = lerSacola();
+          atual.plataforma = nome;
+          gravarSacola(atual);
+          montarSacola();
+        });
+        plataformas.appendChild(b);
+      });
+      folha.appendChild(plataformas);
+
+      var pagar = document.createElement("a");
+      pagar.className = "topo-pagar";
+      if (s.plataforma) {
+        pagar.href = COMBOS[appsCombo(s).join("+")][s.plataforma];
+        pagar.textContent = "Pagar " + brl(pagavel) + " na " + s.plataforma + " →" +
+          (extra > 0 ? " (só o combo do Manual)" : "");
+      } else {
+        pagar.href = "#";
+        pagar.setAttribute("aria-disabled", "true");
+        pagar.textContent = "Escolha Hotmart ou Kiwify acima";
+      }
+      folha.appendChild(pagar);
+
+      var editar = document.createElement("a");
+      editar.className = "topo-editar";
+      editar.href = base + "manual/#montar-pedido";
+      editar.textContent = "Editar no montar pedido";
+      folha.appendChild(editar);
+    } else {
+      var montar2 = document.createElement("a");
+      montar2.className = "topo-editar";
+      montar2.href = base + "manual/#montar-pedido";
+      montar2.textContent = "Quer também o Manual? Montar pedido";
+      folha.appendChild(montar2);
+    }
 
     var limpar = document.createElement("button");
     limpar.type = "button";
     limpar.className = "topo-limpar";
     limpar.textContent = "Limpar sacola (tirar tudo)";
     limpar.addEventListener("click", function () {
-      gravarSacola({ apps: [], plataforma: null, montado: false });
+      gravarSacola({ apps: [], plataforma: null, manual: false, montado: false });
       montarSacola();
     });
     folha.appendChild(limpar);
+  }
+
+  /* botoes "Adicionar a sacola" dos funis Central/Vendas */
+  function atualizarBotoesAdicionar() {
+    var s = lerSacola();
+    document.querySelectorAll("[data-adicionar-sacola]").forEach(function (b) {
+      var slug = b.getAttribute("data-adicionar-sacola");
+      var dentro = s.apps.indexOf(slug) !== -1;
+      b.textContent = dentro
+        ? "✓ Na sacola — ver sacola"
+        : "Adicionar à sacola — " + brl(PRECOS[slug]);
+      b.classList.toggle("na-sacola", dentro);
+    });
   }
 
   function montar() {
@@ -302,7 +384,24 @@
       botoes[botao.dataset.topo] = botao;
       botao.addEventListener("click", function () { abrir(botao.dataset.topo, botao); });
     });
-    document.addEventListener("salro-sacola", atualizarSelo);
+    document.addEventListener("salro-sacola", function () {
+      atualizarSelo();
+      atualizarBotoesAdicionar();
+    });
+    document.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest
+        ? ev.target.closest("[data-adicionar-sacola]") : null;
+      if (!b) return;
+      var slug = b.getAttribute("data-adicionar-sacola");
+      var atual = lerSacola();
+      if (atual.apps.indexOf(slug) === -1) {
+        atual.apps.push(slug);
+        gravarSacola(atual);
+      }
+      atualizarBotoesAdicionar();
+      abrir("sacola", botoes.sacola);
+    });
+    atualizarBotoesAdicionar();
     window.addEventListener("storage", function (ev) {
       if (ev.key === "salro-sacola") atualizarSelo();
     });

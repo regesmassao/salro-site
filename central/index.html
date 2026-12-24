@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F8FE"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://salro-videos.salro.workers.dev; media-src 'self' https://salro-videos.salro.workers.dev; connect-src 'self' https://salro-contador.salro.workers.dev; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Salro Central — Salro</title>
+<meta name="description" content="Salário em um app, gastos em outro, investimentos em outro. A Salro Central junta tudo em um painel só e responde: a vida está progredindo?">
+<link rel="stylesheet" href="../styles.css?v=20261224-central-vendas">
+<script src="../site.js?v=20261224-funis" defer></script>
+<link rel="stylesheet" href="../tema.css?v=20261224-rodape-claro"><script src="../tema.js?v=20261224-funis"></script><link rel="stylesheet" href="../topo.css?v=20261224-central-vendas"><script src="../topo.js?v=20261224-central-vendas" defer></script></head>
+<body>
+<header class="topo topo-solido">
+  <a class="marca" href="../" aria-label="Salro — voltar ao início">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.9 6.2 4.8 10.1 11 11-6.2.9-10.1 4.8-11 11-.9-6.2-4.8-10.1-11-11C7.2 11.1 11.1 7.2 12 1z" fill="#CD9264"/></svg>
+    Salro
+  </a>
+  <nav class="menu" aria-label="Menu principal">
+    <a href="../guia/">Guia</a>
+    <a href="../#apps">Apps</a>
+    <a href="../manual/">Manual</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero hero-claro hero-proposta funil-hero">
+    <figure class="funil-video"><figcaption class="funil-video-titulo">▶ Vídeo — veja a Central por dentro (toque pra pausar)</figcaption><video autoplay muted loop playsinline controls preload="auto" id="video-central" src="https://salro-videos.salro.workers.dev/central.mp4" poster="https://salro-videos.salro.workers.dev/central-poster.jpg" aria-label="▶ Vídeo — veja a Central por dentro"></video><figcaption>Veja por dentro: o mapa da sua vida → o Painel da Vida → ¥ e R$ separados → acesso pelo botão do e-mail.</figcaption></figure>
+    <figure class="funil-video funil-video-narrado"><figcaption class="funil-video-titulo">🔊 Vídeo narrado — tour completo da Central por dentro (toque pra ouvir)</figcaption><video controls playsinline preload="metadata" id="video-narrado-central" src="https://salro-videos.salro.workers.dev/central-narrado.mp4" poster="https://salro-videos.salro.workers.dev/central-narrado-poster.jpg" aria-label="Vídeo narrado da Central: celular flutuando mostrando as telas internas"></video><figcaption>Tour narrado: o mapa da sua vida → Painel da Vida → remessas → acesso pelo botão do e-mail.</figcaption></figure>
+    <p class="olho olho-vermelho"><span aria-hidden="true">✦</span> App Central · a vida está progredindo</p>
+    <span class="icone-app icone-circulo" style="--acento:#7C5CD6" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10C7.4 11.2 11.2 7.4 12 2z" fill="#fff"/></svg></span>
+    <h1>A vida está progredindo?</h1>
+    <p class="lead">Salário em um lugar, gastos em outro, investimentos em outro. A Salro Central junta tudo em um painel só — e você enxerga, em segundos, se o esforço está virando progresso.</p>
+
+    <p class="funil-preco-topo"><strong>R$ 67,40</strong> <span>preço de lançamento · pagamento único</span></p>
+    <p class="funil-selos">Garantia de 7 dias · Acesso no celular, sem digitar senha · ¥ e R$ sempre separados</p>
+    <p><a class="botao botao-grande botao-vermelho" href="#comprar">Quero a Salro Central por R$ 67,40</a></p>
+    <p><a class="botao botao-janelinha" data-abrindo href="https://regesmassao.github.io/salro-central/">Já comprou? Entrar na Central</a></p>
+  </section>
+
+  <section class="secao">
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>A dor</p>
+    <h2>A dor de trabalhar muito e não enxergar o conjunto</h2>
+    <ul class="funil-dores">
+        <li>“Ganho em iene, gasto em iene, invisto em real. No fim do mês, avancei ou só rodei?”</li>
+        <li>“Cada app mostra um pedaço. Ninguém me mostra a foto inteira.”</li>
+        <li>“Mandei dinheiro pro Brasil, mas não sei quanto já foi no total.”</li>
+        <li>“Trabalho 12 horas por dia. Preciso saber se isso está valendo a pena.”</li>
+    </ul>
+    <p class="apoio">Sem o conjunto, cada número solto engana: um mês bom de salário esconde um mês ruim de gasto. A Central é a foto inteira, sempre com ¥ e R$ separados — porque misturar as duas moedas é onde a conta mente.</p>
+  </section>
+
+  <section class="secao">
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>O que você recebe</p>
+    <h2>O que o app faz</h2>
+    <ul class="beneficios funil-conteudo">
+        <li><strong>Painel da Vida.</strong> Salário, gastos e patrimônio consolidados em uma tela só, com a porcentagem de cada parte.</li>
+        <li><strong>¥ e R$ separados, sempre.</strong> Nada de somar iene com real e fingir que é um número só. Cada moeda no seu lugar.</li>
+        <li><strong>Remessas acompanhadas.</strong> Quanto já foi pro Brasil, quando e a que câmbio — o histórico que a memória não guarda.</li>
+        <li><strong>O mapa da sua vida.</strong> A tela inicial é o mapa: de onde você veio, onde você está, pra onde está indo.</li>
+        <li><strong>Ocultar valores.</strong> Um toque no olho e os números somem da tela. Só os números: o resto continua legível.</li>
+    </ul>
+  </section>
+
+  <section class="secao">
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Como acessa</p>
+    <h2>Comprou, abriu. Sem senha para decorar.</h2>
+    <ol class="funil-passos">
+      <li><strong>1. Abra o e-mail da Salro</strong> que chega depois da compra.</li>
+      <li><strong>2. Toque em “Entrar agora”</strong> no botão do e-mail.</li>
+      <li><strong>3. Pronto!</strong> Abre já liberado, no e-mail da compra. ✅</li>
+    </ol>
+    <p class="apoio">Use o mesmo e-mail da compra. Se o botão vencer, dentro do produto tem “Receber link de entrada no e-mail” — digite o e-mail da compra e chega outro botão. Suporte fica dentro do próprio produto.</p>
+  </section>
+
+  <section class="secao">
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Dúvidas</p>
+    <h2>As dúvidas que todo mundo tem — respondidas antes de você decidir</h2>
+      <details class="objecao">
+        <summary>A Central precisa dos outros apps Salro?</summary>
+        <p>Não. Ela funciona sozinha, com os números que você registra nela. Se você também usa Salário, Recibos ou Meu IR, a Central consolida tudo em um painel só — mas nenhum deles é obrigatório.</p>
+      </details>
+      <details class="objecao">
+        <summary>Preciso saber japonês para usar?</summary>
+        <p>Não. O app é em português simples, pensado para leigo, inclusive senhor de idade: botão grande, frase curta, número com porcentagem.</p>
+      </details>
+      <details class="objecao">
+        <summary>Meus dados ficam onde?</summary>
+        <p>No seu celular, na sua conta Salro. Nada é vendido nem compartilhado. Você exporta seus dados quando quiser.</p>
+      </details>
+      <details class="objecao">
+        <summary>E se eu trocar de celular?</summary>
+        <p>Sua conta Salro guarda seu acesso. Comprou uma vez, o app fica liberado no seu e-mail, em qualquer celular.</p>
+      </details>
+      <details class="objecao">
+        <summary>Como pago a Central hoje?</summary>
+        <p>Com honestidade: a Central ainda não tem pagamento próprio aberto na Hotmart/Kiwify. Você adiciona na sacola aqui embaixo e o fechamento é confirmado em compra separada, sem remarcar nada e sem pagar valor diferente do mostrado. Se o total não bater, não pague.</p>
+      </details>
+  </section>
+
+  <section class="secao">
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Garantia</p>
+    <h2>7 dias para decidir sem risco</h2>
+    <div class="funil-garantia">
+      <p><strong>Garantia de 7 dias:</strong> se não servir para você, peça o reembolso dentro do prazo e receba seu dinheiro de volta, pelas regras da plataforma de pagamento. Sem precisar se justificar.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="comprar">
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Preço, com a conta</p>
+    <h2>R$ 67,40 — a conta mostrada inteira</h2>
+    <table class="funil-conta">
+        <tr><td>Preço de lançamento</td><td>R$ 67,40</td></tr>
+        <tr><td>R$ 67,40 ÷ 12 meses de uso</td><td>R$ 5,62 por mês</td></tr>
+    </table>
+    <p class="apoio">Pagamento único, não é mensalidade. A conta mostra o tamanho: R$ 5,62 por mês para enxergar a vida inteira em um painel só.</p>
+
+    <article class="passo passo-destaque manual-unico">
+      <h3>Salro Central — R$ 67,40</h3>
+      <p>Toque para colocar a Central na sua sacola. Você confere tudo na sacola, no topo da página, antes de qualquer pagamento.</p>
+      <p><button type="button" class="botao botao-grande botao-adicionar-sacola" data-adicionar-sacola="central">Adicionar à sacola — R$ 67,40</button></p>
+      <p class="prova-botao prova-clara"><strong>Como fecha, sem letra miúda:</strong> a Central entra na sacola junto com o que você já montou. O combo do Manual (se estiver na sacola) paga agora, na oferta exata. A Central fecha em compra separada confirmada, pelo mesmo R$ 67,40 mostrado aqui — sem remarcar nada. Nunca pague um total diferente do que a sacola mostra.</p>
+    </article>
+    <p class="funil-voltar"><a href="../#apps">← Ver os outros produtos da Salro</a> · <a href="../faq/">Todas as dúvidas (FAQ)</a></p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <img class="isotipo-rodape" src="../isotipo-salro.webp" alt="Isotipo da Salro" width="1600" height="1600" loading="lazy">
+  <p>Valorizando cada momento.</p>
+  <p class="voltar-topo"><a href="../">↑ Voltar ao início</a></p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

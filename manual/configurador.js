@@ -65,7 +65,15 @@
     /* sacola do topo acompanha o combo montado */
     try {
       if (aplicandoSacola) throw 0;
-      var sacola = { apps: slugs.slice(), plataforma: plat ? plat.value : null, montado: true };
+      /* Central/Vendas vivem na mesma sacola: o combo nao apaga os dois */
+      var extras = [];
+      try {
+        var antesObj = JSON.parse(window.localStorage.getItem("salro-sacola") || "null");
+        if (antesObj && Array.isArray(antesObj.apps)) {
+          extras = antesObj.apps.filter(function (a) { return a === "central" || a === "vendas"; });
+        }
+      } catch (e2) {}
+      var sacola = { apps: slugs.concat(extras), plataforma: plat ? plat.value : null, montado: true, manual: true };
       var antes = window.localStorage.getItem("salro-sacola");
       if (antes !== JSON.stringify(sacola)) {
         window.localStorage.setItem("salro-sacola", JSON.stringify(sacola));

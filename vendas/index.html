@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F8FE"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://salro-videos.salro.workers.dev; media-src 'self' https://salro-videos.salro.workers.dev; connect-src 'self' https://salro-contador.salro.workers.dev; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Salro Vendas — Salro</title>
+<meta name="description" content="Anúncio rodando, venda pingando, e a pergunta que ninguém responde: o negócio se paga? O Salro Vendas mostra gasto, custo por venda e ponto de equilíbrio, campanha por campanha.">
+<link rel="stylesheet" href="../styles.css?v=20261224-central-vendas">
+<script src="../site.js?v=20261224-funis" defer></script>
+<link rel="stylesheet" href="../tema.css?v=20261224-rodape-claro"><script src="../tema.js?v=20261224-funis"></script><link rel="stylesheet" href="../topo.css?v=20261224-central-vendas"><script src="../topo.js?v=20261224-central-vendas" defer></script></head>
+<body>
+<header class="topo topo-solido">
+  <a class="marca" href="../" aria-label="Salro — voltar ao início">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.9 6.2 4.8 10.1 11 11-6.2.9-10.1 4.8-11 11-.9-6.2-4.8-10.1-11-11C7.2 11.1 11.1 7.2 12 1z" fill="#CD9264"/></svg>
+    Salro
+  </a>
+  <nav class="menu" aria-label="Menu principal">
+    <a href="../guia/">Guia</a>
+    <a href="../#apps">Apps</a>
+    <a href="../manual/">Manual</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero hero-claro hero-proposta funil-hero">
+    <figure class="funil-video"><figcaption class="funil-video-titulo">▶ Vídeo — veja o Vendas por dentro (toque pra pausar)</figcaption><video autoplay muted loop playsinline controls preload="auto" id="video-vendas" src="https://salro-videos.salro.workers.dev/vendas.mp4" poster="https://salro-videos.salro.workers.dev/vendas-poster.jpg" aria-label="▶ Vídeo — veja o Vendas por dentro"></video><figcaption>Veja por dentro: gasto por campanha → custo por venda → ponto de equilíbrio → acesso pelo botão do e-mail.</figcaption></figure>
+    <figure class="funil-video funil-video-narrado"><figcaption class="funil-video-titulo">🔊 Vídeo narrado — tour completo do Vendas por dentro (toque pra ouvir)</figcaption><video controls playsinline preload="metadata" id="video-narrado-vendas" src="https://salro-videos.salro.workers.dev/vendas-narrado.mp4" poster="https://salro-videos.salro.workers.dev/vendas-narrado-poster.jpg" aria-label="Vídeo narrado do Vendas: celular flutuando mostrando as telas internas"></video><figcaption>Tour narrado: gasto por campanha → custo por venda → funil e bumps → acesso pelo botão do e-mail.</figcaption></figure>
+    <p class="olho olho-vermelho"><span aria-hidden="true">✦</span> App Vendas · o negócio se paga</p>
+    <span class="icone-app icone-circulo" style="--acento:#D6540A" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10C7.4 11.2 11.2 7.4 12 2z" fill="#fff"/></svg></span>
+    <h1>O negócio se paga?</h1>
+    <p class="lead">Anúncio rodando, venda pingando — e a conta que decide tudo fica na cabeça. O Salro Vendas mostra gasto, custo por venda e ponto de equilíbrio, campanha por campanha, sem somar o que não deve.</p>
+
+    <p class="funil-preco-topo"><strong>R$ 97,40</strong> <span>preço de lançamento · pagamento único</span></p>
+    <p class="funil-selos">Garantia de 7 dias · Acesso no celular, sem digitar senha · Feito pra quem vende online</p>
+    <p><a class="botao botao-grande botao-vermelho" href="#comprar">Quero o Salro Vendas por R$ 97,40</a></p>
+    <p><a class="botao botao-janelinha" data-abrindo href="https://regesmassao.github.io/salro-vendas/">Já comprou? Entrar no Vendas</a></p>
+  </section>
+
+  <section class="secao">
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>A dor</p>
+    <h2>A dor de quem vende e não sabe se lucra</h2>
+    <ul class="funil-dores">
+        <li>“Gastei no anúncio, vendeu. Mas sobrou alguma coisa?”</li>
+        <li>“Qual campanha dá lucro e qual só queima dinheiro?”</li>
+        <li>“Quanto posso pagar por venda antes de começar a perder?”</li>
+        <li>“O dinheiro cai na plataforma, mas imposto e taxa comem quanto?”</li>
+    </ul>
+    <p class="apoio">Sem essa conta, você escala o prejuízo achando que está escalando o lucro. O Vendas nasceu dentro de uma operação real, testando anúncio com dinheiro de verdade — cada número aqui responde uma pergunta que já custou caro.</p>
+  </section>
+
+  <section class="secao">
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>O que você recebe</p>
+    <h2>O que o app faz</h2>
+    <ul class="beneficios funil-conteudo">
+        <li><strong>Gasto por campanha, nunca somado errado.</strong> Cada produto com seu gasto e seu resultado — campanha de um produto não esconde o prejuízo do outro.</li>
+        <li><strong>Custo por venda com alerta.</strong> Você vê quanto cada venda custou e recebe o aviso quando passa do limite que você definiu.</li>
+        <li><strong>Ponto de equilíbrio claro.</strong> Quantas vendas pagam o anúncio, a taxa da plataforma e o produto. Acima disso, é lucro; abaixo, é prejuízo — sem achismo.</li>
+        <li><strong>Funil e bumps medidos.</strong> Quantos clicaram, quantos compraram, quantos levaram o item extra — com a porcentagem de cada etapa.</li>
+        <li><strong>Reserva de imposto e repasses.</strong> O que separar de cada venda e o que já caiu na conta, pra não gastar o dinheiro do imposto.</li>
+    </ul>
+  </section>
+
+  <section class="secao">
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Como acessa</p>
+    <h2>Comprou, abriu. Sem senha para decorar.</h2>
+    <ol class="funil-passos">
+      <li><strong>1. Abra o e-mail da Salro</strong> que chega depois da compra.</li>
+      <li><strong>2. Toque em “Entrar agora”</strong> no botão do e-mail.</li>
+      <li><strong>3. Pronto!</strong> Abre já liberado, no e-mail da compra. ✅</li>
+    </ol>
+    <p class="apoio">Use o mesmo e-mail da compra. Se o botão vencer, dentro do produto tem “Receber link de entrada no e-mail” — digite o e-mail da compra e chega outro botão. Suporte fica dentro do próprio produto.</p>
+  </section>
+
+  <section class="secao">
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Dúvidas</p>
+    <h2>As dúvidas que todo mundo tem — respondidas antes de você decidir</h2>
+      <details class="objecao">
+        <summary>O Vendas é pra quem?</summary>
+        <p>Pra quem vende online — infoproduto, loja, serviço — e anuncia ou quer anunciar. Se você ainda não vende nada, comece pelo Manual e pelos outros apps; o Vendas entra quando a primeira venda virar operação.</p>
+      </details>
+      <details class="objecao">
+        <summary>Ele promete lucro ou venda garantida?</summary>
+        <p>Não. Nenhum app sério promete isso. O Vendas mostra a conta verdadeira da sua operação pra você decidir com número, não com esperança. Quem vende é a sua oferta; o app impede você de se enganar.</p>
+      </details>
+      <details class="objecao">
+        <summary>Meus dados ficam onde?</summary>
+        <p>No seu celular, na sua conta Salro. Nada é vendido nem compartilhado. Você exporta seus dados quando quiser.</p>
+      </details>
+      <details class="objecao">
+        <summary>E se eu trocar de celular?</summary>
+        <p>Sua conta Salro guarda seu acesso. Comprou uma vez, o app fica liberado no seu e-mail, em qualquer celular.</p>
+      </details>
+      <details class="objecao">
+        <summary>Como pago o Vendas hoje?</summary>
+        <p>Com honestidade: o Vendas ainda não tem pagamento próprio aberto na Hotmart/Kiwify. Você adiciona na sacola aqui embaixo e o fechamento é confirmado em compra separada, sem remarcar nada e sem pagar valor diferente do mostrado. Se o total não bater, não pague.</p>
+      </details>
+  </section>
+
+  <section class="secao">
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Garantia</p>
+    <h2>7 dias para decidir sem risco</h2>
+    <div class="funil-garantia">
+      <p><strong>Garantia de 7 dias:</strong> se não servir para você, peça o reembolso dentro do prazo e receba seu dinheiro de volta, pelas regras da plataforma de pagamento. Sem precisar se justificar.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="comprar">
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Preço, com a conta</p>
+    <h2>R$ 97,40 — a conta mostrada inteira</h2>
+    <table class="funil-conta">
+        <tr><td>Preço de lançamento</td><td>R$ 97,40</td></tr>
+        <tr><td>R$ 97,40 ÷ 12 meses de uso</td><td>R$ 8,12 por mês</td></tr>
+    </table>
+    <p class="apoio">Pagamento único, não é mensalidade. A conta mostra o tamanho: R$ 8,12 por mês para saber, todo dia, se o negócio se paga — uma campanha errada cortada a tempo paga o app muitas vezes.</p>
+
+    <article class="passo passo-destaque manual-unico">
+      <h3>Salro Vendas — R$ 97,40</h3>
+      <p>Toque para colocar o Vendas na sua sacola. Você confere tudo na sacola, no topo da página, antes de qualquer pagamento.</p>
+      <p><button type="button" class="botao botao-grande botao-adicionar-sacola" data-adicionar-sacola="vendas">Adicionar à sacola — R$ 97,40</button></p>
+      <p class="prova-botao prova-clara"><strong>Como fecha, sem letra miúda:</strong> o Vendas entra na sacola junto com o que você já montou. O combo do Manual (se estiver na sacola) paga agora, na oferta exata. O Vendas fecha em compra separada confirmada, pelo mesmo R$ 97,40 mostrado aqui — sem remarcar nada. Nunca pague um total diferente do que a sacola mostra.</p>
+    </article>
+    <p class="funil-voltar"><a href="../#apps">← Ver os outros produtos da Salro</a> · <a href="../faq/">Todas as dúvidas (FAQ)</a></p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <img class="isotipo-rodape" src="../isotipo-salro.webp" alt="Isotipo da Salro" width="1600" height="1600" loading="lazy">
+  <p>Valorizando cada momento.</p>
+  <p class="voltar-topo"><a href="../">↑ Voltar ao início</a></p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

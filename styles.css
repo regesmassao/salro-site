@@ -1221,3 +1221,26 @@ html[data-tema] .rodape .voltar-topo a,html[data-tema] body.home-salro .voltar-t
 html[data-tema] .rodape .mapa-rodape a:hover,
 html[data-tema] .rodape .voltar-topo a:hover{color:#9A7B1A}
 .rodape .isotipo-rodape{border:2px solid #C9A227}
+
+/* ===== Central/Vendas + FAQ + comparacao combo 2026-12-24 ===== */
+.botao-adicionar-sacola{background:#FFC400;border:2px solid #C9A227;color:#000;border-radius:999px;padding:16px 30px;font:inherit;font-size:19px;font-weight:800;cursor:pointer;min-height:58px}
+.botao-adicionar-sacola:active{transform:scale(.98)}
+.botao-adicionar-sacola.na-sacola{background:#0B7A55;border-color:#0B7A55;color:#fff}
+.faq-busca-linha{max-width:560px;margin:22px auto 6px;text-align:left}
+.faq-busca-rotulo{display:block;font-weight:800;margin:0 0 8px}
+.faq-busca{width:100%;min-height:56px;padding:13px 16px;border-radius:14px;font:inherit;font-size:18px;border:2px solid #C9A227;background:#fff;color:#000}
+.faq-contagem{font-weight:700;opacity:.75;margin:6px auto 0;max-width:560px;text-align:left}
+.faq-item[hidden]{display:none}
+.faq-vazio{background:#FFF8E1;border:2px solid #C9A227;border-radius:14px;padding:16px 18px;font-size:17px}
+.comparacao-tabela{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid #B7CCE6;border-radius:16px;overflow:hidden;margin:22px 0}
+.comparacao-tabela th,.comparacao-tabela td{padding:14px 16px;font-size:17px;border-bottom:1px solid #DCE5F0;text-align:left;vertical-align:top}
+.comparacao-tabela th{background:#EEF4FC}
+.comparacao-tabela td:last-child,.comparacao-tabela th:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.comparacao-tabela tr:last-child td{border-bottom:0}
+.comparacao-total td{background:#FFF8E1;font-weight:800}
+.comparacao-pct{opacity:.72;font-weight:600;font-size:15px}
+html[data-tema="escuro"] .comparacao-tabela{background:#0B1220;border-color:#26385C;color:#fff}
+html[data-tema="escuro"] .comparacao-tabela th{background:#101C33}
+html[data-tema="escuro"] .comparacao-tabela th,html[data-tema="escuro"] .comparacao-tabela td{border-color:#26385C}
+html[data-tema="escuro"] .comparacao-total td{background:#2A2105}
+html[data-tema="escuro"] .faq-vazio{background:#2A2105;color:#fff}
