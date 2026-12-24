@@ -1113,3 +1113,44 @@ html[data-tema="escuro"] .config-instrucao{background:#241A08;color:#fff}
 html[data-tema="escuro"] .resumo-total strong{color:#4ADE80}
 html[data-tema="escuro"] .resumo-status{background:#1B2A45;color:#fff}
 html[data-tema="escuro"] .resumo-linha.incluido .resumo-status{background:#10251A;color:#4ADE80}
+
+/* ===== Home clara clean 2026-12-24 =====
+   Pedido do Reges: no modo claro a pagina principal ainda estava azul
+   escuro demais e faltava o isotipo embaixo. Papel claro domina;
+   marinho medio fica em texto, bordas e botoes. Tema escuro intacto. */
+.isotipo-rodape{
+  display:block;width:88px;height:88px;object-fit:cover;
+  margin:0 auto 14px;border-radius:22px;
+  border:1px solid rgba(20,80,155,.28);
+  box-shadow:0 12px 28px -14px rgba(20,80,155,.45);
+}
+html[data-tema="claro"] body.home-salro{background:#F7F9FC;color:#172B47}
+html[data-tema="claro"] body.home-salro .topo-solido{
+  background:#F7F9FC;color:#14509B;
+  border-bottom:1px solid #DCE5F0;
+  box-shadow:0 6px 22px -18px rgba(20,80,155,.55);
+}
+html[data-tema="claro"] body.home-salro .marca,
+html[data-tema="claro"] body.home-salro .menu a{color:#14509B}
+html[data-tema="claro"] body.home-salro .menu a{
+  background:#fff;border:1px solid #DCE5F0;
+}
+html[data-tema="claro"] body.home-salro .menu a:hover,
+html[data-tema="claro"] body.home-salro .menu a:active{
+  background:#E8F0FB;color:#0F4388;border-color:#B7CCE6;
+}
+html[data-tema="claro"] body.home-salro .compartilhar-card{
+  background:#fff;color:#14509B;border:1.5px solid #B7CCE6;
+  box-shadow:0 10px 28px -18px rgba(20,80,155,.38);
+}
+html[data-tema="claro"] body.home-salro .compartilhar-card button{color:#14509B}
+html[data-tema="claro"] body.home-salro .rodape{
+  background:#EEF4FC;color:#314E73;
+  border-top:1px solid #DCE5F0;
+}
+html[data-tema="claro"] body.home-salro .rodape p{color:#314E73}
+html[data-tema="claro"] body.home-salro .mapa-rodape{border-top-color:#DCE5F0}
+html[data-tema="claro"] body.home-salro .mapa-rodape .mapa-titulo{color:#5B7DA6}
+html[data-tema="claro"] body.home-salro .mapa-rodape a,
+html[data-tema="claro"] body.home-salro .voltar-topo a{color:#14509B}
+html[data-tema="claro"] body.home-salro .mapa-rodape a:hover{color:#0F4388}
