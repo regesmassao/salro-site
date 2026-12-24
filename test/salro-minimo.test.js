@@ -127,3 +127,20 @@ test('gate: Etapa 1 grátis anunciada e nenhum checkout em dólar', () => {
     assert.doesNotMatch(ler(p), /US\$|USD/, p + ': comprador BR não vê dólar');
   }
 });
+
+test('untangle: produção sem console.log, catch vazio ou TODO solto', () => {
+  const fs2 = require('node:fs');
+  const path2 = require('node:path');
+  const walk = (d) => fs2.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
+    if (e.name === '.git' || e.name === 'test') return [];
+    const p = path2.join(d, e.name);
+    if (e.isDirectory()) return walk(p);
+    return /\.(js|html)$/.test(e.name) && !e.name.endsWith('-data.js') ? [p] : [];
+  });
+  for (const p of walk(raiz)) {
+    const t = fs2.readFileSync(p, 'utf8');
+    assert.doesNotMatch(t, /console\.(log|debug|info)\s*\(/, p);
+    assert.doesNotMatch(t, /catch\s*(\([^)]*\))?\s*\{\s*\}/, p);
+    assert.doesNotMatch(t, /(\/\/|\/\*|<!--)\s*(TODO|FIXME)\b/, p);
+  }
+});

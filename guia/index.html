@@ -12,7 +12,7 @@
 <a class="cta" data-cta="diagnostico" href="https://regesmassao.github.io/salro-manual/?origem=busca-guia">Descobrir meu caminho grátis →</a>
 </main><footer><img class="isotipo-rodape" src="../isotipo-salro.webp" alt="Isotipo da Salro" width="1600" height="1600" loading="lazy">Valorizando cada momento.</footer>
 <script>
-function ev(e){try{fetch('https://salro-contador.salro.workers.dev/evento',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({evento:e,caminho:'busca-guia',versao:'guia-1'}),keepalive:true}).catch(function(){})}catch(x){}}
+function ev(e){try{fetch('https://salro-contador.salro.workers.dev/evento',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({evento:e,caminho:'busca-guia',versao:'guia-1'}),keepalive:true}).catch(function(){/* rede/resposta falhou: segue com o que já está na tela */})}catch(x){/* erro opcional ignorado de propósito: o fluxo principal segue */}}
 ev('pagina_busca_abriu');
 document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){ev('pagina_busca_cta_'+a.dataset.cta)})});
 </script></body></html>

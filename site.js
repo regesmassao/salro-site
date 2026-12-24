@@ -96,7 +96,7 @@
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand("copy"); } catch (e) {}
+        try { document.execCommand("copy"); } catch (e) {/* erro opcional ignorado de propósito: o fluxo principal segue */}
         document.body.removeChild(ta);
         feito();
       }

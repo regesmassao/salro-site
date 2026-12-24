@@ -70,14 +70,14 @@
                  manual: manual,
                  montado: manual || apps.length > 0 };
       }
-    } catch (e) {}
+    } catch (e) {/* erro opcional ignorado de propósito: o fluxo principal segue */}
     return { apps: [], plataforma: null, manual: false, montado: false };
   }
   function gravarSacola(s) {
     s.apps = ordenarApps(s.apps || []);
     s.manual = !!s.manual;
     s.montado = s.manual || s.apps.length > 0;
-    try { window.localStorage.setItem("salro-sacola", JSON.stringify(s)); } catch (e) {}
+    try { window.localStorage.setItem("salro-sacola", JSON.stringify(s)); } catch (e) {/* armazenamento do aparelho indisponível: segue sem travar a tela */}
     document.dispatchEvent(new CustomEvent("salro-sacola", { detail: s }));
     atualizarSelo();
   }

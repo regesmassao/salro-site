@@ -53,14 +53,14 @@
         if (antesObj && Array.isArray(antesObj.apps)) {
           extras = antesObj.apps.filter(function (a) { return a === "central" || a === "vendas"; });
         }
-      } catch (e2) {}
+      } catch (e2) {/* erro opcional ignorado de propósito: o fluxo principal segue */}
       var sacola = { apps: slugs.concat(extras), plataforma: plat ? plat.value : null, montado: true, manual: true };
       var antes = window.localStorage.getItem("salro-sacola");
       if (antes !== JSON.stringify(sacola)) {
         window.localStorage.setItem("salro-sacola", JSON.stringify(sacola));
         document.dispatchEvent(new CustomEvent("salro-sacola", { detail: sacola }));
       }
-    } catch (e) {}
+    } catch (e) {/* armazenamento do aparelho indisponível: segue sem travar a tela */}
     var arrastar = raiz.querySelector(".arrastar");
     var texto = raiz.querySelector(".arrastar-texto");
     var botao = raiz.querySelector(".arrastar-botao");

@@ -48,7 +48,7 @@
       opcao.textContent = item[1];
       opcao.setAttribute("aria-label", "Usar tema " + item[0]);
       opcao.addEventListener("click", function () {
-        try { window.localStorage.setItem(CHAVE, item[0]); } catch (e) {}
+        try { window.localStorage.setItem(CHAVE, item[0]); } catch (e) {/* armazenamento do aparelho indisponível: segue sem travar a tela */}
         aplicar(item[0]);
       });
       grupo.appendChild(opcao);

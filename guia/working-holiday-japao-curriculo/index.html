@@ -15,7 +15,7 @@
 <p class="small">Conteúdo informativo baseado em fontes oficiais japonesas consultadas em dezembro de 2026 e experiência real de brasileiro morando no Japão. Não é promessa de visto nem substitui consulado, imigração ou profissional. Confira sempre a regra atual na fonte oficial.</p>
 </main><footer><img class="isotipo-rodape" src="../../isotipo-salro.webp" alt="Isotipo da Salro" width="1600" height="1600" loading="lazy">Valorizando cada momento.</footer>
 <script>
-function ev(e){try{fetch('https://salro-contador.salro.workers.dev/evento',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({evento:e,caminho:'busca-working-holiday',versao:'guia-1'}),keepalive:true}).catch(function(){})}catch(x){}}
+function ev(e){try{fetch('https://salro-contador.salro.workers.dev/evento',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({evento:e,caminho:'busca-working-holiday',versao:'guia-1'}),keepalive:true}).catch(function(){/* rede/resposta falhou: segue com o que já está na tela */})}catch(x){/* erro opcional ignorado de propósito: o fluxo principal segue */}}
 ev('pagina_busca_abriu');
 document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){ev('pagina_busca_cta_'+a.dataset.cta)})});
 </script></body></html>
