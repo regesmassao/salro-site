@@ -9,9 +9,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Manual completo — Salro</title>
 <meta name="description" content="Cinco anos de vida dentro de um único manual: do embarque aos primeiros 5 anos no Japão, na ordem certa de fazer cada coisa, em português simples.">
-<link rel="stylesheet" href="../styles.css?v=20261224-funis">
-<script src="../site.js?v=20261224-funis" defer></script><script src="video-data.js?v=20261224-video" defer></script>
-<link rel="stylesheet" href="../tema.css?v=20261224-funis"><script src="../tema.js?v=20261224-funis"></script></head>
+<link rel="stylesheet" href="../styles.css?v=20261224-configurador">
+<script src="../site.js?v=20261224-configurador" defer></script><script src="configurador.js?v=20261224-configurador" defer></script><script src="video-data.js?v=20261224-video" defer></script>
+<link rel="stylesheet" href="../tema.css?v=20261224-configurador"><script src="../tema.js?v=20261224-configurador"></script></head>
 <body>
 <header class="topo topo-solido">
   <a class="marca" href="../" aria-label="Salro — voltar ao início">
@@ -31,10 +31,10 @@
     <span class="icone-app icone-circulo" style="--acento:#E60012" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 5.4 4.6 9.2 10 10-5.4.8-9.2 4.6-10 10-.8-5.4-4.6-9.2-10-10C7.4 11.2 11.2 7.4 12 2z" fill="#fff"/></svg></span>
     <h1>Quanto vale 5 anos da sua vida?</h1>
     <p class="lead">Cinco anos de vida dentro de um único manual: do embarque aos primeiros 5 anos no Japão, na ordem certa de fazer cada coisa, em português simples.</p>
-    <figure class="funil-video"><video autoplay muted loop playsinline preload="metadata" id="video-manual" aria-label="Vídeo do Manual no celular: Etapa 1, diagnóstico, capítulos e acesso sem senha"></video><figcaption>Veja por dentro: Etapa 1 grátis → diagnóstico → 12 capítulos → acesso pelo botão do e-mail.</figcaption></figure>
-    <p class="funil-preco-topo"><strong>R$ 197</strong> <span>primeiros 100 leitores · depois R$ 997 · pagamento único</span></p>
+    <figure class="funil-video"><video autoplay muted loop playsinline preload="metadata" id="video-manual" aria-label="Vídeo do Manual no celular: Etapa 1, diagnóstico, capítulos e acesso sem senha"></video><figcaption>Veja por dentro e depois monte seu pedido passo a passo: Etapa 1 grátis → diagnóstico → 12 capítulos → acesso pelo botão do e-mail.</figcaption></figure>
+    <p class="funil-preco-topo">a partir de <strong>R$ 197</strong> <span>primeiros 100 leitores · depois R$ 997 · pagamento único</span></p>
     <p class="funil-selos">Pix e cartão no Brasil · Garantia de 7 dias · Acesso no celular, sem digitar senha</p>
-    <p><a class="botao botao-grande botao-vermelho" href="#comprar">Quero o Manual completo por R$ 197</a></p>
+    <p><a class="botao botao-grande botao-vermelho" href="#comprar">Montar meu pedido — a partir de R$ 197</a></p>
     <p><a class="botao botao-janelinha" data-abrindo href="https://regesmassao.github.io/salro-manual/">Ler a Etapa 1 grátis primeiro</a></p>
   </section>
 
@@ -116,8 +116,8 @@
   </section>
 
   <section class="secao" id="comprar">
-    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Preço, com a conta</p>
-    <h2>R$ 197 — a conta mostrada inteira</h2>
+    <p class="olho"><span class="faisca" aria-hidden="true">✦</span>Monte seu pedido</p>
+    <h2>Você escolhe, o total muda na hora, só paga no final</h2>
     <table class="funil-conta">
         <tr><td>Primeiros 100 leitores</td><td>R$ 197</td></tr>
         <tr><td>Depois dos 100</td><td>R$ 997</td></tr>
@@ -126,34 +126,148 @@
     </table>
     <p class="apoio">Não é mensalidade: é pagamento único. A conta é só para você enxergar o tamanho do investimento perto do tamanho do que ele protege: um único erro de ordem — aluguel assinado sem entender, imposto do segundo ano sem reserva, um dia de trabalho perdido — custa mais que o Manual inteiro.</p>
 
-    <article class="passo passo-destaque manual-unico">
-      <h3>Manual completo — R$ 197</h3>
-      <div class="confirmar-compra">
-        <p class="confirmar-titulo">Escolha onde comprar — R$ 197</p>
-        <p class="confirmar-ajuda">Mesmo Manual completo nas duas plataformas. Escolha a que você preferir e arraste até o fim para confirmar, sem compra por engano.</p>
+<!-- configurador-inicio -->
+    <article class="configurador" id="montar-pedido" aria-label="Monte seu pedido">
+      <h3>Monte seu pedido, passo a passo</h3>
+      <p class="config-intro">Igual a montar um aparelho: você escolhe uma coisa de cada vez, o total muda na hora, e só paga no final. Nada vem marcado escondido.</p>
+      <ol class="config-progresso" aria-label="Passos do pedido">
+        <li><a href="#passo-manual">1 Manual</a></li>
+        <li><a href="#passo-salario">2 Salário</a></li>
+        <li><a href="#passo-recibos">3 Recibos</a></li>
+        <li><a href="#passo-meu-ir">4 Meu IR</a></li>
+        <li><a href="#resumo-pedido">5 Pagar</a></li>
+      </ol>
 
-        <div class="plataforma-compra">
-          <p class="plataforma-nome">1. Hotmart — R$ 197</p>
-          <div class="arrastar" data-destino="https://pay.hotmart.com/P103409725N?off=t1tdytqn" data-plataforma="Hotmart">
-            <div class="arrastar-preenchimento"></div>
-            <button type="button" class="arrastar-botao" aria-label="Arraste para a direita para confirmar e comprar na Hotmart por R$ 197">→</button>
-            <span class="arrastar-texto">Arraste: Hotmart →</span>
-          </div>
-          <button type="button" class="botao botao-alternativa confirmar-botao">Prefere tocar? Comprar na Hotmart</button>
-        </div>
+      <fieldset class="config-passo config-obrigatorio" id="passo-manual" style="--acento:#E60012">
+        <legend><span class="config-numero">1</span> Manual completo</legend>
+        <p class="config-pergunta">como faço sem errar</p>
+        <p class="config-desc">Os 12 capítulos, Etapa 1 e capítulo 1 grátis antes de comprar. Este é o produto principal: já está no seu pedido.</p>
+        <p class="config-incluido"><span aria-hidden="true">✓</span> Incluído no pedido <strong>R$ 197,00</strong> <span>primeiros 100 · depois R$ 997</span></p>
+      </fieldset>
 
-        <div class="plataforma-compra">
-          <p class="plataforma-nome">2. Kiwify — R$ 197</p>
-          <div class="arrastar" data-destino="https://pay.kiwify.com.br/HOqFURD" data-plataforma="Kiwify">
-            <div class="arrastar-preenchimento"></div>
-            <button type="button" class="arrastar-botao" aria-label="Arraste para a direita para confirmar e comprar na Kiwify por R$ 197">→</button>
-            <span class="arrastar-texto">Arraste: Kiwify →</span>
-          </div>
-          <button type="button" class="botao botao-alternativa confirmar-botao">Prefere tocar? Comprar na Kiwify</button>
+      <fieldset class="config-passo" id="passo-salario" data-app="salario" style="--acento:#CD9264">
+        <legend><span class="config-numero">2</span> Quer adicionar o Salro Salário?</legend>
+        <p class="config-pergunta">quanto ganho</p>
+        <p class="config-desc">Suas horas e seu salário mês a mês, fiel ao holerite, com a porcentagem de cada desconto.</p>
+        <div class="config-opcoes">
+          <label class="config-opcao">
+            <input type="radio" name="app-salario" value="sim">
+            <span class="config-opcao-texto"><strong>Sim, adicionar</strong><span>Salro Salário entra no meu pedido</span></span>
+            <span class="config-opcao-preco">+ R$ 49,60</span>
+          </label>
+          <label class="config-opcao">
+            <input type="radio" name="app-salario" value="nao" checked>
+            <span class="config-opcao-texto"><strong>Não, agora não</strong><span>Só o Manual, sem este app</span></span>
+            <span class="config-opcao-preco">R$ 0</span>
+          </label>
         </div>
-        <p class="prova-botao prova-clara">Pix e cartão no Brasil. Depois da compra, chega um e-mail da Salro: toque no botão e abre liberado, sem digitar senha. Garantia de 7 dias.</p>
+      </fieldset>
+      <fieldset class="config-passo" id="passo-recibos" data-app="recibos" style="--acento:#B45309">
+        <legend><span class="config-numero">3</span> Quer adicionar o Salro Recibos?</legend>
+        <p class="config-pergunta">pra onde foi</p>
+        <p class="config-desc">Foto do recibo lida e conferida por você; o mês fecha por categoria, com porcentagem.</p>
+        <div class="config-opcoes">
+          <label class="config-opcao">
+            <input type="radio" name="app-recibos" value="sim">
+            <span class="config-opcao-texto"><strong>Sim, adicionar</strong><span>Salro Recibos entra no meu pedido</span></span>
+            <span class="config-opcao-preco">+ R$ 59,70</span>
+          </label>
+          <label class="config-opcao">
+            <input type="radio" name="app-recibos" value="nao" checked>
+            <span class="config-opcao-texto"><strong>Não, agora não</strong><span>Só o Manual, sem este app</span></span>
+            <span class="config-opcao-preco">R$ 0</span>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset class="config-passo" id="passo-meu-ir" data-app="meu-ir" style="--acento:#0B7A55">
+        <legend><span class="config-numero">4</span> Quer adicionar o Salro Meu IR?</legend>
+        <p class="config-pergunta">quanto tenho</p>
+        <p class="config-desc">Patrimônio Brasil + Japão em um retrato só, R$ e ¥ separados, declaração ano a ano.</p>
+        <div class="config-opcoes">
+          <label class="config-opcao">
+            <input type="radio" name="app-meu-ir" value="sim">
+            <span class="config-opcao-texto"><strong>Sim, adicionar</strong><span>Salro Meu IR entra no meu pedido</span></span>
+            <span class="config-opcao-preco">+ R$ 74,80</span>
+          </label>
+          <label class="config-opcao">
+            <input type="radio" name="app-meu-ir" value="nao" checked>
+            <span class="config-opcao-texto"><strong>Não, agora não</strong><span>Só o Manual, sem este app</span></span>
+            <span class="config-opcao-preco">R$ 0</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="config-total-vivo" aria-live="polite">
+        <span>Total do seu pedido <small>pagamento único</small></span>
+        <strong data-total-vivo>R$ 197,00</strong>
+        <a href="#resumo-pedido">Ver resumo ↓</a>
       </div>
+
+      <section class="config-resumo" id="resumo-pedido" aria-label="Resumo do pedido">
+        <h4>5. Resumo do seu pedido</h4>
+        <p class="config-desc">Confira e altere o que quiser. O total abaixo é o valor que deve aparecer no pagamento.</p>
+        <ul class="resumo-itens">
+          <li class="resumo-linha" data-resumo-app="manual">
+            <span class="resumo-nome">Manual completo <span class="resumo-status">Sim</span></span>
+            <span class="resumo-valor">R$ 197,00</span>
+            <span class="resumo-pct">100%</span>
+            <span class="resumo-fixo">principal</span>
+          </li>
+          <li class="resumo-linha" data-resumo-app="salario">
+            <span class="resumo-nome">Salro Salário <span class="resumo-status">Não</span></span>
+            <span class="resumo-valor">R$ 0,00</span>
+            <span class="resumo-pct">0%</span>
+            <button type="button" class="resumo-editar" data-editar="salario">Alterar</button>
+          </li>
+          <li class="resumo-linha" data-resumo-app="recibos">
+            <span class="resumo-nome">Salro Recibos <span class="resumo-status">Não</span></span>
+            <span class="resumo-valor">R$ 0,00</span>
+            <span class="resumo-pct">0%</span>
+            <button type="button" class="resumo-editar" data-editar="recibos">Alterar</button>
+          </li>
+          <li class="resumo-linha" data-resumo-app="meu-ir">
+            <span class="resumo-nome">Salro Meu IR <span class="resumo-status">Não</span></span>
+            <span class="resumo-valor">R$ 0,00</span>
+            <span class="resumo-pct">0%</span>
+            <button type="button" class="resumo-editar" data-editar="meu-ir">Alterar</button>
+          </li>
+        </ul>
+        <p class="resumo-total"><span>Total</span> <strong data-total-vivo>R$ 197,00</strong></p>
+
+        <fieldset class="config-passo config-plataforma" id="passo-plataforma">
+          <legend>Onde você quer pagar?</legend>
+          <p class="config-desc">Mesmo pedido e mesmo preço nas duas. Escolha a que você preferir: Pix e cartão no Brasil, garantia de 7 dias.</p>
+          <div class="config-opcoes">
+            <label class="config-opcao">
+              <input type="radio" name="plataforma" value="Hotmart" data-destino="https://pay.hotmart.com/P103409725N?off=t1tdytqn">
+              <span class="config-opcao-texto"><strong>Hotmart</strong><span>Pagar pela Hotmart</span></span>
+              <span class="config-opcao-preco" data-total-vivo>R$ 197,00</span>
+            </label>
+            <label class="config-opcao">
+              <input type="radio" name="plataforma" value="Kiwify" data-destino="https://pay.kiwify.com.br/HOqFURD">
+              <span class="config-opcao-texto"><strong>Kiwify</strong><span>Pagar pela Kiwify</span></span>
+              <span class="config-opcao-preco" data-total-vivo>R$ 197,00</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="config-instrucao" id="instrucao-checkout" aria-live="polite">Escolha Hotmart ou Kiwify acima para liberar o arraste de pagamento.</p>
+
+        <div class="plataforma-compra">
+          <div class="arrastar" data-destino="" data-plataforma="">
+            <div class="arrastar-preenchimento"></div>
+            <button type="button" class="arrastar-botao" aria-label="Escolha Hotmart ou Kiwify acima antes de arrastar para pagar" aria-disabled="true">→</button>
+            <span class="arrastar-texto">Escolha a plataforma acima</span>
+          </div>
+          <button type="button" class="botao botao-alternativa confirmar-botao" disabled>Prefere tocar? Escolha a plataforma acima</button>
+        </div>
+        <noscript>
+          <p class="config-instrucao">Sem JavaScript, pague direto: <a href="https://pay.hotmart.com/P103409725N?off=t1tdytqn">Hotmart</a> ou <a href="https://pay.kiwify.com.br/HOqFURD">Kiwify</a>. Na tela de pagamento, marque só os apps que você quer (eles vêm desmarcados) e confira o total antes de pagar.</p>
+        </noscript>
+        <p class="config-pos">Depois da compra, chega um e-mail da Salro: toque em “Entrar no Manual agora” e abre liberado, sem digitar senha. Garantia de 7 dias.</p>
+      </section>
     </article>
+<!-- configurador-fim -->
     <p class="funil-voltar"><a href="../#apps">← Ver os outros produtos da Salro</a></p>
   </section>
 </main>

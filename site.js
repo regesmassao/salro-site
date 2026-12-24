@@ -114,6 +114,11 @@
     var confirmado = false;
     function confirmar() {
       if (confirmado) return;
+      if (!arrastar.dataset.destino) {
+        posicionar(0);
+        mostrarToast("Escolha Hotmart ou Kiwify acima");
+        return;
+      }
       confirmado = true;
       posicionar(1);
       botaoArrastar.textContent = "✓";

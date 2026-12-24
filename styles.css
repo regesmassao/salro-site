@@ -1045,3 +1045,71 @@ html[data-tema="escuro"] .funil-garantia{background:#10251A;border-color:#00E676
 html[data-tema="escuro"] .funil-preco-topo strong{color:#FFC400}
 
 .funil-video{max-width:880px;margin:28px auto}.funil-video video{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 18px 45px rgba(9,24,53,.22)}.funil-video figcaption{margin-top:12px;font-weight:700}
+
+/* ===== Configurador Manual estilo Apple (mecanismo) 2026-12-24 =====
+   Video demonstra -> escolhas sequenciais Sim/Nao -> total vivo ->
+   resumo editavel -> plataforma -> arraste pagar. */
+.configurador{margin-top:34px}
+.configurador>h3{font-size:30px;margin:0 0 8px}
+.config-intro{font-size:19px;margin:0 0 20px}
+.config-progresso{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 24px}
+.config-progresso a{display:inline-block;padding:10px 14px;border:1.5px solid #B7CCE6;border-radius:999px;font-weight:750;text-decoration:none;background:#fff}
+.config-passo{border:2px solid #B7CCE6;border-radius:20px;background:#fff;padding:22px;margin:0 0 18px;min-width:0}
+.config-passo legend{font-size:24px;font-weight:850;padding:0 8px}
+.config-numero{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acento,#14509B);color:#fff;font-size:18px;vertical-align:middle;margin-right:6px}
+.config-pergunta{font-weight:800;color:var(--acento,#14509B);margin:2px 0 6px;font-size:18px}
+.config-desc{font-size:18px;margin:0 0 16px}
+.config-opcoes{display:grid;gap:12px}
+.config-opcao{display:flex;align-items:center;gap:14px;border:2px solid #B7CCE6;border-radius:16px;padding:18px;cursor:pointer;background:#fff;transition:border-color .2s,background .2s}
+.config-opcao input{width:26px;height:26px;flex:0 0 auto;accent-color:#14509B;margin:0}
+.config-opcao:has(input:checked){border-color:var(--acento,#14509B);background:#EEF4FC;box-shadow:inset 0 0 0 1px var(--acento,#14509B)}
+.config-opcao:has(input:focus-visible){outline:3px solid #14509B;outline-offset:2px}
+.config-opcao-texto{flex:1;display:grid;gap:2px;font-size:19px}
+.config-opcao-texto span{font-size:16px;opacity:.78}
+.config-opcao-preco{font-weight:850;font-size:19px;white-space:nowrap}
+.config-incluido{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:2px solid #E60012;background:#FFF1F2;border-radius:16px;padding:18px;font-size:19px;margin:0}
+.config-incluido span:last-child{opacity:.75;font-size:16px}
+.config-total-vivo{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;gap:16px;background:#091835;color:#fff;border-radius:18px;padding:16px 20px;margin:6px 0 24px;box-shadow:0 16px 34px -16px rgba(9,24,53,.65)}
+.config-total-vivo span{flex:1;font-weight:750}
+.config-total-vivo small{display:block;opacity:.75;font-weight:600}
+.config-total-vivo strong{font-size:28px;color:#4ADE80;white-space:nowrap}
+.config-total-vivo a{color:#fff;font-weight:800;white-space:nowrap}
+.config-resumo{border:2px solid #14509B;border-radius:22px;background:#F4F8FE;padding:24px}
+.config-resumo h4{font-size:27px;margin:0 0 8px}
+.resumo-itens{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.resumo-linha{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:12px;background:#fff;border:1.5px solid #B7CCE6;border-radius:14px;padding:14px 16px;font-size:17px}
+.resumo-nome{font-weight:750}
+.resumo-status{display:inline-block;border-radius:999px;padding:2px 10px;background:#E8EEF8;font-size:14px;font-weight:800;margin-left:6px}
+.resumo-linha.incluido .resumo-status{background:#E4F3E8;color:#0B7A55}
+.resumo-valor{font-weight:800;white-space:nowrap}
+.resumo-pct{opacity:.72;min-width:48px;text-align:right}
+.resumo-editar{border:1.5px solid #14509B;background:#fff;color:#14509B;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;font-size:15px}
+.resumo-fixo{opacity:.65;font-size:14px;font-weight:700}
+.resumo-total{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:850;border-top:2px solid #B7CCE6;padding-top:16px;margin:0 0 22px}
+.resumo-total strong{font-size:32px;color:#0B7A55}
+.config-plataforma{margin-bottom:18px}
+.config-instrucao{border-left:6px solid #CD9264;background:#FFF8EC;border-radius:12px;padding:16px 18px;font-size:18px;font-weight:650}
+.config-pos{font-size:17px;margin:18px 0 0}
+.config-passo.destacado{outline:4px solid #CD9264;outline-offset:3px}
+.configurador .confirmar-botao{width:100%}
+.configurador .confirmar-botao:disabled{opacity:.55;cursor:not-allowed}
+@media (max-width:560px){
+  .config-passo{padding:18px 14px}
+  .config-passo legend{font-size:21px}
+  .config-opcao{padding:16px 14px}
+  .resumo-linha{grid-template-columns:1fr auto;row-gap:8px}
+  .resumo-pct{text-align:left}
+  .config-total-vivo{gap:10px;padding:14px}
+  .config-total-vivo strong{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){.config-opcao{transition:none}}
+html[data-tema="escuro"] .config-progresso a,html[data-tema="escuro"] .config-passo,
+html[data-tema="escuro"] .config-opcao,html[data-tema="escuro"] .resumo-linha,
+html[data-tema="escuro"] .resumo-editar{background:#0B1220;border-color:#26385C;color:#fff}
+html[data-tema="escuro"] .config-opcao:has(input:checked){background:#12233F}
+html[data-tema="escuro"] .config-resumo{background:#000;border-color:#2F7BD1;color:#fff}
+html[data-tema="escuro"] .config-incluido{background:#2A1216;color:#fff}
+html[data-tema="escuro"] .config-instrucao{background:#241A08;color:#fff}
+html[data-tema="escuro"] .resumo-total strong{color:#4ADE80}
+html[data-tema="escuro"] .resumo-status{background:#1B2A45;color:#fff}
+html[data-tema="escuro"] .resumo-linha.incluido .resumo-status{background:#10251A;color:#4ADE80}
