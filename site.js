@@ -103,20 +103,21 @@
     });
   }
 
-  /* Arrastar para a direita para confirmar (+ botão alternativa) */
-  var arrastar = document.getElementById("arrastar");
-  var botaoArrastar = document.getElementById("arrastar-botao");
-  var preenchimento = document.getElementById("arrastar-preenchimento");
-  var textoArrastar = document.getElementById("arrastar-texto");
-  var botaoAlternativa = document.getElementById("confirmar-botao");
-  if (arrastar && botaoArrastar) {
+  /* Arrastar para confirmar em cada plataforma (+ botão alternativa) */
+  document.querySelectorAll(".plataforma-compra").forEach(function (bloco) {
+    var arrastar = bloco.querySelector(".arrastar");
+    var botaoArrastar = bloco.querySelector(".arrastar-botao");
+    var preenchimento = bloco.querySelector(".arrastar-preenchimento");
+    var textoArrastar = bloco.querySelector(".arrastar-texto");
+    var botaoAlternativa = bloco.querySelector(".confirmar-botao");
+    if (!arrastar || !botaoArrastar) return;
     var confirmado = false;
     function confirmar() {
       if (confirmado) return;
       confirmado = true;
       posicionar(1);
       botaoArrastar.textContent = "✓";
-      textoArrastar.textContent = "✓ Confirmado — abrindo o Manual…";
+      textoArrastar.textContent = "✓ Confirmado — abrindo " + arrastar.dataset.plataforma + "…";
       mostrarToast("✓ Confirmado");
       setTimeout(function () { window.location.href = arrastar.dataset.destino; }, 650);
     }
@@ -125,14 +126,11 @@
       botaoArrastar.style.transform = "translateX(" + Math.max(0, Math.min(max, fracao * max)) + "px)";
       preenchimento.style.width = Math.max(0, Math.min(1, fracao)) * 100 + "%";
     }
-    var arrastando = false;
-    var inicioX = 0;
+    var arrastando = false, inicioX = 0;
     botaoArrastar.addEventListener("pointerdown", function (ev) {
       if (confirmado) return;
-      arrastando = true;
-      inicioX = ev.clientX;
-      botaoArrastar.setPointerCapture(ev.pointerId);
-      ev.preventDefault();
+      arrastando = true; inicioX = ev.clientX;
+      botaoArrastar.setPointerCapture(ev.pointerId); ev.preventDefault();
     });
     botaoArrastar.addEventListener("pointermove", function (ev) {
       if (!arrastando || confirmado) return;
@@ -141,33 +139,22 @@
       posicionar(fracao);
       if (fracao >= 0.85) { arrastando = false; confirmar(); }
     });
-    function soltar() {
-      if (!arrastando || confirmado) return;
-      arrastando = false;
-      posicionar(0);
-    }
+    function soltar() { if (arrastando && !confirmado) { arrastando = false; posicionar(0); } }
     botaoArrastar.addEventListener("pointerup", soltar);
     botaoArrastar.addEventListener("pointercancel", soltar);
-    /* Teclado: setas movem, Enter no fim confirma */
     var fracaoTecla = 0;
     botaoArrastar.addEventListener("keydown", function (ev) {
       if (confirmado) return;
       if (ev.key === "ArrowRight") {
-        ev.preventDefault();
-        fracaoTecla = Math.min(1, fracaoTecla + 0.2);
-        posicionar(fracaoTecla);
+        ev.preventDefault(); fracaoTecla = Math.min(1, fracaoTecla + 0.2); posicionar(fracaoTecla);
         if (fracaoTecla >= 0.85) confirmar();
       } else if (ev.key === "ArrowLeft") {
-        ev.preventDefault();
-        fracaoTecla = Math.max(0, fracaoTecla - 0.2);
-        posicionar(fracaoTecla);
+        ev.preventDefault(); fracaoTecla = Math.max(0, fracaoTecla - 0.2); posicionar(fracaoTecla);
       }
     });
-    if (botaoAlternativa) {
-      botaoAlternativa.addEventListener("click", function () {
-        botaoAlternativa.textContent = "Confirmando…";
-        setTimeout(function () { botaoAlternativa.textContent = "✓ Confirmado"; confirmar(); }, 300);
-      });
-    }
-  }
+    if (botaoAlternativa) botaoAlternativa.addEventListener("click", function () {
+      botaoAlternativa.textContent = "Confirmando…";
+      setTimeout(function () { botaoAlternativa.textContent = "✓ Confirmado"; confirmar(); }, 300);
+    });
+  });
 })();
