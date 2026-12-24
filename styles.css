@@ -1187,3 +1187,19 @@ html[data-tema="escuro"] .botao-comprar{color:#fff}
 html[data-tema="escuro"] .vitrine-outros a{background:#0B1220;border-color:#26385C;color:#fff}
 html[data-tema="escuro"] .vitrine-outros strong{color:#fff}
 html[data-tema="escuro"] .vitrine-outros span{color:#C7D3E6}
+
+/* ===== Home cards claros 2026-12-24 =====
+   Pedido do Reges pela foto: Descobrir caminho, Etapa 1 e Manual
+   completo sem azul — papel claro, letras pretas, dourado no detalhe.
+   Vale nos dois temas, como os paineis do topo. */
+body.home-salro .hero-proposta .botao-vermelho,
+body.home-salro .hero-proposta .linha-inicio{
+  background:#F7F9FC;color:#000;
+  border:2px solid #C9A227;
+  box-shadow:0 14px 30px -18px rgba(201,162,39,.75);
+}
+body.home-salro .hero-proposta .botao-vermelho:hover,
+body.home-salro .hero-proposta .linha-inicio:hover{background:#EEF4FC;color:#000}
+body.home-salro .hero-proposta .linha-inicio strong,
+body.home-salro .hero-proposta .linha-inicio span{color:#000}
+body.home-salro .hero-proposta .linha-inicio span:last-child{color:#C9A227}
