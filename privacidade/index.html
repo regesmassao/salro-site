@@ -9,7 +9,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Privacidade — Salro</title>
 <meta name="description" content="Como a Salro trata seus dados: no seu aparelho, na sua conta quando você usa sincronização, sem venda de dados e com exportação para Excel.">
-<link rel="canonical" href="https://salro.com.br/{slug}/">
+<link rel="canonical" href="https://salro.com.br/privacidade/">
 <link rel="stylesheet" href="../styles-base.css?v=20261224-styles-dividido"><link rel="stylesheet" href="../styles-cartoes.css?v=20261224-styles-dividido"><link rel="stylesheet" href="../styles-paginas.css?v=20261224-styles-dividido"><link rel="stylesheet" href="../styles-escuro.css?v=20261224-styles-dividido"><link rel="stylesheet" href="../styles-funis.css?v=20261224-styles-dividido">
 <script src="../ofertas.js?v=20261224-ofertas-unica" defer></script><script src="../site.js?v=20261224-funis" defer></script>
 <link rel="stylesheet" href="../tema.css?v=20261224-rodape-claro"><script src="../tema.js?v=20261224-funis"></script><link rel="stylesheet" href="../topo.css?v=20261224-central-vendas"><script src="../topo.js?v=20261224-ofertas-unica" defer></script>
@@ -42,17 +42,19 @@
     <p class="lead">Sem letra miúda escondida: aqui está, em português simples, onde seus dados ficam e o que a Salro faz — e não faz — com eles.</p>
   </section>
   <section class="legal-texto">
-    <div class="legal-resumo"><strong>Resumo em 3 linhas:</strong> seus registros ficam primeiro no seu aparelho; a nuvem só entra quando você usa conta/sincronização. A Salro não vende seus dados. Nos apps, você exporta seus dados para Excel quando quiser.</div>
+    <div class="legal-resumo"><strong>Resumo em 3 linhas:</strong> seus registros ficam primeiro no seu aparelho; a nuvem entra quando você usa conta, ponte de sincronização ou leitura por IA. A Salro não vende seus dados. Nos apps, você exporta seus dados para Excel quando quiser.</div>
     <h2>1. Dados no seu aparelho</h2>
-    <p>Os aplicativos Salro guardam seus registros (salário, recibos, patrimônio, vendas) no armazenamento local do seu navegador/celular. Sem conta, esses dados não saem do seu aparelho.</p>
-    <h2>2. Conta e sincronização (quando você usa)</h2>
-    <p>Se você criar conta ou entrar pelo link enviado ao e-mail da compra, os dados necessários para liberar seu acesso e sincronizar entre aparelhos são guardados em banco de dados na nuvem (Neon), acessado por um servidor próprio da Salro (Cloudflare Worker). Cada usuário só enxerga os próprios dados: o banco tem trava por usuário (RLS) e o servidor confere sua sessão antes de entregar qualquer registro. Veja a página <a href="../seguranca/">Segurança</a>.</p>
+    <p>Os aplicativos Salro guardam seus registros (salário, recibos, patrimônio, vendas) no armazenamento local do seu navegador/celular. Sem conta, sem ponte de sincronização e sem leitura por IA, esses registros não saem do seu aparelho.</p>
+    <h2>2. Conta, sincronização e pontes (quando você usa)</h2>
+    <p>Se você criar conta ou entrar pelo link enviado ao e-mail da compra, os dados de acesso, compras, suporte e progresso do Manual são guardados em banco de dados na nuvem (Neon, em Singapura), acessado por um servidor próprio da Salro (Cloudflare Worker, rede global). O e-mail com link ou código de entrada é enviado pela Resend, que armazena dados nos Estados Unidos. Cada usuário só enxerga os próprios dados no banco da Salro: ele tem trava por usuário (RLS) e o servidor confere sua sessão antes de entregar qualquer registro.</p>
+    <p>Alguns aplicativos também têm uma ponte opcional de sincronização: se você configurar o link e a chave, uma cópia dos registros — no Recibos, inclusive fotos — vai para o seu Google Drive por um script do Google Apps Script. Quem tiver o link e a chave dessa ponte pode ler e gravar essa cópia; trate a chave como senha. No Recibos, tocar em “ler com IA” envia a foto por essa ponte para leitura pelo Google Gemini; confira os campos antes de salvar. A Salro ainda está auditando retenção e condições dessa leitura e não promete que a foto nunca seja retida pelo Google.</p>
+    <p>O site e os aplicativos são hospedados no GitHub Pages, que pode registrar endereço IP e dados técnicos de visita. Vídeos e contador usam Cloudflare Workers. Veja a página <a href="../seguranca/">Segurança</a>.</p>
     <h2>3. Compra e pagamento</h2>
-    <p>O pagamento é feito na Hotmart ou na Kiwify. A Salro recebe dessas plataformas a confirmação da compra e o e-mail usado, para liberar seu acesso. Dados de cartão e Pix ficam com a plataforma de pagamento — a Salro não recebe nem guarda número de cartão.</p>
+    <p>O pagamento é feito na Hotmart ou na Kiwify. A Salro recebe dessas plataformas o e-mail usado, produto, valor, identificação e status do pedido, para liberar ou bloquear seu acesso. Hotmart e Kiwify também tratam os dados da conta e do pagamento nas próprias plataformas. Dados de cartão e Pix ficam com a plataforma de pagamento — a Salro não recebe nem guarda número de cartão.</p>
     <h2>4. Suporte e feedback</h2>
-    <p>Quando você manda mensagem pelo suporte dentro do produto, guardamos a mensagem e o e-mail para responder. O contador de visitas do Manual e o campo “o que faltou?” são anônimos e servem só para melhorar o produto.</p>
+    <p>Quando você manda mensagem pelo suporte dentro do Manual, guardamos a mensagem e o e-mail para responder. Contadores próprios no Manual e nas páginas do Guia registram evento, página ou categoria e versão, sem nome ou valor no conteúdo enviado; como em qualquer site, o servidor também recebe dados técnicos da conexão, como endereço IP. O campo “o que faltou?” guarda o texto que você escrever — não coloque dado pessoal nele.</p>
     <h2>5. Armazenamento local e cookies técnicos</h2>
-    <p>Site e apps usam armazenamento local do navegador para lembrar suas escolhas (tema claro/escuro, sacola, sessão e seus registros). Não usamos isso para vender publicidade nem para rastrear você em outros sites.</p>
+    <p>Site e apps usam armazenamento local do navegador para lembrar suas escolhas (tema claro/escuro, sacola, sessão e seus registros). Não usamos isso para vender publicidade nem colocamos rastreadores de publicidade de terceiros no site ou nos aplicativos.</p>
     <h2>6. O que a Salro não faz</h2>
     <ul>
       <li>Não vende nem aluga seus dados pessoais.</li>
@@ -60,7 +62,7 @@
       <li>Não pede senha de banco, de e-mail ou de órgãos oficiais.</li>
     </ul>
     <h2>7. Seus direitos e como pedir</h2>
-    <p>Você pode exportar seus dados para Excel dentro dos apps. Para pedir acesso, correção ou exclusão dos dados ligados à sua conta, fale pelo suporte dentro do produto ou pelo Instagram <a href="https://www.instagram.com/regesmassao" rel="noopener">@regesmassao</a>. A exclusão é feita manualmente após conferirmos que o pedido é seu — não prometemos exclusão automática instantânea, porque hoje ela não existe; prometemos tratar o pedido com seriedade e responder pelo mesmo canal.</p>
+    <p>Nos aplicativos de dados, você pode exportar para Excel. Para pedir acesso, correção ou exclusão dos dados ligados à sua conta, fale pelo suporte dentro do Manual ou pelo Instagram <a href="https://www.instagram.com/regesmassao" rel="noopener">@regesmassao</a>. A exclusão é feita manualmente após conferirmos que o pedido é seu — não prometemos exclusão automática instantânea, porque hoje ela não existe; prometemos tratar o pedido com seriedade e responder pelo mesmo canal.</p>
     <h2>8. Mudanças nesta página</h2>
     <p>Se a forma de tratar dados mudar, esta página é atualizada e a data no fim dela muda junto.</p>
     <p class="legal-data">Última atualização: 25 de dezembro de 2026.</p>
