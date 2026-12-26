@@ -1,0 +1,60 @@
+name: Pages build e deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, teste-pages]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Materializar e verificar imagens
+        run: |
+          find public src -type l -print0 | while IFS= read -r -d '' link; do
+            target=$(readlink -f "$link")
+            test -f "$target"
+            cp --dereference "$link" "$link.tmp" && mv "$link.tmp" "$link"
+          done
+          test -d public/assets/aistudio
+      - run: bun run build
+      - name: SPA fallback, CNAME e segredos
+        run: |
+          cp dist/index.html dist/404.html
+          printf 'salro.com.br\n' > dist/CNAME
+          test -f dist/index.html
+          test -f dist/404.html
+          grep -qx 'salro.com.br' dist/CNAME
+          if grep -R -q 'GEMINI_API_KEY' dist; then echo 'GEMINI_API_KEY encontrado no build'; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: salro-pages-build-teste
+          path: dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
