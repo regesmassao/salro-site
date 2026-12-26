@@ -1,0 +1,39 @@
+name: Teste Pages build (sem deploy)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [teste-pages]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout codigo teste 81d5889
+        uses: actions/checkout@v4
+        with:
+          repository: regesmassao/salro-site-ai-studio-teste
+          ref: 81d5889
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: SPA fallback e CNAME
+        run: |
+          cp dist/index.html dist/404.html
+          printf 'salro.com.br\n' > dist/CNAME
+          ls -la dist
+          test -f dist/index.html
+          test -f dist/404.html
+          grep -q 'salro.com.br' dist/CNAME
+          ! grep -R -E 'GEMINI_API_KEY=.+' dist || exit 1
+      - name: Artifact de validacao (nao publica)
+        uses: actions/upload-artifact@v4
+        with:
+          name: salro-pages-build-teste
+          path: dist
