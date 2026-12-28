@@ -167,7 +167,7 @@ export function HomePage() {
                 Manual do Brasileiro no Japão · passo a passo real
               </p>
               <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]">
-                Seu caminho pro Japão, sem perrengue
+                Seu caminho para o Japão, sem perrengue
               </h1>
               <p className="max-w-xl text-lg text-muted-foreground leading-relaxed">
                 Do embarque aos primeiros 5 anos, na ordem certa. Comece pelo diagnóstico gratuito ou
@@ -236,7 +236,7 @@ export function HomePage() {
                   className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/45 to-black/15"
+                  className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/30 to-black/10"
                   aria-hidden="true"
                 />
                 <div className="relative z-10 flex flex-col gap-1.5 p-6 text-white">
@@ -622,19 +622,29 @@ export function HomePage() {
                 collapsible
                 className="rounded-xl border border-border bg-card px-5 shadow-[var(--shadow-card)]"
               >
-                <AccordionItem value="mvv">
-                  <AccordionTrigger>Missão, visão e valores</AccordionTrigger>
-                  <AccordionContent className="space-y-4">
+                <AccordionItem value="missao">
+                  <AccordionTrigger>Missão</AccordionTrigger>
+                  <AccordionContent>
                     <p>
                       <strong className="text-foreground">Missão:</strong> ajudar pessoas a ganharem
                       tempo e clareza na vida real, transformando experiência vivida em ferramentas e
                       guias passo a passo.
                     </p>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="visao">
+                  <AccordionTrigger>Visão</AccordionTrigger>
+                  <AccordionContent>
                     <p>
                       <strong className="text-foreground">Visão:</strong> ser a referência de quem
                       constrói vida fora do seu país — e a prova documentada de que uma pessoa comum
                       constrói liberdade de tempo, de lugar e de dinheiro, e deixa um legado.
                     </p>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="valores">
+                  <AccordionTrigger>Valores da Salro</AccordionTrigger>
+                  <AccordionContent>
                     <ol className="list-decimal space-y-2 pl-5">
                       <li><strong className="text-foreground">Pessoas primeiro.</strong> Dinheiro é consequência de ajudar — e é ferramenta, nunca o objetivo.</li>
                       <li><strong className="text-foreground">Facilitar, não substituir.</strong> A vida real manda; a tecnologia ajuda.</li>

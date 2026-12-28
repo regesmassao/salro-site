@@ -96,8 +96,15 @@ export function Footer() {
 
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <p className="text-sm text-muted-foreground">
-            Salro — valorizando cada momento. Responsável: Reges · suporte dentro dos produtos e no
-            Instagram @regesmassao.
+            Responsável: Reges · suporte nos produtos Salro ou no Instagram{' '}
+            <a
+              href="https://www.instagram.com/regesmassao"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="underline underline-offset-4 hover:text-foreground transition-colors"
+            >
+              @regesmassao
+            </a>.
           </p>
           <button
             type="button"
