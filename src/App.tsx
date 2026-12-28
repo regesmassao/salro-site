@@ -17,7 +17,7 @@ import { getGuideBySlug } from '@/data/guides';
 import { TRUST_PAGES } from '@/data/trust';
 import { brlShort, PRECOS_CENTAVOS } from '@/data/ofertas';
 
-const DEFAULT_TITLE = 'Salro — Manual do Brasileiro no Japão e apps passo a passo';
+const DEFAULT_TITLE = 'Salro | Manual do Brasileiro no Japão, guias e apps';
 const DEFAULT_DESCRIPTION =
   'Manual do Brasileiro no Japão (R$ 197), guia gratuito por dor real e apps Salro: passo a passo de quem mora e trabalha no Japão, sem promessa milagrosa.';
 
