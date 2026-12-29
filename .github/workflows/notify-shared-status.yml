@@ -20,7 +20,6 @@ jobs:
       - name: Send minimal event metadata to the central memory
         env:
           PROJECT_STATUS_TOKEN: ${{ secrets.PROJECT_STATUS_TOKEN }}
-          GITHUB_EVENT_PATH: ${{ github.event_path }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
