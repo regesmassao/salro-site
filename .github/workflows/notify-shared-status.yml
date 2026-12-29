@@ -5,6 +5,7 @@ on:
     branches: [main]
   issues:
     types: [closed]
+  workflow_dispatch:
 
 permissions: {}
 
@@ -29,7 +30,8 @@ jobs:
 
           token = os.environ.get("PROJECT_STATUS_TOKEN", "")
           if not token:
-              raise SystemExit("Missing Actions secret PROJECT_STATUS_TOKEN. Configure it before merging/activating this workflow.")
+              print("::warning::Actions secret PROJECT_STATUS_TOKEN is not configured yet; skipping dispatch.")
+              raise SystemExit(0)
           with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
               source_event = json.load(f)
           event_name = os.environ["GITHUB_EVENT_NAME"]
@@ -46,6 +48,12 @@ jobs:
                   "sha": sha,
                   "message": commit.get("message", ""),
                   "timestamp": commit.get("timestamp", ""),
+              }
+          elif event_name == "workflow_dispatch":
+              from datetime import datetime, timezone
+              event = {
+                  "kind": "connection_test",
+                  "timestamp": datetime.now(timezone.utc).isoformat(),
               }
           elif event_name == "issues":
               if source_event.get("action") != "closed":
