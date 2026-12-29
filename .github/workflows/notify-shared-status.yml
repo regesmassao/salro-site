@@ -1,0 +1,96 @@
+name: Notify shared project status
+
+on:
+  push:
+    branches: [main]
+  issues:
+    types: [closed]
+
+permissions: {}
+
+concurrency:
+  group: shared-status-${{ github.event_name }}-${{ github.event.issue.number || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send minimal event metadata to the central memory
+        env:
+          PROJECT_STATUS_TOKEN: ${{ secrets.PROJECT_STATUS_TOKEN }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.error, urllib.request
+
+          token = os.environ.get("PROJECT_STATUS_TOKEN", "")
+          if not token:
+              raise SystemExit("Missing Actions secret PROJECT_STATUS_TOKEN. Configure it before merging/activating this workflow.")
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+              source_event = json.load(f)
+          event_name = os.environ["GITHUB_EVENT_NAME"]
+          run_id = os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
+          if event_name == "push":
+              ref = source_event.get("ref", "")
+              commit = source_event.get("head_commit") or {}
+              sha = source_event.get("after", "")
+              if ref != "refs/heads/main" or len(sha) != 40 or any(c not in "0123456789abcdef" for c in sha):
+                  raise SystemExit("Ignoring push outside main or with invalid commit SHA.")
+              event = {
+                  "kind": "push",
+                  "branch": "main",
+                  "sha": sha,
+                  "message": commit.get("message", ""),
+                  "timestamp": commit.get("timestamp", ""),
+              }
+          elif event_name == "issues":
+              if source_event.get("action") != "closed":
+                  raise SystemExit("Ignoring issue event other than closed.")
+              issue = source_event.get("issue") or {}
+              if issue.get("pull_request"):
+                  raise SystemExit("Ignoring pull request payload.")
+              event = {
+                  "kind": "issue_closed",
+                  "timestamp": issue.get("closed_at", ""),
+                  "issue": {
+                      "number": issue.get("number"),
+                      "title": issue.get("title", ""),
+                      "state_reason": issue.get("state_reason", ""),
+                      "is_pull_request": False,
+                  },
+              }
+          else:
+              raise SystemExit("Unsupported event type.")
+
+          body = {
+              "event_type": "project_status_event",
+              "client_payload": {
+                  "schema_version": 1,
+                  "event_id": run_id,
+                  "source_repo": "regesmassao/salro-site",
+                  "event": event,
+              },
+          }
+          request = urllib.request.Request(
+              "https://api.github.com/repos/regesmassao/ai-project-memory/dispatches",
+              data=json.dumps(body).encode("utf-8"),
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": "Bearer " + token,
+                  "X-GitHub-Api-Version": "2022-11-28",
+                  "Content-Type": "application/json",
+              },
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  if response.status != 204:
+                      raise SystemExit("GitHub repository_dispatch returned unexpected status.")
+          except urllib.error.HTTPError as exc:
+              raise SystemExit(f"repository_dispatch failed with HTTP {exc.code}; verify token scope and secret.")
+          print("Event metadata dispatched to ai-project-memory.")
+          PY
