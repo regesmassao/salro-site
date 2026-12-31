@@ -35,16 +35,18 @@
 
 :root {
   --radius: 0.75rem;
-  /* Salro papel claro (2026-12-31, aprovado pelo Reges): papel claro
-     dominante, marinho medio, pouco dourado. Sem tema escuro. */
-  --background: #fff8ec;
+  /* Salro papel quase branco quente (2026-12-31, foto do Reges: o papel
+     anterior parecia bege): papel #FFFCF5 dominante, marinho medio, pouco
+     dourado, cartoes branco quente, bordas azul clarinho. Sem tema escuro.
+     A classe .dark antiga espelha o mesmo papel. */
+  --background: #fffcf5;
   --foreground: #091835;
-  --card: #fffdf7;
+  --card: #fffdf9;
   --card-foreground: #091835;
-  --popover: #fffdf7;
+  --popover: #fffdf9;
   --popover-foreground: #091835;
   --primary: #091835;
-  --primary-foreground: #fff8ec;
+  --primary-foreground: #fffcf5;
   --secondary: #eef3fa;
   --secondary-foreground: #091835;
   --muted: #eef3fa;
@@ -52,7 +54,7 @@
   --accent: #eef3fa;
   --accent-foreground: #091835;
   --destructive: #b91c1c;
-  --destructive-foreground: #fff8ec;
+  --destructive-foreground: #fffcf5;
   --border: #d9e2f0;
   --input: #b9c7dd;
   --ring: #8a6d14;
@@ -63,16 +65,15 @@
 }
 
 .dark {
-    /* Salro papel claro (2026-12-31, aprovado pelo Reges): papel claro
-     dominante, marinho medio, pouco dourado. Sem tema escuro. */
-  --background: #fff8ec;
+    /* Espelha o papel quase branco quente acima. */
+  --background: #fffcf5;
   --foreground: #091835;
-  --card: #fffdf7;
+  --card: #fffdf9;
   --card-foreground: #091835;
-  --popover: #fffdf7;
+  --popover: #fffdf9;
   --popover-foreground: #091835;
   --primary: #091835;
-  --primary-foreground: #fff8ec;
+  --primary-foreground: #fffcf5;
   --secondary: #eef3fa;
   --secondary-foreground: #091835;
   --muted: #eef3fa;
@@ -80,7 +81,7 @@
   --accent: #eef3fa;
   --accent-foreground: #091835;
   --destructive: #b91c1c;
-  --destructive-foreground: #fff8ec;
+  --destructive-foreground: #fffcf5;
   --border: #d9e2f0;
   --input: #b9c7dd;
   --ring: #8a6d14;
@@ -125,14 +126,8 @@
   }
 }
 
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(9, 24, 53, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 24, 53, 0.05) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse 80% 75% at 50% 35%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 35%, #000 35%, transparent 100%);
-}
+/* Grade do hero removida 2026-12-31: decoracao sem funcao (regra Salro:
+   elemento sem trabalho nao fica) e reforcava a leitura bege do papel. */
 
 
 /* Smooth shadcn/ui accordion & sheet animations respecting prefers-reduced-motion */
