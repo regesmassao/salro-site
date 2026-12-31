@@ -30,11 +30,15 @@ const PAGE_TITLES: Record<string, string> = {
   vendas: 'Vendas — Salro',
 };
 
-function getMetaForPath(pathname: string): { title: string; description: string } {
+const SITE_URL = 'https://salro.com.br';
+const OG_PADRAO = `${SITE_URL}/og-salro.jpg`;
+
+function getMetaForPath(pathname: string): { title: string; description: string; image: string; url: string } {
+  const url = `${SITE_URL}${pathname.replace(/\/+$/, '') || '/'}`;
   const clean = pathname.replace(/\/+$/, '') || '/';
 
   if (clean === '/') {
-    return { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION };
+    return { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, image: OG_PADRAO, url };
   }
 
   const productSlugs = ['manual', 'salario', 'recibos', 'meu-ir', 'central', 'vendas'] as const;
@@ -45,6 +49,8 @@ function getMetaForPath(pathname: string): { title: string; description: string 
         return {
           title: PAGE_TITLES[slug] ?? `${p.name} — Salro`,
           description: p.heroLead,
+          image: `${SITE_URL}/images/foto-${slug}.webp`,
+          url,
         };
       }
     }
@@ -54,6 +60,8 @@ function getMetaForPath(pathname: string): { title: string; description: string 
     return {
       title: 'Guia gratuito — Salro',
       description:
+      image: OG_PADRAO,
+      url,
         'Cinco guias gratuitos por dor real: sansei, yonsei, Working Holiday, custo até o 1º salário e Juminzei.',
     };
   }
@@ -65,11 +73,15 @@ function getMetaForPath(pathname: string): { title: string; description: string 
       return {
         title: `${g.shortLabel} — Salro`,
         description: g.cardDescription,
+        image: OG_PADRAO,
+        url,
       };
     }
     return {
       title: 'Página não encontrada — Salro',
       description: 'Este guia não foi encontrado. Volte para ver todos os guias gratuitos da Salro.',
+      image: OG_PADRAO,
+      url,
     };
   }
 
@@ -77,6 +89,8 @@ function getMetaForPath(pathname: string): { title: string; description: string 
     return {
       title: 'Perguntas frequentes — Salro',
       description:
+      image: OG_PADRAO,
+      url,
         'Respostas simples sobre pagamento por Pix e cartão, acesso pelo e-mail sem senha, garantia de 7 dias e uso no celular.',
     };
   }
@@ -85,6 +99,8 @@ function getMetaForPath(pathname: string): { title: string; description: string 
     return {
       title: 'Atualizações dos apps — Salro',
       description:
+      image: OG_PADRAO,
+      url,
         'Registro do que mudou, melhorou e foi corrigido nos apps e no Manual da Salro.',
     };
   }
@@ -95,6 +111,8 @@ function getMetaForPath(pathname: string): { title: string; description: string 
     return {
       title: `${page.title} — Salro`,
       description: page.lead,
+      image: OG_PADRAO,
+      url,
     };
   }
 
@@ -102,12 +120,16 @@ function getMetaForPath(pathname: string): { title: string; description: string 
     return {
       title: 'Etapa 1 gratuita do Manual — Salro',
       description: 'Redirecionando para o diagnóstico gratuito e Etapa 1 do Manual da Salro.',
+      image: OG_PADRAO,
+      url,
     };
   }
 
   return {
     title: 'Página não encontrada (404) — Salro',
     description: 'Este endereço não existe. Volte para o início da Salro para acessar os guias e produtos.',
+    image: OG_PADRAO,
+    url,
   };
 }
 
@@ -125,6 +147,12 @@ function PageMetaAndScroll() {
     setMeta('meta[name="description"]', 'content', meta.description);
     setMeta('meta[property="og:title"]', 'content', meta.title);
     setMeta('meta[property="og:description"]', 'content', meta.description);
+    setMeta('meta[property="og:image"]', 'content', meta.image);
+    setMeta('meta[property="og:url"]', 'content', meta.url);
+    setMeta('meta[name="twitter:title"]', 'content', meta.title);
+    setMeta('meta[name="twitter:description"]', 'content', meta.description);
+    setMeta('meta[name="twitter:image"]', 'content', meta.image);
+    setMeta('link[rel="canonical"]', 'href', meta.url);
   }, [pathname]);
 
   useEffect(() => {
