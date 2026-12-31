@@ -48,9 +48,9 @@ export const TRUST_PAGES: Record<TrustPageData['slug'], TrustPageData> = {
         ],
       },
       {
-        title: 'A frase da casa',
+        title: 'Acompanhe a jornada',
         paragraphs: [
-          'Valorizando cada momento. É isso que a Salro tenta devolver para você: tempo e clareza para viver, não só para sobreviver à papelada.',
+          'A Salro tenta devolver para você tempo e clareza para viver, não só para sobreviver à papelada.',
           'Acompanhe a jornada no Instagram @regesmassao e comece pelo Guia gratuito ou pela Etapa 1 gratuita do Manual.',
         ],
       },
