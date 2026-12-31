@@ -38,3 +38,15 @@ Reverter o PR do acabamento 2026-12-31; deploy anterior volta no próximo push d
 - Reforço: cartão de vídeo, no erro, ganha botão "Abrir vídeo direto" além de "Tentar de novo" (leigo nunca fica sem saída).
 - Pendente: Reges fechar/reabrir salro.com.br/manual no iPhone e tocar nos 2 vídeos; Figma registrar.
 - Rollback: republicar Worker anterior (fonte salro.com.br) e reverter este PR.
+
+## 2026-12-31 — Etapa 1 visível na página do Manual
+
+- Reges perguntou se a etapa Nisei tinha saído do site. Auditoria: não sumiu do
+  Manual (Etapa 1 com Nisei/Sansei/Yonsei/Working Holiday segue no app, grátis),
+  mas na página salro.com.br/manual ela aparecia só como um item da lista
+  "O que você recebe" + botão "Ler a Etapa 1 grátis primeiro" — escondida.
+- Correção: seção própria "Etapa 1 gratuita — Comece pelo seu caminho" logo
+  após o carrossel antes/depois, com 4 cartões grandes clicáveis
+  (Nisei/Sansei/Yonsei/Working Holiday) abrindo o app do Manual, e nota do
+  diagnóstico gratuito. Preço/checkout/CTA intactos.
+- Rollback: reverter o PR desta entrega.

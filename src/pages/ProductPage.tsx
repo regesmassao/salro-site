@@ -187,6 +187,52 @@ export function ProductPage({ slug }: ProductPageProps) {
       {/* Antes/depois: prova visual arrastável (só Manual; comprar continua no botão) */}
       {product.slug === 'manual' && <BeforeAfterCarousel />}
 
+      {/* Etapa 1 visível: caminho por geração (só Manual; grátis, abre o app) */}
+      {product.slug === 'manual' && (
+        <section aria-labelledby="etapa1-titulo" className="border-t border-border py-14 space-y-6">
+          <div>
+            <p className="text-sm font-medium text-muted-foreground">Etapa 1 gratuita</p>
+            <h2 id="etapa1-titulo" className="mt-1 font-display text-3xl font-bold text-foreground">
+              Comece pelo seu caminho: Nisei, Sansei, Yonsei ou Working Holiday
+            </h2>
+            <p className="mt-3 max-w-3xl text-base text-muted-foreground leading-relaxed">
+              Antes de comprar qualquer coisa, descubra qual é o seu caminho e junte os
+              documentos certos da sua geração, com checklist para marcar o que já fez.
+              É grátis, sem cartão.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { name: 'Nisei', sub: 'Filho(a) de japonês' },
+              { name: 'Sansei', sub: 'Neto(a) de japonês' },
+              { name: 'Yonsei', sub: 'Bisneto(a) de japonês' },
+              { name: 'Working Holiday', sub: 'Sem descendência · 18 a 30 anos' },
+            ].map((path) => (
+              <a
+                key={path.name}
+                href={product.entryUrl}
+                rel="noopener"
+                aria-label={`Abrir Etapa 1 gratuita — ${path.name}, ${path.sub}`}
+                className="flex min-h-[112px] flex-col justify-between gap-3 rounded-xl border border-border bg-card p-5 shadow-[var(--shadow-card)] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                <span>
+                  <span className="block font-display text-xl font-bold text-foreground">{path.name}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">{path.sub}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+                  Ver documentos grátis
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Não sabe qual é o seu? O diagnóstico gratuito dentro do Manual descobre com você,
+            pergunta por pergunta.
+          </p>
+        </section>
+      )}
+
       {/* Pain Points */}
       <section className="border-t border-border py-14 space-y-6">
         <div>
