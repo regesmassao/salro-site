@@ -170,8 +170,8 @@ export const PRODUCTS: ProductData[] = [
       },
       {
         title: 'Vídeo narrado — tour completo do Manual (54s)',
-        src: 'https://salro-videos.salro.workers.dev/manual-narrado-v2.mp4',
-        poster: 'https://salro-videos.salro.workers.dev/manual-narrado-v2-poster.jpg',
+        src: 'https://salro-videos.salro.workers.dev/manual-narrado-v3.mp4',
+        poster: 'https://salro-videos.salro.workers.dev/manual-narrado-v3-poster.jpg',
         caption:
           'Tour narrado: Etapa 1 grátis → diagnóstico → 12 capítulos → progresso salvo → acesso pelo botão do e-mail.',
         ariaLabel: 'Vídeo narrado do Manual',
