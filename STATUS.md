@@ -1,6 +1,17 @@
 # STATUS — salro-site
 
-Última atualização: 2026-12-31 (isotipo no meio do rodapé, padrão do Manual)
+Última atualização: 2026-12-31 (Atualizações: versões recomendadas finais de hoje)
+
+## 2026-12-31 — Página Atualizações com as versões finais
+- Antes: recomendadas antigas (Salário 6.2, Recibos 1.32, Central 3.1.1,
+  Manual conteúdo 1.2, Vendas 1.2, Meu IR "Versão atual") e site sem grupo.
+- Agora (`src/data/updates.ts`): recomendadas de 31/12/2026 — Site
+  (atualização de 31/12/2026, site não exibe número de versão), Salário
+  V6.7.18, Recibos v1.35.17, Central v3.3.16, Manual v1.17.13, Vendas
+  v1.5.13 e Meu IR v32.12, conferidas nos commits finais de hoje de cada
+  repo. Histórico antigo mantido abaixo, sem selo de recomendada.
+- Preço/checkout/copy de venda intactos; só dados da página Atualizações.
+- Rollback: reverter o PR desta entrega.
 
 ## Onde parou
 - Site publicado: SPA React/Vite em `index.html` + `src/` + `public/`, GitHub Pages via Actions (push na `main` publica; imagens `.b64` em `public/`/`src/` são decodificadas no workflow). Domínio salro.com.br.
