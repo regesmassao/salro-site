@@ -1,6 +1,19 @@
 # STATUS — salro-site
 
-Última atualização: 2027-01-01 (Atualizações: Manual v1.17.14 Sentry)
+Última atualização: 2027-01-01 (Manual narrado v3 pronúncia Salro)
+
+## 2027-01-01 — Manual narrado v3: pronúncia Salro (R fraco)
+- Reges ouviu e aprovou: marca falada com R fraco de "caro" (nunca RR de
+  "carro") e micro-pausa antes da marca. Só o texto da voz muda
+  ("Manual, Sauro"); legenda/tela continuam "Salro".
+- Worker salro-videos republicado (fonte raw ?v=20270101a, TTL 300s,
+  compatibilidade 2026-12-24, sem bindings). Sonda v3 conferida:
+  vídeo 773.263 bytes md5 0992b4749b74afe3836db4750d9f37d0, poster
+  md5 305d8472e5033e6aa43704a31624b5e3, Range 206.
+- Site: products.ts manual-narrado -v2 -> -v3 (vídeo e poster), porque
+  o Worker serve cache immutable por caminho. Preço R$ 197/checkout/CTA
+  intactos. Pendente: Reges ouvir no iPhone em salro.com.br/manual.
+- Rollback: reverter o PR (URLs voltam à v2, ainda em cache no Worker).
 
 ## 2027-01-01 — Atualizações: Manual v1.17.14 (Sentry ligado)
 - Regra do Reges: versão final atualiza a aba Atualizações na mesma
