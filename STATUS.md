@@ -31,3 +31,10 @@ Reverter o PR do acabamento 2026-12-31; deploy anterior volta no próximo push d
 - Arrastável toque/mouse (scroll-snap nativo, sem biblioteca), setas Anterior/Próximo 56px com rótulo, indicadores 48px aria-label pt-BR, legenda Antes/Depois por foto, teclado ←/→/Home/End, prefers-reduced-motion sem rolagem suave.
 - Comprar/CTA, preço e checkout intactos — arrastar não substitui comprar (decisão registrada). Spec: docs/spec-carrossel-antes-depois-manual-2026-12-31.md.
 - Pendente: conferência do Reges no iPhone; registrar no Figma Biblioteca Visual.
+
+## Vídeo não abria no iPhone — corrigido 2026-12-31
+- Causa: Worker salro-videos lia os video-data.js de salro.com.br/<slug>/, mas o site novo (SPA) não publica a árvore legada -> fonte 404 -> Worker 502 em todos os vídeos/posters dos 6 produtos. Reges reportou 21:51 JST.
+- Correção: Worker republicado lendo raw.githubusercontent.com/regesmassao/salro-site/main/<slug>/video-data.js (health confirma fonte github-raw-main). URLs, Range e poster preservados; nenhum preço/checkout tocado.
+- Reforço: cartão de vídeo, no erro, ganha botão "Abrir vídeo direto" além de "Tentar de novo" (leigo nunca fica sem saída).
+- Pendente: Reges fechar/reabrir salro.com.br/manual no iPhone e tocar nos 2 vídeos; Figma registrar.
+- Rollback: republicar Worker anterior (fonte salro.com.br) e reverter este PR.
