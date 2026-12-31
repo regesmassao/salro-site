@@ -18,6 +18,36 @@ export interface GuideItem {
 
 export const GUIDES: GuideItem[] = [
   {
+    slug: 'documentos-nisei-japao',
+    shortLabel: 'Nisei',
+    shortHint: 'documentos primeiro',
+    title: 'Nisei: quais documentos juntar primeiro?',
+    cardDescription: 'Koseki do pai ou da mãe japonês, suas certidões e nomes batendo em tudo.',
+    lead: 'Ser filho de japonês é o caminho mais direto — mas também precisa de prova. O que trava não é um papel só: é mostrar, documento por documento, que você é filho de quem está no registro japonês, com os nomes batendo em todos.',
+    steps: [
+      'Desenhe a ligação: nome do pai ou da mãe japonês exatamente como está no registro japonês.',
+      'Localize o koseki (registro familiar) completo do pai ou da mãe japonês. Sem saber a cidade de registro, não dá para pedir.',
+      'Junte nascimento e casamento dos pais e o seu nascimento. Nome divergente entre certidões é bloqueio, não detalhe.',
+      'Defina quem está no Japão: garantidor e quem sustenta as despesas, ou prove sustento próprio.',
+      'Documento japonês com validade curta só no fim: pedir cedo demais é pagar duas vezes.',
+      'Confira a lista oficial atual antes de enviar: requisito muda, e a Etapa 1 gratuita mostra a ordem completa.',
+    ],
+    warning:
+      'Filho de japonês não é aprovação automática. Sem a cadeia de documentos provando a filiação, o processo trava — e nenhum guia honesto promete resolver isso por você.',
+    diagnosticUrl: 'https://regesmassao.github.io/salro-manual/?origem=busca-nisei',
+    faqs: [
+      {
+        question: 'Preciso de agência?',
+        answer: 'Não é requisito oficial. É serviço opcional — e nunca garantia de aprovação.',
+      },
+      {
+        question: 'Não sei a cidade do koseki. E agora?',
+        answer:
+          'Sem a cidade de registro não dá para pedir o koseki. Comece pelos documentos da família no Brasil: eles costumam apontar a origem.',
+      },
+    ],
+  },
+  {
     slug: 'documentos-sansei-japao',
     shortLabel: 'Sansei',
     shortHint: 'documentos primeiro',

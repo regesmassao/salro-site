@@ -56,3 +56,12 @@ Reverter o PR do acabamento 2026-12-31; deploy anterior volta no próximo push d
 - Varredura completa do repo (search_code, variantes com/sem hífen/espaço, caixa alta/baixa) + site ao vivo: texto de cliente limpo — `src/`, `index.html`, `public/` 0 ocorrências; bundle JS/CSS publicado e rotas /, /manual, /salario, /recibos, /meu-ir, /central, /vendas sem o termo (rotas profundas respondem 404 com o shell SPA, pendência já registrada acima).
 - Únicas 2 ocorrências no repo eram internas e fora do site publicado: regra em `AGENTS.md` e comentário no CSS legado `styles-funis.css` (árvore legada não publica). Trocadas por "acesso simples / entrar sem senha / um toque abre" nesta entrega, para o termo não ficar visível nem no repo público.
 - Não mexido: `video-data.js`/vídeos (outro agente). Rollback: reverter o PR desta entrega.
+
+## 2026-12-31 — Nisei primeiro cartão do Por onde começar
+
+- Reges mostrou foto da home: Por onde começar só tinha Sansei, Yonsei e
+  Working Holiday — Nisei faltando (a lista GUIDES não tinha guia nisei).
+- Correção: guia completo documentos-nisei-japao como primeiro item de
+  GUIDES (home, página Guia e detalhe), ícone, busca do topo, sitemap e
+  contagem Cinco→Seis guias. Preço/checkout intactos.
+- Rollback: reverter o PR desta entrega.

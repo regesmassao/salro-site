@@ -13,6 +13,7 @@ import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/ca
 import { GUIDES } from '@/data/guides';
 
 const GUIDE_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  'documentos-nisei-japao': FileText,
   'documentos-sansei-japao': FileText,
   'yonsei-apoiador-japao': UserCheck,
   'working-holiday-japao-curriculo': Plane,
@@ -29,7 +30,7 @@ export function GuidesPage() {
           Guia: por onde começar
         </h1>
         <p className="max-w-2xl text-lg text-muted-foreground leading-relaxed">
-          Cinco guias gratuitos, um por dor real de quem está vindo morar e trabalhar no Japão.
+          Seis guias gratuitos, um por dor real de quem está vindo morar e trabalhar no Japão.
           Toque no seu caso:
         </p>
       </header>

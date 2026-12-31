@@ -51,6 +51,7 @@ import { PRODUCTS, type ProductData } from '@/data/products';
 import { GUIDES, type GuideItem } from '@/data/guides';
 
 const GUIDE_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  'documentos-nisei-japao': FileText,
   'documentos-sansei-japao': FileText,
   'yonsei-apoiador-japao': UserCheck,
   'working-holiday-japao-curriculo': Plane,
