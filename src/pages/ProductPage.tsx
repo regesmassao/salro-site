@@ -33,6 +33,7 @@ import { InstagramIcon, ProductIcon } from '@/components/ProductIcon';
 import { ProductImage } from '@/components/ProductImage';
 import { VideoPosterCard } from '@/components/VideoPosterCard';
 import { ManualConfigurator } from '@/components/ManualConfigurator';
+import { BeforeAfterCarousel } from '@/components/BeforeAfterCarousel';
 import { SlideToConfirm } from '@/components/SlideToConfirm';
 import { useBag } from '@/context/BagContext';
 import { COMBOS, EXTRAS, PRECOS_CENTAVOS, brl, type Platform } from '@/data/ofertas';
@@ -182,6 +183,9 @@ export function ProductPage({ slug }: ProductPageProps) {
           ))}
         </div>
       </section>
+
+      {/* Antes/depois: prova visual arrastável (só Manual; comprar continua no botão) */}
+      {product.slug === 'manual' && <BeforeAfterCarousel />}
 
       {/* Pain Points */}
       <section className="border-t border-border py-14 space-y-6">

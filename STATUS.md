@@ -1,6 +1,6 @@
 # STATUS — salro-site
 
-Última atualização: 2026-12-31 (acabamento aprovado pelo Reges)
+Última atualização: 2026-12-31 (acabamento + carrossel antes/depois no Manual, aprovados pelo Reges)
 
 ## Onde parou
 - Site publicado: SPA React/Vite em `index.html` + `src/` + `public/`, GitHub Pages via Actions (push na `main` publica; imagens `.b64` em `public/`/`src/` são decodificadas no workflow). Domínio salro.com.br.
@@ -25,3 +25,9 @@
 
 ## Rollback
 Reverter o PR do acabamento 2026-12-31; deploy anterior volta no próximo push da main.
+
+## Carrossel antes/depois no Manual 2026-12-31
+- Aprovado pelo Reges 21:23 JST (Issue #18). Seção "Antes e depois, no seu ritmo" só em /manual, depois do hero/vídeos: 4 fotos (Manual v1.17.7→v1.17.8 + Salário/Recibos/Central do ecossistema), valores fictícios conferidos visualmente.
+- Arrastável toque/mouse (scroll-snap nativo, sem biblioteca), setas Anterior/Próximo 56px com rótulo, indicadores 48px aria-label pt-BR, legenda Antes/Depois por foto, teclado ←/→/Home/End, prefers-reduced-motion sem rolagem suave.
+- Comprar/CTA, preço e checkout intactos — arrastar não substitui comprar (decisão registrada). Spec: docs/spec-carrossel-antes-depois-manual-2026-12-31.md.
+- Pendente: conferência do Reges no iPhone; registrar no Figma Biblioteca Visual.
