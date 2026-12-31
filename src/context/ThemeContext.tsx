@@ -1,6 +1,8 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
 
-type Theme = 'light' | 'dark';
+// Salro papel claro (2026-12-31, aprovado pelo Reges): o site nao segue
+// mais o modo escuro do aparelho. Papel claro sempre, para todo visitante.
+type Theme = 'light';
 
 interface ThemeContextValue {
   theme: Theme;
@@ -10,35 +12,21 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-function readInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
-  try {
-    const saved = window.localStorage.getItem('salro-tema');
-    if (saved === 'dark' || saved === 'light') return saved;
-  } catch {
-    return 'light';
-  }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(readInitialTheme);
-
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('dark', theme === 'dark');
+    document.documentElement.classList.remove('dark');
     try {
-      window.localStorage.setItem('salro-tema', theme);
+      window.localStorage.setItem('salro-tema', 'light');
     } catch {
       /* storage unavailable */
     }
-  }, [theme]);
+  }, []);
 
-  const setTheme = (next: Theme) => setThemeState(next);
-  const toggleTheme = () => setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const setTheme = () => {};
+  const toggleTheme = () => {};
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+    <ThemeContext.Provider value={{ theme: 'light', toggleTheme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   );

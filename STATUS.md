@@ -1,6 +1,6 @@
 # STATUS — salro-site
 
-Última atualização: 2026-12-31 (acabamento + carrossel antes/depois no Manual, aprovados pelo Reges)
+Última atualização: 2026-12-31 (site papel claro, aprovado pelo Reges)
 
 ## Onde parou
 - Site publicado: SPA React/Vite em `index.html` + `src/` + `public/`, GitHub Pages via Actions (push na `main` publica; imagens `.b64` em `public/`/`src/` são decodificadas no workflow). Domínio salro.com.br.
@@ -65,3 +65,10 @@ Reverter o PR do acabamento 2026-12-31; deploy anterior volta no próximo push d
   GUIDES (home, página Guia e detalhe), ícone, busca do topo, sitemap e
   contagem Cinco→Seis guias. Preço/checkout intactos.
 - Rollback: reverter o PR desta entrega.
+
+## Site papel claro 2026-12-31 (Issue #29)
+- Reges aprovou: site papel claro tambem, sair do escuro. Antes o site seguia o modo escuro do aparelho (prefers-color-scheme) e abria preto/cinza no iPhone dele.
+- Agora: papel claro #FFF8EC dominante, marinho #091835 medio, pouco dourado (anel de foco #8A6D14 sobre papel), cartoes #FFFDF7, bordas #D9E2F0. Sem tema escuro: ThemeContext fixa claro, script de tema removido do index.html, color-scheme light, theme-color #FFF8EC, seletor Aparencia removido do menu. Classe .dark antiga espelha o papel claro (preferencia salva nao volta ao escuro).
+- Preco, checkout e copy de venda intactos (diff so cor/tema). Auditoria catalogo: Manual v1.17.9 papel claro; apps residuos creme pequenos na proxima versao natural de cada um.
+- Pendente: Reges fechar/reabrir salro.com.br no iPhone (modo escuro do aparelho ligado) e conferir papel claro; Figma Biblioteca Visual registrar estado final.
+- Rollback: reverter o PR do papel claro; tema anterior volta no proximo push da main.

@@ -11,13 +11,11 @@ import {
   HelpCircle,
   Landmark,
   Menu,
-  Moon,
   Plane,
   Receipt,
   RefreshCw,
   Search,
   ShoppingBag,
-  Sun,
   Tag,
   Trash2,
   UserCheck,
@@ -36,7 +34,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { useBag } from '@/context/BagContext';
-import { useTheme } from '@/context/ThemeContext';
 import {
   COMBOS,
   EXTRAS,
@@ -256,7 +253,6 @@ export function TopBar() {
     setPlatform,
     clearBag,
   } = useBag();
-  const { theme, setTheme } = useTheme();
   const [query, setQuery] = useState('');
 
   const filteredSearch = useMemo(() => {
@@ -511,47 +507,6 @@ export function TopBar() {
                 </ul>
 
                 <Separator />
-
-                <div className="flex items-center justify-between gap-4 rounded-xl border border-border bg-muted/50 px-4 py-3">
-                  <div>
-                    <p className="text-sm font-medium text-foreground">Aparência</p>
-                    <p className="text-xs text-muted-foreground">
-                      {theme === 'dark' ? 'Modo escuro ativo' : 'Modo claro ativo'}
-                    </p>
-                  </div>
-                  <div
-                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-background p-1"
-                    role="group"
-                    aria-label="Tema do site"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setTheme('light')}
-                      aria-pressed={theme === 'light'}
-                      className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors cursor-pointer ${
-                        theme === 'light'
-                          ? 'bg-card text-foreground shadow-xs'
-                          : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Claro</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setTheme('dark')}
-                      aria-pressed={theme === 'dark'}
-                      className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors cursor-pointer ${
-                        theme === 'dark'
-                          ? 'bg-card text-foreground shadow-xs'
-                          : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Escuro</span>
-                    </button>
-                  </div>
-                </div>
 
                 <a
                   href="https://www.instagram.com/regesmassao"
