@@ -29,38 +29,17 @@ html[data-tema="escuro"] .tema-opcao.ativo{background:#2A3444;color:#D7DEE8}
 
 /* Guia: cabeçalho com alternador à direita */
 body.guia-pagina header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-html[data-tema="escuro"]{color-scheme:dark}
-html[data-tema="escuro"] body.guia-pagina{background:#000;color:#fff}
-html[data-tema="escuro"] body.guia-pagina header{
-  background:#000;border-bottom:3px solid #FFC400;
-  box-shadow:inset 180px 0 0 -177px #FF1744}
-html[data-tema="escuro"] body.guia-pagina h1,
-html[data-tema="escuro"] body.guia-pagina h2{color:#fff}
-html[data-tema="escuro"] body.guia-pagina h2{border-bottom:3px solid #FFC400;padding-bottom:6px}
-html[data-tema="escuro"] body.guia-pagina .lead,
-html[data-tema="escuro"] body.guia-pagina p,
-html[data-tema="escuro"] body.guia-pagina li{color:#E8F2FF}
-html[data-tema="escuro"] body.guia-pagina .small,
-html[data-tema="escuro"] body.guia-pagina footer{color:#B9D7FF}
-html[data-tema="escuro"] body.guia-pagina .card{
-  background:#002B6B;border:2px solid #1677FF;color:#fff}
-html[data-tema="escuro"] body.guia-pagina .card b{color:#fff}
-html[data-tema="escuro"] body.guia-pagina .card span{color:#B9D7FF}
-html[data-tema="escuro"] body.guia-pagina .warn{
-  background:#4A2E00;border-left-color:#FFC400;color:#FFF3D6}
-html[data-tema="escuro"] body.guia-pagina .cta{background:#FF1744;color:#fff}
-html[data-tema="escuro"] body.guia-pagina .cta2{
-  border-color:#2196F3;color:#90CAF9;background:#002B6B}
-html[data-tema="escuro"] body.guia-pagina a{color:#90CAF9}
-html[data-tema="escuro"] body.guia-pagina header a{color:#fff}
+/* Guia estatico 2026-12-31: papel #FFFCF5 sempre, sem tema escuro (padrao da casa). */
+body.guia-pagina{background:#FFFCF5}
+html[data-tema="escuro"] body.guia-pagina{background:#FFFCF5;color:#172B47}
 
 /* Rodape claro 2026-12-24: papel claro, preto, dourado, isotipo */
 body.guia-pagina footer{
-  background:#F7F9FC;color:#000;border-top:2px solid #C9A227;
+  background:#FFFCF5;color:#091835;border-top:2px solid #C9A227;
   padding:28px 20px 32px;text-align:center;font-size:15px;
 }
 body.guia-pagina footer .isotipo-rodape{
   display:block;width:72px;height:72px;object-fit:cover;
   margin:0 auto 12px;border-radius:18px;border:2px solid #C9A227;
 }
-html[data-tema="escuro"] body.guia-pagina footer{color:#000}
+html[data-tema="escuro"] body.guia-pagina footer{background:#FFFCF5;color:#091835}

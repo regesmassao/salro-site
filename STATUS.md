@@ -1,10 +1,17 @@
 # STATUS — salro-site
 
-Última atualização: 2026-12-31 (auditoria isotipo rodapé/topo/favicon)
+Última atualização: 2026-12-31 (frase só no rodapé + guia estático papel #FFFCF5)
 
 ## Onde parou
 - Site publicado: SPA React/Vite em `index.html` + `src/` + `public/`, GitHub Pages via Actions (push na `main` publica; imagens `.b64` em `public/`/`src/` são decodificadas no workflow). Domínio salro.com.br.
 - Árvore legada estática na raiz (manual/, salario/, styles-*.css etc.) NÃO publica — editar lá não muda o site no ar. Destino do legado: decisão pendente (arquivar/remover).
+
+## 2026-12-31 — Frase só no rodapé + guia estático papel
+- Auditoria: isotipo oficial e suporte certos; mas a frase da casa também estava no corpo da página Quem faz (`src/data/trust.ts`, seção "A frase da casa") — regra: só no rodapé. Removida do corpo (seção virou "Acompanhe a jornada", sentido e CTA Instagram/Etapa 1 mantidos); em `src/` a frase agora só existe em `src/components/Footer.tsx`, com isotipo sozinho clicável.
+- Guia estático legado (`guia/` + 5 guias): fundo #F4F8FE + tema escuro → papel #FFFCF5, marinho #091835, pouco dourado (borda do rodapé/isotipo), `color-scheme: light`, sem carregar o alternador de tema (`tema.js`); `tema.css` sem bloco escuro do guia e rodapé papel; `topo.css` fundo papel. ATENÇÃO: a árvore legada NÃO publica (deploy é só `dist/` do SPA) — o /guia ao vivo é a rota React, já papel #FFFCF5; esta correção padroniza o repo/legado.
+- Intactos: preço/checkout/copy de venda, Nisei primeiro cartão, papel #FFFCF5 sem tema escuro no SPA.
+- Pendente: conferência do Reges no iPhone (Quem faz sem a frase no corpo, frase só no rodapé); Figma Biblioteca Visual registrar estado final.
+- Rollback: reverter o PR desta entrega; deploy anterior volta no próximo push da main.
 
 ## 2026-12-31 — Auditoria isotipo rodapé/topo/favicon
 - Rodapé CERTO, sem mexer: isotipo oficial sozinho (`/isotipo-salro.webp`, sha256 b20358b2… = esboço aprovado 2026-12-04), sem "Salro" ao lado, clicável p/ início, frase só no rodapé.
