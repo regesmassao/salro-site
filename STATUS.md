@@ -1,6 +1,14 @@
 # STATUS — salro-site
 
-Última atualização: 2026-12-31 (Atualizações: versões recomendadas finais de hoje)
+Última atualização: 2027-01-01 (Atualizações: Manual v1.17.14 Sentry)
+
+## 2027-01-01 — Atualizações: Manual v1.17.14 (Sentry ligado)
+- Regra do Reges: versão final atualiza a aba Atualizações na mesma
+  entrega. Manual recomendado v1.17.13 → v1.17.14 (01/01/2027):
+  monitoramento de erros Sentry (organização salro-x0, EU, projeto
+  salro-manual) só com erro técnico e versão, sem dado pessoal/valor;
+  erro de teste aceito pela ingestão EU. Demais recomendadas intactas.
+- Preço/checkout/copy de venda intactos. Rollback: reverter o PR.
 
 ## 2026-12-31 — Página Atualizações com as versões finais
 - Antes: recomendadas antigas (Salário 6.2, Recibos 1.32, Central 3.1.1,

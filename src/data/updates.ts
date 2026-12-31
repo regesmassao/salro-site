@@ -237,7 +237,7 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
     accent: '#E60012',
     releases: [
       {
-        version: 'Versão 1.17.13 — 31/12/2026',
+        version: 'Versão 1.17.14 — 01/01/2027',
         recommended: true,
         entryUrl: 'https://regesmassao.github.io/salro-manual/',
         entryLabel: 'Abrir o Manual',
@@ -249,6 +249,7 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
               'Entrada simples: comprou, chega um e-mail, um toque no botão e o Manual abre já liberado, sem decorar senha.',
               'Tela inicial curta, papel quase branco, detalhe vermelho Japão e isotipo oficial no meio do rodapé, com versão e suporte visíveis.',
               'Login memorizado no ícone: entrou uma vez, abre direto nas próximas.',
+              'Se algo travar, o Manual avisa a Salro só com o erro técnico e a versão — sem nome, e-mail, senha, progresso ou valores — para corrigir mais rápido.',
             ],
           },
         ],
