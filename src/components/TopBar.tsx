@@ -152,6 +152,15 @@ const SEARCH_INDEX: SearchIndexItem[] = [
     inMenu: true,
   },
   {
+    title: 'Nisei: documentos',
+    detail: 'Koseki e certidões na ordem certa',
+    to: '/guia/documentos-nisei-japao',
+    price: 'Grátis',
+    color: '#14509B',
+    icon: FileText,
+    keywords: 'nisei documentos koseki certidoes filho',
+  },
+  {
     title: 'Sansei: documentos',
     detail: 'Koseki e certidões na ordem certa',
     to: '/guia/documentos-sansei-japao',

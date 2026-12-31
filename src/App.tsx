@@ -60,7 +60,7 @@ function getMetaForPath(pathname: string): { title: string; description: string;
     return {
       title: 'Guia gratuito — Salro',
       description:
-        'Cinco guias gratuitos por dor real: sansei, yonsei, Working Holiday, custo até o 1º salário e Juminzei.',
+        'Seis guias gratuitos por dor real: nisei, sansei, yonsei, Working Holiday, custo até o 1º salário e Juminzei.',
       image: OG_PADRAO,
       url,
     };
