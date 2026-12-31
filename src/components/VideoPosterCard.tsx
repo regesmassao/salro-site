@@ -104,6 +104,12 @@ export function VideoPosterCard({
             >
               Tentar de novo
             </button>
+            <a
+              href={src}
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-white px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-zinc-200 sm:text-sm"
+            >
+              Abrir vídeo direto
+            </a>
           </div>
         ) : (
           <video
