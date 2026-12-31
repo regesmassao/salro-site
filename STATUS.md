@@ -1,10 +1,26 @@
 # STATUS — salro-site
 
-Última atualização: 2026-12-31 (frase só no rodapé + guia estático papel #FFFCF5)
+Última atualização: 2026-12-31 (isotipo no meio do rodapé, padrão do Manual)
 
 ## Onde parou
 - Site publicado: SPA React/Vite em `index.html` + `src/` + `public/`, GitHub Pages via Actions (push na `main` publica; imagens `.b64` em `public/`/`src/` são decodificadas no workflow). Domínio salro.com.br.
 - Árvore legada estática na raiz (manual/, salario/, styles-*.css etc.) NÃO publica — editar lá não muda o site no ar. Destino do legado: decisão pendente (arquivar/remover).
+
+## 2026-12-31 — Isotipo no meio do rodapé (padrão do Manual)
+- Antes: isotipo oficial sozinho, mas 40px no canto esquerdo do rodapé; frase
+  à esquerda; suporte só como link pequeno na coluna Contato/linha final.
+- Agora: isotipo sozinho CENTRADO (64px, clicável p/ início, sem "Salro" ao
+  lado), "Valorizando cada momento." centrada só no rodapé (corpo Quem faz já
+  sem a frase, entrega anterior), "Falar com o suporte" centrado com toque de
+  44px reutilizando a rota existente (Instagram @regesmassao, nenhum contato
+  novo), mapa do site e linha do responsável centrados, voltar ao topo 44px.
+  Papel #FFFCF5/marinho/pouco dourado mantidos; preço/checkout/copy intactos;
+  sem versão inventada (site não exibe versão). Spec:
+  docs/spec-rodape-centro-2026-12-31.md.
+- Pendente: conferência do Reges no iPhone (fechar/reabrir salro.com.br e
+  conferir o rodapé); Figma Biblioteca Visual registrar estado final.
+- Rollback: reverter o PR desta entrega; deploy anterior volta no próximo
+  push da main.
 
 ## 2026-12-31 — Frase só no rodapé + guia estático papel
 - Auditoria: isotipo oficial e suporte certos; mas a frase da casa também estava no corpo da página Quem faz (`src/data/trust.ts`, seção "A frase da casa") — regra: só no rodapé. Removida do corpo (seção virou "Acompanhe a jornada", sentido e CTA Instagram/Etapa 1 mantidos); em `src/` a frase agora só existe em `src/components/Footer.tsx`, com isotipo sozinho clicável.
