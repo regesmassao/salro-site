@@ -18,13 +18,54 @@ export interface ProductUpdateGroup {
 
 export const UPDATE_GROUPS: ProductUpdateGroup[] = [
   {
+    id: 'site',
+    name: 'Site Salro',
+    accent: '#091835',
+    releases: [
+      {
+        version: 'Atualização de 31/12/2026',
+        recommended: true,
+        entryUrl: 'https://salro.com.br/',
+        entryLabel: 'Abrir o site',
+        sections: [
+          {
+            heading: 'O que mudou hoje',
+            items: [
+              'Site em papel quase branco, marinho e pouco dourado, igual aos apps, sem tema escuro seguindo o aparelho.',
+              'Por onde começar agora abre com Nisei, depois Sansei, Yonsei e Working Holiday.',
+              'Página do Manual com Etapa 1 gratuita visível e carrossel de antes e depois para arrastar no seu ritmo.',
+              'Vídeos dos apps corrigidos e com a frase certa: acesso simples, um toque e já abre, sem senha.',
+              'Isotipo oficial no topo, no favicon e no meio do rodapé, com suporte visível.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'salario',
     name: 'Salro Salário',
     accent: '#CD9264',
     releases: [
       {
-        version: 'Versão 6.2',
+        version: 'Versão 6.7.18 — 31/12/2026',
         recommended: true,
+        entryUrl: 'https://regesmassao.github.io/meu-salario-japao/',
+        entryLabel: 'Entrar / Comprar (app pago)',
+        sections: [
+          {
+            heading: 'O que mudou hoje',
+            items: [
+              'Tela inicial curta e direta, com o número principal grande e atalhos claros.',
+              'Papel quase branco, marinho e detalhe cobre; isotipo oficial no meio do rodapé, com versão e suporte visíveis.',
+              'Login memorizado: entrou uma vez no ícone, abre direto nas próximas.',
+              'Chave de sincronização escondida em bolinhas, com olho para mostrar e quadradinhos pequenos de copiar e colar em cada campo.',
+            ],
+          },
+        ],
+      },
+      {
+        version: 'Versão 6.2',
         entryUrl: 'https://regesmassao.github.io/meu-salario-japao/',
         entryLabel: 'Entrar / Comprar (app pago)',
         sections: [
@@ -59,8 +100,24 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
     accent: '#B45309',
     releases: [
       {
-        version: 'Versão 1.32',
+        version: 'Versão 1.35.17 — 31/12/2026',
         recommended: true,
+        entryUrl: 'https://regesmassao.github.io/-meus-recibos-jp/',
+        entryLabel: 'Entrar / Comprar (app pago)',
+        sections: [
+          {
+            heading: 'O que mudou hoje',
+            items: [
+              'Tela inicial curta com saldo do mês em destaque e atalhos claros.',
+              'Papel quase branco e isotipo oficial no meio do rodapé, com versão e suporte visíveis.',
+              'Login memorizado e chave escondida em bolinhas, com quadradinhos de copiar e colar por campo.',
+              'Ponte com o Salário e leitura de recibo com linhas completas, para conferir item por item antes de salvar.',
+            ],
+          },
+        ],
+      },
+      {
+        version: 'Versão 1.32',
         entryUrl: 'https://regesmassao.github.io/-meus-recibos-jp/',
         entryLabel: 'Entrar / Comprar (app pago)',
         sections: [
@@ -136,8 +193,24 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
     accent: '#7C5CD6',
     releases: [
       {
-        version: 'Versão 3.1.1',
+        version: 'Versão 3.3.16 — 31/12/2026',
         recommended: true,
+        entryUrl: 'https://regesmassao.github.io/salro-central/',
+        entryLabel: 'Entrar / Comprar (app pago)',
+        sections: [
+          {
+            heading: 'O que mudou hoje',
+            items: [
+              'Central puxando os dados dos outros apps: Salário, Recibos, Meu IR e Vendas no mesmo painel.',
+              'Medidor de Liberdade no automático, mostrando de onde vem cada sinal; também dá para escolher o nível na mão.',
+              'Tela inicial curta, papel quase branco e isotipo oficial no meio do rodapé, com versão visível.',
+              'Login memorizado, chaves escondidas em bolinhas e quadradinhos de copiar e colar por campo.',
+            ],
+          },
+        ],
+      },
+      {
+        version: 'Versão 3.1.1',
         entryUrl: 'https://regesmassao.github.io/salro-central/',
         entryLabel: 'Entrar / Comprar (app pago)',
         sections: [
@@ -164,8 +237,24 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
     accent: '#E60012',
     releases: [
       {
-        version: 'Conteúdo versão 1.2',
+        version: 'Versão 1.17.13 — 31/12/2026',
         recommended: true,
+        entryUrl: 'https://regesmassao.github.io/salro-manual/',
+        entryLabel: 'Abrir o Manual',
+        sections: [
+          {
+            heading: 'O que mudou hoje',
+            items: [
+              'Etapa 1 gratuita logo no começo: documentos de Nisei, Sansei, Yonsei e Working Holiday, com diagnóstico para descobrir o seu caminho.',
+              'Entrada simples: comprou, chega um e-mail, um toque no botão e o Manual abre já liberado, sem decorar senha.',
+              'Tela inicial curta, papel quase branco, detalhe vermelho Japão e isotipo oficial no meio do rodapé, com versão e suporte visíveis.',
+              'Login memorizado no ícone: entrou uma vez, abre direto nas próximas.',
+            ],
+          },
+        ],
+      },
+      {
+        version: 'Conteúdo versão 1.2',
         entryUrl: 'https://regesmassao.github.io/salro-manual/',
         entryLabel: 'Instalar / abrir esta versão',
         sections: [
@@ -186,8 +275,24 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
     accent: '#D6540A',
     releases: [
       {
-        version: 'Versão 1.2',
+        version: 'Versão 1.5.13 — 31/12/2026',
         recommended: true,
+        entryUrl: 'https://regesmassao.github.io/salro-vendas/',
+        entryLabel: 'Entrar / Comprar (app pago)',
+        sections: [
+          {
+            heading: 'O que mudou hoje',
+            items: [
+              'Tela inicial curta respondendo se o negócio se paga, com lucro em destaque e atalhos claros.',
+              'Papel quase branco, detalhe laranja e isotipo oficial no meio do rodapé, com versão e suporte visíveis.',
+              'Login memorizado, chave escondida em bolinhas e quadradinhos de copiar e colar por campo.',
+              'Código do app protegido no servidor: quem não comprou não baixa o app.',
+            ],
+          },
+        ],
+      },
+      {
+        version: 'Versão 1.2',
         sections: [
           {
             heading: 'O que esta versão faz',
@@ -207,8 +312,24 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
     accent: '#0B7A55',
     releases: [
       {
-        version: 'Versão atual',
+        version: 'Versão 32.12 — 31/12/2026',
         recommended: true,
+        entryUrl: 'https://regesmassao.github.io/minha-declaracao-ir/',
+        entryLabel: 'Entrar / Comprar (app pago)',
+        sections: [
+          {
+            heading: 'O que mudou hoje',
+            items: [
+              'Tela inicial curta com quanto você tem hoje em destaque e atalhos para a carteira.',
+              'Cotações brasileiras pela chave brapi, guardada escondida em bolinhas no aparelho.',
+              'Papel quase branco, detalhe verde-pinheiro e isotipo oficial no meio do rodapé, com versão visível.',
+              'Login memorizado e quadradinhos de copiar e colar em cada campo.',
+            ],
+          },
+        ],
+      },
+      {
+        version: 'Versão atual',
         entryUrl: 'https://regesmassao.github.io/minha-declaracao-ir/',
         entryLabel: 'Entrar / Comprar (app pago)',
         sections: [
