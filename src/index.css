@@ -261,3 +261,11 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Acabamento 2026-12-31: hover de imagem só onde há mouse de verdade;
+   no toque, nada fica "grudado" depois do toque. */
+@media (hover: none) {
+  .group:hover img {
+    transform: none !important;
+  }
+}

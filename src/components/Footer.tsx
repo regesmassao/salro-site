@@ -4,25 +4,33 @@ import { ArrowUp } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 export function Footer() {
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const scrollTop = () => {
+    const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduzirMovimento ? 'auto' : 'smooth' });
+  };
 
   return (
     <footer className="mt-20 border-t border-border bg-card">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs space-y-3">
-            <div className="flex items-center gap-3">
+            <Link
+              to="/"
+              aria-label="Salro — voltar ao início"
+              className="inline-flex min-h-11 min-w-11 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               <img
                 src="/isotipo-salro.webp"
-                alt="Isotipo da Salro"
+                alt=""
+                width={40}
+                height={40}
                 className="h-10 w-10 rounded-lg border border-border bg-background object-contain p-1"
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />
-              <p className="font-display text-lg font-bold tracking-tight text-foreground">Salro</p>
-            </div>
+            </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Valorizando cada momento. Ferramentas passo a passo, feitas por quem vive o caminho.
+              Valorizando cada momento.
             </p>
           </div>
 

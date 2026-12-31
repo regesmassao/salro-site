@@ -233,7 +233,7 @@ export function HomePage() {
                   accent={manualProduct.accent}
                   loading="eager"
                   fetchPriority="high"
-                  className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="absolute inset-0 transition-transform duration-300 group-hover:scale-[1.03]"
                 />
                 <div
                   className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/30 to-black/10"
