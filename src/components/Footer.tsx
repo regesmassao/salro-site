@@ -12,30 +12,40 @@ export function Footer() {
   return (
     <footer className="mt-20 border-t border-border bg-card">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-xs space-y-3">
-            <Link
-              to="/"
-              aria-label="Salro — voltar ao início"
-              className="inline-flex min-h-11 min-w-11 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <img
-                src="/isotipo-salro.webp"
-                alt=""
-                width={40}
-                height={40}
-                className="h-10 w-10 rounded-lg border border-border bg-background object-contain p-1"
-                loading="lazy"
-                referrerPolicy="no-referrer"
-              />
-            </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Valorizando cada momento.
-            </p>
-          </div>
+        {/* Rodapé padrão Salro: isotipo sozinho no meio, frase e suporte centrados */}
+        <div className="flex flex-col items-center gap-3 text-center">
+          <Link
+            to="/"
+            aria-label="Salro — voltar ao início"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <img
+              src="/isotipo-salro.webp"
+              alt=""
+              width={64}
+              height={64}
+              className="h-16 w-16 rounded-lg border border-border bg-background object-contain p-1"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+            />
+          </Link>
+          <p className="text-sm font-semibold text-foreground leading-relaxed">
+            Valorizando cada momento.
+          </p>
+          <a
+            href="https://www.instagram.com/regesmassao"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-semibold text-foreground underline underline-offset-4 transition-colors hover:bg-muted active:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Falar com o suporte
+          </a>
+        </div>
+
+        <div className="mt-10 flex justify-center">
 
           <nav
-            className="grid grid-cols-2 gap-8 sm:grid-cols-4 text-sm"
+            className="grid grid-cols-2 gap-8 text-center sm:grid-cols-4 text-sm"
             aria-label="Mapa do site"
           >
             <div className="space-y-2.5">
@@ -102,7 +112,7 @@ export function Footer() {
 
         <Separator className="my-8" />
 
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-center justify-center gap-4 text-center">
           <p className="text-sm text-muted-foreground">
             Responsável: Reges · suporte nos produtos Salro ou no Instagram{' '}
             <a
@@ -117,7 +127,7 @@ export function Footer() {
           <button
             type="button"
             onClick={scrollTop}
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground active:bg-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
             <span>Voltar ao topo</span>
