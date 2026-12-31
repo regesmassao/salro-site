@@ -160,7 +160,6 @@ export function HomePage() {
     <div>
       {/* Hero Section: Product + Price + Proof + Free Entry visible above the fold */}
       <section id="inicio" className="relative overflow-hidden border-b border-border/70">
-        <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="flex flex-col justify-center gap-5 lg:col-span-7">

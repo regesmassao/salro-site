@@ -72,3 +72,9 @@ Reverter o PR do acabamento 2026-12-31; deploy anterior volta no próximo push d
 - Preco, checkout e copy de venda intactos (diff so cor/tema). Auditoria catalogo: Manual v1.17.9 papel claro; apps residuos creme pequenos na proxima versao natural de cada um.
 - Pendente: Reges fechar/reabrir salro.com.br no iPhone (modo escuro do aparelho ligado) e conferir papel claro; Figma Biblioteca Visual registrar estado final.
 - Rollback: reverter o PR do papel claro; tema anterior volta no proximo push da main.
+
+## Site papel quase branco quente, sem grade bege 2026-12-31 (Issue #31)
+- Reges mostrou foto: papel #FFF8EC parecia bege e a grade do fundo reforcava. Agora papel #FFFCF5 (quase branco quente) dominante, grade do hero (.hero-grid) removida de vez (decoracao sem funcao, regra Salro), marinho #091835 medio, pouco dourado (foco #8A6D14 + avisos ambar com funcao), cartoes branco quente #FFFDF9, bordas azul clarinho #D9E2F0, theme-color/manifest #FFFCF5. Classe .dark antiga espelha o mesmo papel.
+- Preco, checkout e copy intactos (diff so cor/grade). Spec: docs/spec-papel-quase-branco-2026-12-31.md. Foto antes/depois sem valores entregue ao Reges.
+- Pendente: Reges fechar/reabrir salro.com.br no iPhone e conferir o papel quase branco; Figma Biblioteca Visual registrar estado final.
+- Rollback: reverter o PR desta entrega; papel #FFF8EC + grade voltam no proximo push da main.
