@@ -86,3 +86,31 @@ Reverter o PR do acabamento 2026-12-31; deploy anterior volta no próximo push d
 - Preco, checkout e copy intactos (diff so cor/grade). Spec: docs/spec-papel-quase-branco-2026-12-31.md. Foto antes/depois sem valores entregue ao Reges.
 - Pendente: Reges fechar/reabrir salro.com.br no iPhone e conferir o papel quase branco; Figma Biblioteca Visual registrar estado final.
 - Rollback: reverter o PR desta entrega; papel #FFF8EC + grade voltam no proximo push da main.
+
+## 2026-12-31 — Vídeos dos produtos: acesso simples (Issue #28)
+
+- Reges viu termo interno no vídeo do Manual para o cliente e mandou
+  remover de todos e publicar. Inventário: os 12 vídeos (6 produtos x
+  curto/narrado) traziam o termo no kicker da última cena; os 6 narrados
+  também na legenda e na voz.
+- Correção leve, sem recriar: kicker "Acesso simples"; última frase da
+  narração regravada na mesma voz ("acesso simples e sem senha: comprou,
+  chega um e-mail, um toque no botão e ... abre já liberado"), legenda
+  igual, tempos ajustados (+0,19–0,24s). Fontes HyperFrames corrigidas,
+  12 vídeos regerados, web/poster refeitos.
+- Publicação em 2 PRs: (1) PR #34, os 12 `video-data.js`/
+  `video-narrado-data.js` novos na main (fonte do Worker salro-videos);
+  (2) este PR, `src/data/products.ts` apontando para URLs `-v2`
+  (Meu IR narrado `-v3`, posters idem) porque o Worker serve cache
+  immutable por caminho — sem subir a versão, o cliente seguiria vendo
+  o vídeo velho.
+- Worker salro-videos republicado 2026-12-31: a sonda com versão
+  descartável mostrou que o cache da fonte raw no Worker (TTL 86400s)
+  servia o vídeo velho mesmo com data.js novo na main. Fonte agora leva
+  `?v=20261231b` e TTL 300s. Sonda `-v91`: 24/24 (12 vídeos + 12
+  posters) com bytes/md5 novos. Ao trocar vídeos de novo: subir o `?v=`
+  da fonte no Worker E a versão `-vN` das URLs no site.
+- Preço/checkout/CTA intactos. Pendente: Reges conferir no iPhone
+  (fechar/reabrir cada produto, tocar nos 2 vídeos); Figma registrar.
+- Rollback: reverter os 2 PRs (URLs voltam à versão anterior, que o
+  Worker ainda tem em cache).

@@ -161,8 +161,8 @@ export const PRODUCTS: ProductData[] = [
     videos: [
       {
         title: 'Vídeo — veja o Manual por dentro',
-        src: 'https://salro-videos.salro.workers.dev/manual.mp4',
-        poster: 'https://salro-videos.salro.workers.dev/manual-poster.jpg',
+        src: 'https://salro-videos.salro.workers.dev/manual-v2.mp4',
+        poster: 'https://salro-videos.salro.workers.dev/manual-v2-poster.jpg',
         caption:
           'Veja por dentro e depois monte seu pedido passo a passo: Etapa 1 grátis → diagnóstico → 12 capítulos → acesso pelo botão do e-mail.',
         ariaLabel: 'Vídeo — veja o Manual por dentro',
@@ -170,8 +170,8 @@ export const PRODUCTS: ProductData[] = [
       },
       {
         title: 'Vídeo narrado — tour completo do Manual (54s)',
-        src: 'https://salro-videos.salro.workers.dev/manual-narrado.mp4',
-        poster: 'https://salro-videos.salro.workers.dev/manual-narrado-poster.jpg',
+        src: 'https://salro-videos.salro.workers.dev/manual-narrado-v2.mp4',
+        poster: 'https://salro-videos.salro.workers.dev/manual-narrado-v2-poster.jpg',
         caption:
           'Tour narrado: Etapa 1 grátis → diagnóstico → 12 capítulos → progresso salvo → acesso pelo botão do e-mail.',
         ariaLabel: 'Vídeo narrado do Manual',
@@ -273,8 +273,8 @@ export const PRODUCTS: ProductData[] = [
     videos: [
       {
         title: 'Vídeo — veja o Salário por dentro',
-        src: 'https://salro-videos.salro.workers.dev/salario.mp4',
-        poster: 'https://salro-videos.salro.workers.dev/salario-poster.jpg',
+        src: 'https://salro-videos.salro.workers.dev/salario-v2.mp4',
+        poster: 'https://salro-videos.salro.workers.dev/salario-v2-poster.jpg',
         caption:
           'Veja por dentro: o mês antes do holerite → ponto de um toque → cada desconto com sua % → acesso pelo botão do e-mail.',
         ariaLabel: 'Vídeo — veja o Salário por dentro',
@@ -282,8 +282,8 @@ export const PRODUCTS: ProductData[] = [
       },
       {
         title: 'Vídeo narrado — tour completo do Salário (52s)',
-        src: 'https://salro-videos.salro.workers.dev/salario-narrado.mp4',
-        poster: 'https://salro-videos.salro.workers.dev/salario-narrado-poster.jpg',
+        src: 'https://salro-videos.salro.workers.dev/salario-narrado-v2.mp4',
+        poster: 'https://salro-videos.salro.workers.dev/salario-narrado-v2-poster.jpg',
         caption:
           'Tour narrado: o mês antes do holerite → ponto de um toque → descontos com % → seu ciclo → acesso pelo botão do e-mail.',
         ariaLabel: 'Vídeo narrado do Salário',
@@ -382,8 +382,8 @@ export const PRODUCTS: ProductData[] = [
     videos: [
       {
         title: 'Vídeo — veja o Recibos por dentro',
-        src: 'https://salro-videos.salro.workers.dev/recibos.mp4',
-        poster: 'https://salro-videos.salro.workers.dev/recibos-poster.jpg',
+        src: 'https://salro-videos.salro.workers.dev/recibos-v2.mp4',
+        poster: 'https://salro-videos.salro.workers.dev/recibos-v2-poster.jpg',
         caption:
           'Veja por dentro: pra onde foi o dinheiro → foto do recibo → categorias em % → acesso pelo botão do e-mail.',
         ariaLabel: 'Vídeo — veja o Recibos por dentro',
@@ -391,8 +391,8 @@ export const PRODUCTS: ProductData[] = [
       },
       {
         title: 'Vídeo narrado — tour completo do Recibos (53s)',
-        src: 'https://salro-videos.salro.workers.dev/recibos-narrado.mp4',
-        poster: 'https://salro-videos.salro.workers.dev/recibos-narrado-poster.jpg',
+        src: 'https://salro-videos.salro.workers.dev/recibos-narrado-v2.mp4',
+        poster: 'https://salro-videos.salro.workers.dev/recibos-narrado-v2-poster.jpg',
         caption:
           'Tour narrado: pra onde foi → foto do recibo → você confere → histórico → acesso pelo botão do e-mail.',
         ariaLabel: 'Vídeo narrado do Recibos',
@@ -493,8 +493,8 @@ export const PRODUCTS: ProductData[] = [
     videos: [
       {
         title: 'Vídeo — veja o Meu IR por dentro',
-        src: 'https://salro-videos.salro.workers.dev/meu-ir.mp4',
-        poster: 'https://salro-videos.salro.workers.dev/meu-ir-poster.jpg',
+        src: 'https://salro-videos.salro.workers.dev/meu-ir-v2.mp4',
+        poster: 'https://salro-videos.salro.workers.dev/meu-ir-v2-poster.jpg',
         caption:
           'Veja por dentro: patrimônio numa tela → meta em % → ano organizado → acesso pelo botão do e-mail.',
         ariaLabel: 'Vídeo — veja o Meu IR por dentro',
@@ -502,8 +502,8 @@ export const PRODUCTS: ProductData[] = [
       },
       {
         title: 'Vídeo narrado — tour completo do Meu IR (53s)',
-        src: 'https://salro-videos.salro.workers.dev/meu-ir-narrado-v2.mp4',
-        poster: 'https://salro-videos.salro.workers.dev/meu-ir-narrado-poster.jpg',
+        src: 'https://salro-videos.salro.workers.dev/meu-ir-narrado-v3.mp4',
+        poster: 'https://salro-videos.salro.workers.dev/meu-ir-narrado-v3-poster.jpg',
         caption:
           'Tour narrado: patrimônio numa tela → aportes → sua meta, definida por você → ano organizado → acesso pelo botão do e-mail.',
         ariaLabel: 'Vídeo narrado do Meu IR',
@@ -604,8 +604,8 @@ export const PRODUCTS: ProductData[] = [
     videos: [
       {
         title: 'Vídeo — veja a Central por dentro',
-        src: 'https://salro-videos.salro.workers.dev/central.mp4',
-        poster: 'https://salro-videos.salro.workers.dev/central-poster.jpg',
+        src: 'https://salro-videos.salro.workers.dev/central-v2.mp4',
+        poster: 'https://salro-videos.salro.workers.dev/central-v2-poster.jpg',
         caption:
           'Veja por dentro: o mapa da sua vida → o Painel da Vida → ¥ e R$ separados → acesso pelo botão do e-mail.',
         ariaLabel: 'Vídeo — veja a Central por dentro',
@@ -613,8 +613,8 @@ export const PRODUCTS: ProductData[] = [
       },
       {
         title: 'Vídeo narrado — tour completo da Central',
-        src: 'https://salro-videos.salro.workers.dev/central-narrado.mp4',
-        poster: 'https://salro-videos.salro.workers.dev/central-narrado-poster.jpg',
+        src: 'https://salro-videos.salro.workers.dev/central-narrado-v2.mp4',
+        poster: 'https://salro-videos.salro.workers.dev/central-narrado-v2-poster.jpg',
         caption:
           'Tour narrado: o mapa da sua vida → Painel da Vida → remessas → acesso pelo botão do e-mail.',
         ariaLabel: 'Vídeo narrado da Central',
@@ -716,8 +716,8 @@ export const PRODUCTS: ProductData[] = [
     videos: [
       {
         title: 'Vídeo — veja o Vendas por dentro',
-        src: 'https://salro-videos.salro.workers.dev/vendas.mp4',
-        poster: 'https://salro-videos.salro.workers.dev/vendas-poster.jpg',
+        src: 'https://salro-videos.salro.workers.dev/vendas-v2.mp4',
+        poster: 'https://salro-videos.salro.workers.dev/vendas-v2-poster.jpg',
         caption:
           'Veja por dentro: gasto por campanha → custo por venda → ponto de equilíbrio → acesso pelo botão do e-mail.',
         ariaLabel: 'Vídeo — veja o Vendas por dentro',
@@ -725,8 +725,8 @@ export const PRODUCTS: ProductData[] = [
       },
       {
         title: 'Vídeo narrado — tour completo do Vendas',
-        src: 'https://salro-videos.salro.workers.dev/vendas-narrado.mp4',
-        poster: 'https://salro-videos.salro.workers.dev/vendas-narrado-poster.jpg',
+        src: 'https://salro-videos.salro.workers.dev/vendas-narrado-v2.mp4',
+        poster: 'https://salro-videos.salro.workers.dev/vendas-narrado-v2-poster.jpg',
         caption:
           'Tour narrado: gasto por campanha → custo por venda → funil e bumps → acesso pelo botão do e-mail.',
         ariaLabel: 'Vídeo narrado do Vendas',
