@@ -1,10 +1,18 @@
 # STATUS — salro-site
 
-Última atualização: 2026-12-31 (site papel claro, aprovado pelo Reges)
+Última atualização: 2026-12-31 (auditoria isotipo rodapé/topo/favicon)
 
 ## Onde parou
 - Site publicado: SPA React/Vite em `index.html` + `src/` + `public/`, GitHub Pages via Actions (push na `main` publica; imagens `.b64` em `public/`/`src/` são decodificadas no workflow). Domínio salro.com.br.
 - Árvore legada estática na raiz (manual/, salario/, styles-*.css etc.) NÃO publica — editar lá não muda o site no ar. Destino do legado: decisão pendente (arquivar/remover).
+
+## 2026-12-31 — Auditoria isotipo rodapé/topo/favicon
+- Rodapé CERTO, sem mexer: isotipo oficial sozinho (`/isotipo-salro.webp`, sha256 b20358b2… = esboço aprovado 2026-12-04), sem "Salro" ao lado, clicável p/ início, frase só no rodapé.
+- Favicon CERTO, sem mexer: 32/180/192/512 + manifest, versão ícone pequeno aprovada do mesmo isotipo.
+- Topo ERRADO e corrigido: usava faísca genérica SVG (`SalroMark`, estrela de 4 pontas cobre) ao lado de "Salro". Agora usa o mesmo isotipo oficial do rodapé (32px) + nome "Salro" (padrão do topo mantido). `SalroMark` removido e o padrão do `ProductIcon` deixou de ser faísca genérica (Sparkles) — sem emoji/faísca genérica em `src/`.
+- Intactos: papel #FFFCF5 sem bege/grade, marinho, pouco dourado, preço R$ 197/checkout/copy, Nisei primeiro cartão, carrossel do Manual.
+- Pendente: conferência do Reges no iPhone (fechar/reabrir salro.com.br); registrar no Figma Biblioteca Visual.
+- Rollback: reverter o PR desta entrega; deploy anterior volta no próximo push da main.
 
 ## Acabamento 2026-12-31
 - Favicon isotipo sozinho (32/180/192/512) + site.webmanifest.

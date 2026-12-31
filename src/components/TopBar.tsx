@@ -22,7 +22,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
-import { InstagramIcon, SalroMark } from '@/components/ProductIcon';
+import { InstagramIcon } from '@/components/ProductIcon';
 import {
   Sheet,
   SheetContent,
@@ -282,7 +282,14 @@ export function TopBar() {
             className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight text-foreground whitespace-nowrap shrink-0"
             aria-label="Salro — voltar ao início"
           >
-            <SalroMark className="h-5 w-5" />
+            <img
+              src="/isotipo-salro.webp"
+              alt=""
+              width={32}
+              height={32}
+              className="h-8 w-8 rounded-lg object-contain"
+              referrerPolicy="no-referrer"
+            />
             <span>Salro</span>
           </Link>
 

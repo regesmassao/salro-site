@@ -5,7 +5,6 @@ import {
   Compass,
   FileSpreadsheet,
   Receipt,
-  Sparkles,
   Tag,
 } from 'lucide-react';
 import type { ProductSlug } from '@/data/ofertas';
@@ -30,19 +29,16 @@ export function ProductIcon({ slug, className = 'h-4 w-4' }: ProductIconProps) {
     case 'vendas':
       return <Tag className={className} aria-hidden="true" />;
     default:
-      return <Sparkles className={className} aria-hidden="true" />;
+      return (
+        <img
+          src="/isotipo-salro.webp"
+          alt=""
+          className={`${className} rounded object-contain`}
+          aria-hidden="true"
+          referrerPolicy="no-referrer"
+        />
+      );
   }
-}
-
-export function SalroMark({ className = 'h-5 w-5' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-      <path
-        d="M12 1c.9 6.2 4.8 10.1 11 11-6.2.9-10.1 4.8-11 11-.9-6.2-4.8-10.1-11-11C7.2 11.1 11.1 7.2 12 1z"
-        fill="#CD9264"
-      />
-    </svg>
-  );
 }
 
 export function InstagramIcon({ className = 'h-4 w-4' }: { className?: string }) {
