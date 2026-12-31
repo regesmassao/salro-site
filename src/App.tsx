@@ -60,9 +60,9 @@ function getMetaForPath(pathname: string): { title: string; description: string;
     return {
       title: 'Guia gratuito — Salro',
       description:
+        'Cinco guias gratuitos por dor real: sansei, yonsei, Working Holiday, custo até o 1º salário e Juminzei.',
       image: OG_PADRAO,
       url,
-        'Cinco guias gratuitos por dor real: sansei, yonsei, Working Holiday, custo até o 1º salário e Juminzei.',
     };
   }
 
@@ -89,9 +89,9 @@ function getMetaForPath(pathname: string): { title: string; description: string;
     return {
       title: 'Perguntas frequentes — Salro',
       description:
+        'Respostas simples sobre pagamento por Pix e cartão, acesso pelo e-mail sem senha, garantia de 7 dias e uso no celular.',
       image: OG_PADRAO,
       url,
-        'Respostas simples sobre pagamento por Pix e cartão, acesso pelo e-mail sem senha, garantia de 7 dias e uso no celular.',
     };
   }
 
@@ -99,9 +99,9 @@ function getMetaForPath(pathname: string): { title: string; description: string;
     return {
       title: 'Atualizações dos apps — Salro',
       description:
+        'Registro do que mudou, melhorou e foi corrigido nos apps e no Manual da Salro.',
       image: OG_PADRAO,
       url,
-        'Registro do que mudou, melhorou e foi corrigido nos apps e no Manual da Salro.',
     };
   }
 
