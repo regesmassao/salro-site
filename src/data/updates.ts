@@ -100,8 +100,22 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
     accent: '#B45309',
     releases: [
       {
-        version: 'Versão 1.35.17 — 31/12/2026',
+        version: 'Versão 1.35.18 — 01/01/2027',
         recommended: true,
+        entryUrl: 'https://regesmassao.github.io/-meus-recibos-jp/',
+        entryLabel: 'Entrar / Comprar (app pago)',
+        sections: [
+          {
+            heading: 'O que foi corrigido',
+            items: [
+              'Os gastos do mês agora baixam do salário do mês anterior, que é o dinheiro que já entrou. Janeiro usa o salário de dezembro — o saldo não fica mais vermelho no começo do mês.',
+              'Na tela inicial está escrito de qual mês é o salário usado no saldo.',
+            ],
+          },
+        ],
+      },
+      {
+        version: 'Versão 1.35.17 — 31/12/2026',
         entryUrl: 'https://regesmassao.github.io/-meus-recibos-jp/',
         entryLabel: 'Entrar / Comprar (app pago)',
         sections: [
