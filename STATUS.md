@@ -1,6 +1,21 @@
 # STATUS — salro-site
 
-Última atualização: 2027-01-01 (Manual narrado v3 pronúncia Salro)
+Última atualização: 2027-01-01 (Atualizações: aviso de versão nova nos 6 apps)
+
+## 2027-01-01 — Atualizações: aviso de versão nova nos 6 apps
+- Regra do Reges: versão final atualiza a aba Atualizações na mesma
+  entrega. Novas recomendadas de 01/01/2027 (`src/data/updates.ts`):
+  Salário V6.7.19, Recibos v1.35.19, Manual v1.17.15, Central v3.3.17,
+  Vendas v1.5.14 e Meu IR v32.13. As anteriores perderam o selo de
+  recomendada e ficam no histórico.
+- Benefício em linguagem simples: agora o app avisa quando sai versão
+  nova — atualizar é grátis, os dados continuam salvos e a pessoa decide
+  quando; nada é forçado. Ressalva: quem está em versão antiga recebe
+  esta ao abrir com internet; o aviso vale das próximas versões em diante.
+- Site (grupo Site Salro) sem mudança. Preço/checkout/CTA intactos;
+  só dados da página Atualizações e este STATUS.
+- Rollback: reverter o PR desta entrega; as recomendadas anteriores
+  voltam no próximo push da main.
 
 ## 2027-01-01 — Manual narrado v3: pronúncia Salro (R fraco)
 - Reges ouviu e aprovou: marca falada com R fraco de "caro" (nunca RR de
