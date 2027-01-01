@@ -48,8 +48,22 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
     accent: '#CD9264',
     releases: [
       {
-        version: 'Versão 6.7.18 — 31/12/2026',
+        version: 'Versão 6.7.19 — 01/01/2027',
         recommended: true,
+        entryUrl: 'https://regesmassao.github.io/meu-salario-japao/',
+        entryLabel: 'Entrar / Comprar (app pago)',
+        sections: [
+          {
+            heading: 'O que mudou hoje',
+            items: [
+              'Agora o app avisa quando sai versão nova — atualizar é grátis, seus dados continuam salvos e você decide quando; nada é forçado.',
+              'Quem está em versão antiga recebe esta ao abrir com internet; o aviso vale das próximas versões em diante.',
+            ],
+          },
+        ],
+      },
+      {
+        version: 'Versão 6.7.18 — 31/12/2026',
         entryUrl: 'https://regesmassao.github.io/meu-salario-japao/',
         entryLabel: 'Entrar / Comprar (app pago)',
         sections: [
@@ -100,8 +114,22 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
     accent: '#B45309',
     releases: [
       {
-        version: 'Versão 1.35.18 — 01/01/2027',
+        version: 'Versão 1.35.19 — 01/01/2027',
         recommended: true,
+        entryUrl: 'https://regesmassao.github.io/-meus-recibos-jp/',
+        entryLabel: 'Entrar / Comprar (app pago)',
+        sections: [
+          {
+            heading: 'O que mudou hoje',
+            items: [
+              'Agora o app avisa quando sai versão nova — atualizar é grátis, seus dados continuam salvos e você decide quando; nada é forçado.',
+              'Quem está em versão antiga recebe esta ao abrir com internet; o aviso vale das próximas versões em diante.',
+            ],
+          },
+        ],
+      },
+      {
+        version: 'Versão 1.35.18 — 01/01/2027',
         entryUrl: 'https://regesmassao.github.io/-meus-recibos-jp/',
         entryLabel: 'Entrar / Comprar (app pago)',
         sections: [
@@ -207,8 +235,22 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
     accent: '#7C5CD6',
     releases: [
       {
-        version: 'Versão 3.3.16 — 31/12/2026',
+        version: 'Versão 3.3.17 — 01/01/2027',
         recommended: true,
+        entryUrl: 'https://regesmassao.github.io/salro-central/',
+        entryLabel: 'Entrar / Comprar (app pago)',
+        sections: [
+          {
+            heading: 'O que mudou hoje',
+            items: [
+              'Agora o app avisa quando sai versão nova — atualizar é grátis, seus dados continuam salvos e você decide quando; nada é forçado.',
+              'Quem está em versão antiga recebe esta ao abrir com internet; o aviso vale das próximas versões em diante.',
+            ],
+          },
+        ],
+      },
+      {
+        version: 'Versão 3.3.16 — 31/12/2026',
         entryUrl: 'https://regesmassao.github.io/salro-central/',
         entryLabel: 'Entrar / Comprar (app pago)',
         sections: [
@@ -251,8 +293,22 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
     accent: '#E60012',
     releases: [
       {
-        version: 'Versão 1.17.14 — 01/01/2027',
+        version: 'Versão 1.17.15 — 01/01/2027',
         recommended: true,
+        entryUrl: 'https://regesmassao.github.io/salro-manual/',
+        entryLabel: 'Abrir o Manual',
+        sections: [
+          {
+            heading: 'O que mudou hoje',
+            items: [
+              'Agora o app avisa quando sai versão nova — atualizar é grátis, seus dados continuam salvos e você decide quando; nada é forçado.',
+              'Quem está em versão antiga recebe esta ao abrir com internet; o aviso vale das próximas versões em diante.',
+            ],
+          },
+        ],
+      },
+      {
+        version: 'Versão 1.17.14 — 01/01/2027',
         entryUrl: 'https://regesmassao.github.io/salro-manual/',
         entryLabel: 'Abrir o Manual',
         sections: [
@@ -290,8 +346,22 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
     accent: '#D6540A',
     releases: [
       {
-        version: 'Versão 1.5.13 — 31/12/2026',
+        version: 'Versão 1.5.14 — 01/01/2027',
         recommended: true,
+        entryUrl: 'https://regesmassao.github.io/salro-vendas/',
+        entryLabel: 'Entrar / Comprar (app pago)',
+        sections: [
+          {
+            heading: 'O que mudou hoje',
+            items: [
+              'Agora o app avisa quando sai versão nova — atualizar é grátis, seus dados continuam salvos e você decide quando; nada é forçado.',
+              'Quem está em versão antiga recebe esta ao abrir com internet; o aviso vale das próximas versões em diante.',
+            ],
+          },
+        ],
+      },
+      {
+        version: 'Versão 1.5.13 — 31/12/2026',
         entryUrl: 'https://regesmassao.github.io/salro-vendas/',
         entryLabel: 'Entrar / Comprar (app pago)',
         sections: [
@@ -327,8 +397,22 @@ export const UPDATE_GROUPS: ProductUpdateGroup[] = [
     accent: '#0B7A55',
     releases: [
       {
-        version: 'Versão 32.12 — 31/12/2026',
+        version: 'Versão 32.13 — 01/01/2027',
         recommended: true,
+        entryUrl: 'https://regesmassao.github.io/minha-declaracao-ir/',
+        entryLabel: 'Entrar / Comprar (app pago)',
+        sections: [
+          {
+            heading: 'O que mudou hoje',
+            items: [
+              'Agora o app avisa quando sai versão nova — atualizar é grátis, seus dados continuam salvos e você decide quando; nada é forçado.',
+              'Quem está em versão antiga recebe esta ao abrir com internet; o aviso vale das próximas versões em diante.',
+            ],
+          },
+        ],
+      },
+      {
+        version: 'Versão 32.12 — 31/12/2026',
         entryUrl: 'https://regesmassao.github.io/minha-declaracao-ir/',
         entryLabel: 'Entrar / Comprar (app pago)',
         sections: [
